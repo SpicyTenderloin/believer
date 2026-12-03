@@ -145,6 +145,23 @@ Print one rim and one tyre first and check:
 
 The wheels sit coaxial with the cross members, 10-15 mm outboard of the tees. The cross members are frame only and do not carry the axles. The axle (8 mm, through the 608 bearings) and how it mounts to the frame are TBD.
 
+## Sideways Stability
+
+Estimated in [`analysis/launch-dolly-stability/`](analysis/launch-dolly-stability/README.md) for REQ-DOL-01. The dolly does not need outriggers to resist tipping. The limiting case is a wing tip touching the ground at 24° of roll, well before the loaded dolly would tip over.
+
+![Sideways stability, front view](../assets/diagrams/launch-dolly-sideways-stability.png)
+
+| Check | Result |
+|---|---|
+| Dolly mass (estimate) | 3.4 kg, CG 164 mm above ground |
+| Combined CG, 4.0 kg aircraft | 239 mm above ground, 76% of the weight on the front wheels |
+| Sideways acceleration to lift the inner wheels | 0.96 g (0.81 g worst case), above the grip available on grass, so the dolly slides before it tips |
+| Roll angle to tip over / wing-tip contact / propeller contact | 44° / 24° / 60° |
+| One side dropped 50 mm | 7° of roll |
+| One side drop to reach wing-tip contact | 189 mm static, about 90 mm allowing 2x dynamic overshoot |
+
+Confirm with a tilt test on the built dolly: with the aircraft seated and unpowered, raise one side until the dolly is rolled about 15°, and check that the aircraft stays seated on the trays and the lower wing tip is clear of the ground.
+
 ## Concept Drawings
 
 Sheets from the concept model in [`analysis/launch-dolly-concept/`](analysis/launch-dolly-concept/README.md). They show concept geometry. The dimensions and cut lengths on this page are from the Fusion model.
@@ -160,5 +177,6 @@ Sheets from the concept model in [`analysis/launch-dolly-concept/`](analysis/lau
 ## Related Documents
 
 - [`requirements/launch-dolly-requirements.md`](requirements/launch-dolly-requirements.md) - requirements, launch concept and launch sequence (Section 3c), open items (Section 6)
+- [`analysis/launch-dolly-stability/`](analysis/launch-dolly-stability/README.md) - sideways stability estimate (REQ-DOL-01)
 - [`analysis/launch-dolly-concept/`](analysis/launch-dolly-concept/README.md) - concept model, launch calculations and the tail-support fit
 - `AI-context/open-items.md` - open dolly items

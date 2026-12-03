@@ -1,0 +1,122 @@
+{
+ "wing_tip_strike_roll_deg": 24.2,
+ "wing_tip_lowest_point_h": 339,
+ "wing_tip_arm_from_wheel_line": 753,
+ "prop_disc_strike_roll_deg": 59.8,
+ "cases": {
+  "4.0 kg, nominal": {
+   "dolly_kg": 3.39,
+   "dolly_cg_x": -138,
+   "dolly_cg_h": 164,
+   "aircraft_kg": 4.0,
+   "aircraft_cg_x": 82,
+   "aircraft_cg_h": 302,
+   "total_kg": 7.39,
+   "cg_x": -19,
+   "cg_h": 239,
+   "front_wheel_share": 0.76,
+   "tip_axis_distance": 229,
+   "ssf_g": 0.96,
+   "tip_over_angle_deg": 43.8
+  },
+  "4.0 kg, high (CG at wing underside)": {
+   "dolly_kg": 3.39,
+   "dolly_cg_x": -138,
+   "dolly_cg_h": 164,
+   "aircraft_kg": 4.0,
+   "aircraft_cg_x": 82,
+   "aircraft_cg_h": 352,
+   "total_kg": 7.39,
+   "cg_x": -19,
+   "cg_h": 266,
+   "front_wheel_share": 0.76,
+   "tip_axis_distance": 229,
+   "ssf_g": 0.86,
+   "tip_over_angle_deg": 40.7
+  },
+  "4.0 kg, low": {
+   "dolly_kg": 3.39,
+   "dolly_cg_x": -138,
+   "dolly_cg_h": 164,
+   "aircraft_kg": 4.0,
+   "aircraft_cg_x": 82,
+   "aircraft_cg_h": 252,
+   "total_kg": 7.39,
+   "cg_x": -19,
+   "cg_h": 212,
+   "front_wheel_share": 0.76,
+   "tip_axis_distance": 229,
+   "ssf_g": 1.08,
+   "tip_over_angle_deg": 47.2
+  },
+  "5.5 kg, nominal": {
+   "dolly_kg": 3.39,
+   "dolly_cg_x": -138,
+   "dolly_cg_h": 164,
+   "aircraft_kg": 5.5,
+   "aircraft_cg_x": 82,
+   "aircraft_cg_h": 302,
+   "total_kg": 8.89,
+   "cg_x": -2,
+   "cg_h": 249,
+   "front_wheel_share": 0.79,
+   "tip_axis_distance": 230,
+   "ssf_g": 0.92,
+   "tip_over_angle_deg": 42.6
+  },
+  "5.5 kg, high (CG at wing underside)": {
+   "dolly_kg": 3.39,
+   "dolly_cg_x": -138,
+   "dolly_cg_h": 164,
+   "aircraft_kg": 5.5,
+   "aircraft_cg_x": 82,
+   "aircraft_cg_h": 352,
+   "total_kg": 8.89,
+   "cg_x": -2,
+   "cg_h": 280,
+   "front_wheel_share": 0.79,
+   "tip_axis_distance": 230,
+   "ssf_g": 0.82,
+   "tip_over_angle_deg": 39.3
+  },
+  "5.5 kg, low": {
+   "dolly_kg": 3.39,
+   "dolly_cg_x": -138,
+   "dolly_cg_h": 164,
+   "aircraft_kg": 5.5,
+   "aircraft_cg_x": 82,
+   "aircraft_cg_h": 252,
+   "total_kg": 8.89,
+   "cg_x": -2,
+   "cg_h": 218,
+   "front_wheel_share": 0.79,
+   "tip_axis_distance": 230,
+   "ssf_g": 1.05,
+   "tip_over_angle_deg": 46.4
+  }
+ },
+ "dolly_mass_bounds_kg": {
+  "light (fill 0.35, PVC 0.25 kg/m)": 2.88,
+  "heavy (fill 0.70, PVC 0.40 kg/m)": 3.97
+ },
+ "worst_ssf_g_over_all_bounds": 0.81,
+ "one_wheel_bump": {
+  "rear wheel": {
+   "bump_for_tip_strike_static_mm": 189,
+   "bump_for_tip_strike_2x_dynamic_mm": 90,
+   "roll_deg_per_25mm": 3.4,
+   "roll_deg_per_50mm": 6.8
+  },
+  "front wheel": {
+   "bump_for_tip_strike_static_mm": 211,
+   "bump_for_tip_strike_2x_dynamic_mm": 101,
+   "roll_deg_per_25mm": 3.0,
+   "roll_deg_per_50mm": 6.1
+  }
+ },
+ "aircraft_cg_above_tray_contact_mm": {
+  "nominal": -48.0,
+  "high (CG at wing underside)": 2.0,
+  "low": -98.0
+ }
+}

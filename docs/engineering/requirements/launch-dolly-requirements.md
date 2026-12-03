@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.9 |
+| **Revision** | 0.10 |
 | **Date** | 2026-12-03 |
 | **Status** | Draft |
 
@@ -32,6 +32,7 @@ The dolly is intended to reduce the aircraft's exposure to hand-launch failure m
 - `AI-context/open-items.md` - open dependencies against this subsystem
 - `docs/engineering/analysis/launch-dolly-concept/` - dolly concept model, launch calculations and the tail-support fit in Section 3c
 - `docs/engineering/launch-dolly.md` - dolly design and build record: Fusion model renders, key dimensions, PVC cut list, printed fittings and wheels
+- `docs/engineering/analysis/launch-dolly-stability/` - sideways stability estimate against REQ-DOL-01
 
 ## 3a. Airframe Reference Data (Reference Only)
 
@@ -171,11 +172,11 @@ The following are known to matter but aren't specified yet, pending the open ite
 - Believer's wing incidence relative to the fuselage datum, and the relationship between the wing-underside angle on the trays and the AoA reference of the drag-polar data - not measured. Sets the lift-off speed for a given tray angle and shifts the tail-support height by about 10 mm per degree (Section 3c).
 - Tail-support final height - estimated at 142 mm above the rail top at the rear axle station (Section 3c); to be set on the aircraft.
 - Fuselage belly profile at the tail-support station - not measured; needed for the pad shape.
-- Sideways stability (REQ-DOL-01) on the 470 mm front and 420 mm rear track, without outriggers - not yet checked.
+- Sideways stability (REQ-DOL-01) on the 470 mm front and 420 mm rear track, without outriggers - estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`): tipping needs at least 0.81 g sideways, above the grip available on grass, and a wing tip touches the ground first, at 24° of roll. Rests on an estimated aircraft CG height and an assumed wing dihedral (none) and tip chord (220 mm); to confirm with a tilt test on the built dolly.
 - Wheel axles and how they mount to the frame - not yet designed (`docs/engineering/launch-dolly.md`).
 - Propeller disc clearance to the trays, ramps and front wheels - with the propeller position scaled from the manufacturer drawing (motor station about 293 mm, propeller plane about 60 mm ahead of the wing leading edge), the ramp lips sit about 44 mm behind the discs and the front tyres are about 60 mm from them, against the 75 mm used for the concept model. Depends on the motor spanwise station and propeller plane position, neither measured.
 - Clearance along the separation path over the ramp lips for the final geometry - TBD.
-- Quantified unevenness the dolly must tolerate (REQ-DOL-14) - "some level of unevenness" confirmed qualitatively, but no bump height/frequency spec yet.
+- Quantified unevenness the dolly must tolerate (REQ-DOL-14) - "some level of unevenness" confirmed qualitatively, but no bump height/frequency spec yet. For roll, a drop of about 90 mm under one side (allowing 2x dynamic overshoot) brings a wing tip to the ground.
 - Whether the dolly needs to handle crosswind/directional stability during the roll, or is intended for calm/near-headwind conditions only.
 
 Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
@@ -193,3 +194,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.7 | 2026-11-09 | REQ-DOL-01 now also requires the dolly not to tip sideways, so stability is stated as a requirement and outrigger front wheels are fitted only if the Fusion design needs them. Section 3c updated to the Fusion model's 580 mm wheelbase and 218 mm wheels (tail-support heights above ground raised by 11 mm), and the concept-of-operations image rescaled to match |
 | 0.8 | 2026-12-03 | Added the dolly design and build record, `docs/engineering/launch-dolly.md`, to the Section 3 references |
 | 0.9 | 2026-12-03 | Section 3c configuration brought into line with the Fusion model: rail centres 280 mm, front wheels just outboard of the front corner tees (track 470 mm, no outriggers), rear track 420 mm, 220 mm wheels, wing-support and ramp heights, and a 110 mm V-cradle whose height is set by the tail-post length. Concept-view images replaced by renders of the Fusion model; tail-support heights above ground raised 1 mm for the 220 mm wheels. Section 6: sideways stability without outriggers and the axle mounting added; the rail-spacing and outrigger item removed |
+| 0.10 | 2026-12-03 | Section 6: sideways stability without outriggers estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`), pending a tilt test; the REQ-DOL-14 unevenness item notes the one-side drop that brings a wing tip to the ground. Added the stability analysis to the Section 3 references |
