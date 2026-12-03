@@ -85,6 +85,7 @@ believer/
 │   ├── engineering/                 ← How the aircraft is built, works, and is verified
 │   │   ├── ICD.md                   ← Interface control document
 │   │   ├── build-checklist.md       ← Flight-readiness dashboard and work-package task tracking
+│   │   ├── launch-dolly.md          ← Launch dolly design and build: renders, dimensions, cut list, wheels
 │   │   ├── component-datasheets/    ← Manufacturer datasheets for installed components
 │   │   ├── requirements/            ← System requirements documents (one file per subsystem)
 │   │   ├── test-plans/              ← Dated test plans (one file per planned test session)

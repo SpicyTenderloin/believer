@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.7 |
-| **Date** | 2026-11-09 |
+| **Revision** | 0.8 |
+| **Date** | 2026-12-03 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -31,6 +31,7 @@ The dolly is intended to reduce the aircraft's exposure to hand-launch failure m
 - `docs/operations/manual.md` - airspeed parameters referenced in Section 3b
 - `AI-context/open-items.md` - open dependencies against this subsystem
 - `docs/engineering/analysis/launch-dolly-concept/` - dolly concept model, launch calculations and the tail-support fit in Section 3c
+- `docs/engineering/launch-dolly.md` - dolly design and build record: Fusion model renders, key dimensions, PVC cut list, printed fittings and wheels
 
 ## 3a. Airframe Reference Data (Reference Only)
 
@@ -186,3 +187,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.5 | 2026-10-12 | Decided the retention/release mechanism (new Section 3c): a tail-rising dolly (sailplane/motorglider trolley style) with a single cradle 30mm forward of the CG and a separate tail support, rather than a rigid fixed-angle cradle. Added the lift-curve-derived ~5-6° separation AoA target. Distinguished the static resting angle (doesn't need precision) from the separation AoA (does). Updated Sections 5/6 accordingly; added the undocumented wing-incidence-angle gap as a new open item |
 | 0.6 | 2026-11-05 | Replaced the single-cradle concept (Section 3c) with the wing-saddle dolly with ramp stops, keeping the tail rise: configuration including braced front outrigger wheels, concept-of-operations and concept-view images, tail-support height estimate, and launch sequence (tail rises and the aircraft pitches down to a lower AoA before lifting over the ramp lips). Updated Section 2, Section 3b's separation-AoA note, REQ-DOL-10 and Sections 5 and 6 to match |
 | 0.7 | 2026-11-09 | REQ-DOL-01 now also requires the dolly not to tip sideways, so stability is stated as a requirement and outrigger front wheels are fitted only if the Fusion design needs them. Section 3c updated to the Fusion model's 580 mm wheelbase and 218 mm wheels (tail-support heights above ground raised by 11 mm), and the concept-of-operations image rescaled to match |
+| 0.8 | 2026-12-03 | Added the dolly design and build record, `docs/engineering/launch-dolly.md`, to the Section 3 references |

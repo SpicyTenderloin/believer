@@ -8,6 +8,7 @@ Standing conventions for working in this repo. Update this file when the user gi
   - `docs/engineering/` - how the aircraft is built, works, and is verified
     - `docs/engineering/ICD.md` - interface control document
     - `docs/engineering/build-checklist.md` - current flight-readiness dashboard and work-package task tracking
+    - `docs/engineering/launch-dolly.md` - launch dolly design and build record (Fusion model renders, dimensions, PVC cut list, fittings, wheels)
     - `docs/engineering/component-datasheets/` - manufacturer datasheets, named `<component>-datasheet.pdf` / `<component>-manual.pdf`
     - `docs/engineering/requirements/` - system requirements documents, one file per subsystem
     - `docs/engineering/test-plans/` - dated test plans, one file per planned test session

@@ -31,6 +31,7 @@ AI use on this project is open and acknowledged. See [`AI-context/academic-integ
     - `ICD.md` - interface control document: all physical, electrical, and data interfaces between avionics subsystems
     - `component-datasheets/` - manufacturer datasheets and manuals for components currently installed in the aircraft
     - `build-checklist.md` - build completion, retention checks, and flight controller configuration checklist
+    - `launch-dolly.md` - launch dolly design and build: renders, key dimensions, PVC cut list, printed fittings and wheels
     - `requirements/` - system requirements documents, one file per subsystem
     - `test-plans/` - dated test plans, one file per planned test session
     - `test-reports/` - dated test/session reports, one file per session

@@ -623,4 +623,14 @@ From the livery options drawn up on 2026-11-05 (`docs/assets/livery/`), Julian h
 
 Julian plans to print them himself on vinyl sticker paper and cut them by hand, so `docs/assets/livery/home_print_sheet.py` lays out an A4 sheet (`out/print/home-print-A4-C-C1.pdf`: one roundel and two side IDs, printed twice) with light-grey cut guides. The side-ID guide is the convex hull of the print-and-cut outline, because the outline itself notches between the letters, which is hard to follow with scissors. Officeworks' custom printed stickers were checked first: they come only in fixed sizes (80 mm round, 90 x 55 mm, 300 x 100 mm) in packs of 50 or more from $125, so they don't fit these designs. Julian may instead ask someone in a group to make them, so `sticker_pngs.py` also writes each sticker as a stand-alone 600 dpi PNG at actual size (`out/print/believer-roundel-C-135mm.png`, `out/print/believer-side-id-C1-194x59mm.png`).
 
+## Launch Dolly Cut List and Design Page - 2026-12-03
+
+Julian started cutting the PVC for the dolly, so the cut lengths were measured from the Fusion "Dolly" model. Every PVC body in the model is a solid cylinder that runs into the fittings, often to the joint centre, so the cut lengths were taken between the socket stops inside the fittings rather than from the body lengths. The fittings are bored 34 mm (Front Tee rail sockets 33.5 mm), which suits DN25 PVC pressure pipe (33.4 mm OD), not the 32 mm conduit in the concept-model README.
+
+The model draws the front and rear cross members 240 mm and 295 mm long and off-centre. Julian decided they should just form the frame, running to the centre of the tee at each end, so both are cut 280 mm (rail centrelines 280 mm apart, 60 mm into each tee). The tee cross-bores stay clear at the centre because the rail and upright stops sit about 3 mm outside the bore. The diagonal strut is cut 246 mm: a square-cut end longer than 248 mm would hit the rail inside the Rear-Coupler clamp. The tail post is cut long (140 mm) and trimmed on the aircraft because it sets the tail-cradle height.
+
+No wheel axles are modelled. The wheels are coaxial with the cross members just outboard of the tees, but the cross members are frame only and do not carry the axles. In the Fusion model the front wheels sit just outboard of the Front Tees (front track 470 mm), not on the outriggers that SRD Section 3c and BLV-DOL-006 still describe.
+
+Julian asked for a dolly page in the repo with the schematics, con-ops, renders and the labelled cut-list views: `docs/engineering/launch-dolly.md`. The renders are fresh shaded views of the Fusion model with no labels.
+
 See [open-items.md](open-items.md) for what's still missing.
