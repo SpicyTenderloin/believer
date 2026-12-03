@@ -641,4 +641,6 @@ Axles (2026-12-03): Julian's plan is an end cap that slots into the outboard end
 
 Axle model (2026-12-03): Julian asked for the end caps, the threaded rods, the nuts and any spacers needed to stop the nuts pinching the bearings to be modelled, and stressed that the end caps are separate prints. They are separate components in a new Axles component in the Dolly design (blue, so they read as separate from the orange tees), with simplified 608 bearings added so the stack is complete. To keep the modelled wheel positions (470/420 mm track, which the stability estimate uses) the cap flanges became 3.7 mm at the front and 1.9 mm at the rear instead of 3 mm on both. The washers between the nut and the bearing do the job of stopping the nut pinching the bearing: at 16 mm OD they bear only on the inner race. The 26 mm spacer inside the hub stops the nyloc squeezing the inner races together.
 
+Julian then asked for the cross members in the model to be fixed. D and E now run 280 mm from rail centre to rail centre in their source designs, at the 33.4 mm DN25 diameter. The Front Tee has a 33.5 mm section around the rail centre, which a 34 mm body would have clashed with.
+
 See [open-items.md](open-items.md) for what's still missing.
