@@ -4,7 +4,7 @@
 |---|---|
 | **Model** | Fusion design "Dolly" (wheels: Fusion design "Rear Wheel") |
 | **Date** | 2026-12-03 |
-| **Status** | Draft - frame and wheels ready to build; axle mounting TBD |
+| **Status** | Draft - frame, wheels and axles ready to build; the axle end caps are not yet modelled |
 
 The launch dolly carries the Believer through a powered ground roll on a grass runway and is left behind at lift-off. Requirements and the launch concept are in [`requirements/launch-dolly-requirements.md`](requirements/launch-dolly-requirements.md) (SRD-BELIEVER-DOLLY-001). This page records the design as modelled in Fusion: renders, key dimensions, the PVC cut list, the printed fittings and the wheels.
 
@@ -40,6 +40,7 @@ Lift-off speed, release angle and the open launch questions are in SRD Section 3
 | Ramp stops | A printed ramp head at the front of each tray. Face 80° to the ground, lip 30 mm above the front of the tray |
 | Tail support | Printed V-cradle on a PVC tail post in the Rear Rest Tee, at the middle of the rear cross member |
 | Wheels | Four identical 220 mm wheels (PETG rim, TPU tyre). Front wheels just outboard of the Front Tees and rear wheels just outboard of the Rear Tees, with the axles at the rail centreline height |
+| Axles | One M8 threaded rod per axle, running through the cross member and the corner tees, held by a printed end cap in each tee |
 
 ## Key Dimensions
 
@@ -108,6 +109,7 @@ A single-page PDF of all six views is [`launch-dolly-pvc-cut-list.pdf`](../asset
 | Rear Rest Tee | 1 | Rear cross member (E) and tail post (F), on the centreline | Two-piece clamp with a through cross-bore |
 | Wing Support | 2 | Tops of the front upright (B) and diagonal strut (C) | Wedge tray with lightening cutouts, plus a separate ramp head at the front |
 | Rear Support (tail cradle) | 1 | Top of the tail post (F) | V-cradle |
+| Axle end cap | 4 | Outboard end of each corner tee's cross-bore; locates the axle rod | Spigot and flange with an 8.5 mm centre hole (see Axles). Not yet modelled |
 
 ## Wheels
 
@@ -143,7 +145,36 @@ Print one rim and one tyre first and check:
 
 ### Axles
 
-The wheels sit coaxial with the cross members, 10-15 mm outboard of the tees. The cross members are frame only and do not carry the axles. The axle (8 mm, through the 608 bearings) and how it mounts to the frame are TBD.
+Each axle is a length of M8 threaded rod. It runs across the full width of the dolly, through the front (or rear) cross member and the corner tees, with a wheel on each end. A printed end cap in the outboard end of each corner tee's cross-bore locates the rod, and an M8 nut on the rod holds the cap against the tee. The cross member is a sleeve around the rod and does not carry the wheel load. At the rear the rod runs inside the rear cross member, through the Rear Rest Tee.
+
+| Item | Front axle | Rear axle |
+|---|---|---|
+| Threaded rod, M8 zinc-plated (grade 4.6 or better) | 535 mm | 490 mm |
+| End cap spigot length (tee outer face to the end of the cross member, less 1 mm) | 59 mm | 39 mm |
+| Tee outer face to wheel inner face, as modelled | 15 mm | 10 mm |
+| Washers between the cap nut and the wheel | 3 | 1 |
+| Wheel position against the model | 0.7 mm inboard (track 469 mm) | 1.1 mm outboard (track 422 mm) |
+
+End cap, four off (two of each length), PETG, printed flange down with no supports:
+
+- **Spigot.** 33.4 mm diameter (the DN25 pipe size), to slide into the 34 mm cross-bore so the tee clamps it like the pipe. Test-fit one first.
+- **Flange.** 40 mm diameter (the tee outside diameter), 3 mm thick, seating on the tee outer face. The spigot stops 1 mm short of the cross member, so the flange always seats whatever the cut-length tolerance on D and E.
+- **Hole.** 8.5 mm through the centre for the rod.
+
+Stack on each end of the rod, from the tee outwards:
+
+1. End cap flange (3 mm).
+2. M8 nut (6.5 mm) holding the cap. Snug it; do not crank it, because it bears on a printed part.
+3. M8 washers (ISO 7089, 16 mm OD, 1.6 mm): three at the front, one at the rear. At 16 mm OD they touch only the bearing inner race (the 608 outer race bore is about 19 mm).
+4. The wheel: two 608 bearings with a 26 mm spacer between the inner races.
+5. M8 washer.
+6. M8 nyloc nut (8 mm), with at least two threads showing. Tighten it until the wheel has no end play but still spins freely.
+
+The bearing spacer (8.5 mm bore, 12 mm OD, 26 mm long, PETG) sits between the two bearings' inner races, inside the 19 mm bore between the bearing pockets. Without it, tightening the nyloc squeezes the inner races together and the bearings bind. Clamping the inner races also stops them turning on the threads.
+
+Hardware for both axles: two 1 m lengths of M8 threaded rod (535 + 490 mm does not fit in one), 4 M8 nuts, 4 M8 nyloc nuts, 12 M8 washers, 4 end caps and 4 bearing spacers. The axle hardware adds about 0.55 kg to the dolly, included in the stability estimate below.
+
+**Rod strength.** The worst-loaded front wheel carries about 38 N at MTOW (5.5 kg aircraft on the heaviest dolly estimate). It sits 31 mm outboard of the end-cap face, giving about 45 MPa of bending stress at the thread root, or about 135 MPa for a 3 g bump. Grade 4.6 rod yields at about 240 MPa.
 
 ## Sideways Stability
 
@@ -153,9 +184,9 @@ Estimated in [`analysis/launch-dolly-stability/`](analysis/launch-dolly-stabilit
 
 | Check | Result |
 |---|---|
-| Dolly mass (estimate) | 3.4 kg, CG 164 mm above ground |
-| Combined CG, 4.0 kg aircraft | 239 mm above ground, 76% of the weight on the front wheels |
-| Sideways acceleration to lift the inner wheels | 0.96 g (0.81 g worst case), above the grip available on grass, so the dolly slides before it tips |
+| Dolly mass (estimate) | 3.8 kg, CG 158 mm above ground |
+| Combined CG, 4.0 kg aircraft | 232 mm above ground, 75% of the weight on the front wheels |
+| Sideways acceleration to lift the inner wheels | 0.98 g (0.83 g worst case), above the grip available on grass, so the dolly slides before it tips |
 | Roll angle to tip over / wing-tip contact / propeller contact | 44° / 24° / 60° |
 | One side dropped 50 mm | 7° of roll |
 | One side drop to reach wing-tip contact | 189 mm static, about 90 mm allowing 2x dynamic overshoot |

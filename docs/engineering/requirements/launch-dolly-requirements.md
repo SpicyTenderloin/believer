@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.10 |
+| **Revision** | 0.11 |
 | **Date** | 2026-12-03 |
 | **Status** | Draft |
 
@@ -80,7 +80,7 @@ Using the Weishäupl et al. 2024 drag-polar reference data (`CL0` = 0.2570, `CL�
 | Wing supports | One per side, centred on each rail (140 mm either side of the centreline): a 3D-printed wedge tray with lightening cutouts and a TPU cover, carried on a front upright from the front corner tee and a 45° diagonal strut from a coupler clamped to the rail. Tray surface 5° nose-up relative to the rail, 330 mm above ground at its rear edge and 356 mm at its front edge |
 | Ramp stops | A printed ramp head at the front of each tray, 30 mm ahead of the front axle. Face 75° to the tray (80° to the ground); lip 30 mm above the tray surface. At rest the wing leading edge sits about 3 mm behind the face |
 | Tail support | Printed V-cradle, about 110 mm wide, on a PVC tail post in a tee at the middle of the rear cross member. The cradle is 10 mm ahead of the rear axle and about 600 mm aft of the ramp faces, with its floor inclined 6° higher at the rear. Its height is set by the tail-post length (see Tail-support height below) |
-| Wheels | Four identical non-pneumatic printed wheels, 220 mm diameter over the tread and 40 mm wide: a five-spoke PETG rim on two 608 bearings with a TPU 95A tyre. Axles at the rail centreline, 110 mm above ground; rear axle 580 mm aft of the front axle. Axle mounting TBD |
+| Wheels | Four identical non-pneumatic printed wheels, 220 mm diameter over the tread and 40 mm wide: a five-spoke PETG rim on two 608 bearings with a TPU 95A tyre. Axles at the rail centreline, 110 mm above ground; rear axle 580 mm aft of the front axle. Each axle is an M8 threaded rod through the cross member and the corner tees, located by a printed end cap in each tee (`docs/engineering/launch-dolly.md`) |
 | Front wheels | One each side, just outboard of the front corner tee on the front cross-member axis. Front track 470 mm (wheel centres), inboard of the propeller discs |
 | Rear wheels | One each side, just outboard of the rear corner tee on the rear cross-member axis. Rear track 420 mm (wheel centres) |
 
@@ -172,8 +172,7 @@ The following are known to matter but aren't specified yet, pending the open ite
 - Believer's wing incidence relative to the fuselage datum, and the relationship between the wing-underside angle on the trays and the AoA reference of the drag-polar data - not measured. Sets the lift-off speed for a given tray angle and shifts the tail-support height by about 10 mm per degree (Section 3c).
 - Tail-support final height - estimated at 142 mm above the rail top at the rear axle station (Section 3c); to be set on the aircraft.
 - Fuselage belly profile at the tail-support station - not measured; needed for the pad shape.
-- Sideways stability (REQ-DOL-01) on the 470 mm front and 420 mm rear track, without outriggers - estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`): tipping needs at least 0.81 g sideways, above the grip available on grass, and a wing tip touches the ground first, at 24° of roll. Rests on an estimated aircraft CG height and an assumed wing dihedral (none) and tip chord (220 mm); to confirm with a tilt test on the built dolly.
-- Wheel axles and how they mount to the frame - not yet designed (`docs/engineering/launch-dolly.md`).
+- Sideways stability (REQ-DOL-01) on the 470 mm front and 420 mm rear track, without outriggers - estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`): tipping needs at least 0.83 g sideways, above the grip available on grass, and a wing tip touches the ground first, at 24° of roll. Rests on an estimated aircraft CG height and an assumed wing dihedral (none) and tip chord (220 mm); to confirm with a tilt test on the built dolly.
 - Propeller disc clearance to the trays, ramps and front wheels - with the propeller position scaled from the manufacturer drawing (motor station about 293 mm, propeller plane about 60 mm ahead of the wing leading edge), the ramp lips sit about 44 mm behind the discs and the front tyres are about 60 mm from them, against the 75 mm used for the concept model. Depends on the motor spanwise station and propeller plane position, neither measured.
 - Clearance along the separation path over the ramp lips for the final geometry - TBD.
 - Quantified unevenness the dolly must tolerate (REQ-DOL-14) - "some level of unevenness" confirmed qualitatively, but no bump height/frequency spec yet. For roll, a drop of about 90 mm under one side (allowing 2x dynamic overshoot) brings a wing tip to the ground.
@@ -195,3 +194,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.8 | 2026-12-03 | Added the dolly design and build record, `docs/engineering/launch-dolly.md`, to the Section 3 references |
 | 0.9 | 2026-12-03 | Section 3c configuration brought into line with the Fusion model: rail centres 280 mm, front wheels just outboard of the front corner tees (track 470 mm, no outriggers), rear track 420 mm, 220 mm wheels, wing-support and ramp heights, and a 110 mm V-cradle whose height is set by the tail-post length. Concept-view images replaced by renders of the Fusion model; tail-support heights above ground raised 1 mm for the 220 mm wheels. Section 6: sideways stability without outriggers and the axle mounting added; the rail-spacing and outrigger item removed |
 | 0.10 | 2026-12-03 | Section 6: sideways stability without outriggers estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`), pending a tilt test; the REQ-DOL-14 unevenness item notes the one-side drop that brings a wing tip to the ground. Added the stability analysis to the Section 3 references |
+| 0.11 | 2026-12-03 | Section 3c: wheel axles defined as M8 threaded rods through the cross members, located by printed end caps in the corner tees. Section 6: axle item removed; minimum sideways tipping acceleration updated to 0.83 g with the axle hardware mass |

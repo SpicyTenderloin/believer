@@ -36,7 +36,7 @@ PVC_KG_PER_M = 0.33                      # DN25 PVC pressure pipe (33.4 OD), ASS
 PETG_DENSITY = 1.27e-3                   # g/mm3
 PRINT_FILL = 0.50                        # effective solid fraction of printed parts, ASSUMED
 WHEEL_KG = 0.340                         # rim 131 g + tyre 185 g + 2 x 608 bearings
-AXLE_KG = 0.040                          # 8 mm axle and nuts, ASSUMED
+AXLE_KG = 0.135                          # per wheel: half an M8 threaded rod, end cap, nuts, washers, spacer (estimate)
 
 # PVC pieces: (qty, cut length mm, centroid x, centroid h)
 PVC = [
