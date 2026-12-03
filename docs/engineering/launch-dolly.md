@@ -4,7 +4,7 @@
 |---|---|
 | **Model** | Fusion design "Dolly" (wheels: Fusion design "Rear Wheel") |
 | **Date** | 2026-12-03 |
-| **Status** | Draft - frame, wheels and axles ready to build; the axle end caps are not yet modelled |
+| **Status** | Draft - frame, wheels and axles ready to build |
 
 The launch dolly carries the Believer through a powered ground roll on a grass runway and is left behind at lift-off. Requirements and the launch concept are in [`requirements/launch-dolly-requirements.md`](requirements/launch-dolly-requirements.md) (SRD-BELIEVER-DOLLY-001). This page records the design as modelled in Fusion: renders, key dimensions, the PVC cut list, the printed fittings and the wheels.
 
@@ -109,7 +109,8 @@ A single-page PDF of all six views is [`launch-dolly-pvc-cut-list.pdf`](../asset
 | Rear Rest Tee | 1 | Rear cross member (E) and tail post (F), on the centreline | Two-piece clamp with a through cross-bore |
 | Wing Support | 2 | Tops of the front upright (B) and diagonal strut (C) | Wedge tray with lightening cutouts, plus a separate ramp head at the front |
 | Rear Support (tail cradle) | 1 | Top of the tail post (F) | V-cradle |
-| Axle end cap | 4 | Outboard end of each corner tee's cross-bore; locates the axle rod | Spigot and flange with an 8.5 mm centre hole (see Axles). Not yet modelled |
+| Axle end cap | 4 (2 front, 2 rear) | Outboard end of each corner tee's cross-bore; locates the axle rod | Separate print: spigot and flange with an 8.5 mm centre hole (see Axles) |
+| Bearing spacer | 4 | Inside each wheel hub, between the two 608 inner races | Separate print: 26 mm tube, 12 mm OD, 8.5 mm bore |
 
 ## Wheels
 
@@ -145,6 +146,12 @@ Print one rim and one tyre first and check:
 
 ### Axles
 
+The axles are modelled in the Fusion Dolly design, in the Axles component: the two rods, the end caps, nuts, washers, nylocs, bearing spacers and simplified 608 bearings. The end caps and bearing spacers are separate prints from the tees and the wheels.
+
+![Front axle end with the wheel hidden: end cap (blue) in the Front Tee, M8 nut, washers, 608 bearing, bearing spacer (blue), 608 bearing, washer and nyloc](../assets/diagrams/launch-dolly-render-axle-front.png)
+
+![Front and rear axle ends in section, with the part sizes and positions](../assets/diagrams/launch-dolly-axle-section.png)
+
 Each axle is a length of M8 threaded rod. It runs across the full width of the dolly, through the front (or rear) cross member and the corner tees, with a wheel on each end. A printed end cap in the outboard end of each corner tee's cross-bore locates the rod, and an M8 nut on the rod holds the cap against the tee. The cross member is a sleeve around the rod and does not carry the wheel load. At the rear the rod runs inside the rear cross member, through the Rear Rest Tee.
 
 | Item | Front axle | Rear axle |
@@ -152,25 +159,27 @@ Each axle is a length of M8 threaded rod. It runs across the full width of the d
 | Threaded rod, M8 zinc-plated (grade 4.6 or better) | 535 mm | 490 mm |
 | End cap spigot length (tee outer face to the end of the cross member, less 1 mm) | 59 mm | 39 mm |
 | Tee outer face to wheel inner face, as modelled | 15 mm | 10 mm |
+| End cap flange thickness | 3.7 mm | 1.9 mm |
 | Washers between the cap nut and the wheel | 3 | 1 |
-| Wheel position against the model | 0.7 mm inboard (track 469 mm) | 1.1 mm outboard (track 422 mm) |
 
-End cap, four off (two of each length), PETG, printed flange down with no supports:
+With these flange thicknesses and washer counts the stack fills the modelled gap exactly, so the wheels sit where the model has them (track 470 mm front, 420 mm rear).
+
+End cap, four off (two of each length), PETG, 3 walls and 20% infill, printed flange down with no supports:
 
 - **Spigot.** 33.4 mm diameter (the DN25 pipe size), to slide into the 34 mm cross-bore so the tee clamps it like the pipe. Test-fit one first.
-- **Flange.** 40 mm diameter (the tee outside diameter), 3 mm thick, seating on the tee outer face. The spigot stops 1 mm short of the cross member, so the flange always seats whatever the cut-length tolerance on D and E.
+- **Flange.** 40 mm diameter (the tee outside diameter), 3.7 mm thick at the front and 1.9 mm at the rear, seating on the tee outer face. The spigot stops 1 mm short of the cross member, so the flange always seats whatever the cut-length tolerance on D and E.
 - **Hole.** 8.5 mm through the centre for the rod.
 
 Stack on each end of the rod, from the tee outwards:
 
-1. End cap flange (3 mm).
+1. End cap flange (3.7 mm front, 1.9 mm rear).
 2. M8 nut (6.5 mm) holding the cap. Snug it; do not crank it, because it bears on a printed part.
 3. M8 washers (ISO 7089, 16 mm OD, 1.6 mm): three at the front, one at the rear. At 16 mm OD they touch only the bearing inner race (the 608 outer race bore is about 19 mm).
 4. The wheel: two 608 bearings with a 26 mm spacer between the inner races.
 5. M8 washer.
 6. M8 nyloc nut (8 mm), with at least two threads showing. Tighten it until the wheel has no end play but still spins freely.
 
-The bearing spacer (8.5 mm bore, 12 mm OD, 26 mm long, PETG) sits between the two bearings' inner races, inside the 19 mm bore between the bearing pockets. Without it, tightening the nyloc squeezes the inner races together and the bearings bind. Clamping the inner races also stops them turning on the threads.
+The bearing spacer (8.5 mm bore, 12 mm OD, 26 mm long, PETG, printed standing on end) sits between the two bearings' inner races, inside the 19 mm bore between the bearing pockets. Without it, tightening the nyloc squeezes the inner races together and the bearings bind. Clamping the inner races also stops them turning on the threads.
 
 Hardware for both axles: two 1 m lengths of M8 threaded rod (535 + 490 mm does not fit in one), 4 M8 nuts, 4 M8 nyloc nuts, 12 M8 washers, 4 end caps and 4 bearing spacers. The axle hardware adds about 0.55 kg to the dolly, included in the stability estimate below.
 
