@@ -633,4 +633,6 @@ No wheel axles are modelled. The wheels are coaxial with the cross members just 
 
 Julian asked for a dolly page in the repo with the schematics, con-ops, renders and the labelled cut-list views: `docs/engineering/launch-dolly.md`. The renders are fresh shaded views of the Fusion model with no labels.
 
+Julian then had SRD Section 3c brought into line with the Fusion model (rev 0.9). The front outriggers are dropped from the configuration: rev 0.7 had made sideways stability the requirement, with outriggers only if the Fusion design needed them, and the Fusion design has the front wheels inboard of the prop discs on a 470 mm track. Whether that track is stable enough (REQ-DOL-01) has not been checked. The concept tail cradle on BLV-DOL-007 (160 mm wide, TPU-lined, on an adjustable post with an M5 cross-bolt) is replaced by the Fusion cradle, about 110 mm wide, whose height is set by cutting the tail post to length on the aircraft. On the 2026-11-16 Fusion prop check (propeller position from the manufacturer drawing), the front tyres were about 60 mm from the prop discs at rest and 50 mm tail-up, and the ramp heads 38-41 mm; the concept model's margin was 75 mm.
+
 See [open-items.md](open-items.md) for what's still missing.

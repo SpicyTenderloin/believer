@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.8 |
+| **Revision** | 0.9 |
 | **Date** | 2026-12-03 |
 | **Status** | Draft |
 
@@ -75,16 +75,19 @@ Using the Weishäupl et al. 2024 drag-polar reference data (`CL0` = 0.2570, `CL�
 
 | Item | Description |
 |---|---|
-| Base frame | Two side frames, one under each wing, each built on a lower rail of PVC tube with 3D-printed fittings, joined by front and rear cross members. Rail centres about 340 mm apart (TBD) |
-| Wing supports | One per side: a 3D-printed wedge tray with lightening cutouts and a TPU cover, carried on a front upright and a diagonal strut from a rail tee. Tray surface 5° nose-up relative to the rail |
-| Ramp stops | Integral with the front of each tray. Face 75° to the tray (80° to the ground); lip 30 mm above the tray surface. At rest the wing leading edge sits about 3 mm behind the face |
-| Tail support | TPU-lined printed V-cradle (160 mm wide, 20° flanks) on an adjustable 32 mm post in a tee at the middle of the rear cross member, on the rear axle line, with the cradle about 600 mm aft of the wing leading edge. V apex about 153 mm above the axle; the belly bottom sits about 160 mm above the axle. Detail on BLV-DOL-007 |
-| Rear wheels | One at the rear end of each rail, five-spoke printed wheels about 218 mm diameter over the tread; rear axle 580 mm aft of the front axle |
-| Front wheels | One each side on an outrigger from the front corner tee, outboard of the propeller disc (front track about 1110 mm, TBD). Each outrigger is braced by a horizontal brace back to the rail tee and a vertical strut up to a tee on the front upright |
+| Base frame | Two PVC rails (DN25, 33.4 mm OD), rail centres 280 mm apart, joined by front and rear cross members through 3D-printed tees at the corners. Cut list and fittings in `docs/engineering/launch-dolly.md` |
+| Wing supports | One per side, centred on each rail (140 mm either side of the centreline): a 3D-printed wedge tray with lightening cutouts and a TPU cover, carried on a front upright from the front corner tee and a 45° diagonal strut from a coupler clamped to the rail. Tray surface 5° nose-up relative to the rail, 330 mm above ground at its rear edge and 356 mm at its front edge |
+| Ramp stops | A printed ramp head at the front of each tray, 30 mm ahead of the front axle. Face 75° to the tray (80° to the ground); lip 30 mm above the tray surface. At rest the wing leading edge sits about 3 mm behind the face |
+| Tail support | Printed V-cradle, about 110 mm wide, on a PVC tail post in a tee at the middle of the rear cross member. The cradle is 10 mm ahead of the rear axle and about 600 mm aft of the ramp faces, with its floor inclined 6° higher at the rear. Its height is set by the tail-post length (see Tail-support height below) |
+| Wheels | Four identical non-pneumatic printed wheels, 220 mm diameter over the tread and 40 mm wide: a five-spoke PETG rim on two 608 bearings with a TPU 95A tyre. Axles at the rail centreline, 110 mm above ground; rear axle 580 mm aft of the front axle. Axle mounting TBD |
+| Front wheels | One each side, just outboard of the front corner tee on the front cross-member axis. Front track 470 mm (wheel centres), inboard of the propeller discs |
+| Rear wheels | One each side, just outboard of the rear corner tee on the rear cross-member axis. Rear track 420 mm (wheel centres) |
 
-![Launch dolly concept views](../../assets/diagrams/launch-dolly-BLV-DOL-006.png)
+![Launch dolly, front three-quarter view](../../assets/diagrams/launch-dolly-render-iso-front.png)
 
-![Tail support cradle](../../assets/diagrams/launch-dolly-BLV-DOL-007.png)
+![Launch dolly, rear three-quarter view showing the tail cradle](../../assets/diagrams/launch-dolly-render-iso-rear.png)
+
+Further renders, key dimensions and the concept drawings are in `docs/engineering/launch-dolly.md`.
 
 ### Tail-support height
 
@@ -95,14 +98,14 @@ Estimated by resting the manufacturer's side view at 1:1 on the wing supports, w
 
 | Tail-support station, aft of wing LE | Belly above rail top | Belly above ground | Belly slope (higher at rear) |
 |---|---|---|---|
-| 450 mm | 125 mm | 251 mm | about 7° |
-| 500 mm | 131 mm | 257 mm | about 7° |
-| 550 mm | 136 mm | 262 mm | about 6° |
-| **600 mm (tail cradle)** | **142 mm** | **268 mm** | **about 6°** |
+| 450 mm | 125 mm | 252 mm | about 7° |
+| 500 mm | 131 mm | 258 mm | about 7° |
+| 550 mm | 136 mm | 263 mm | about 6° |
+| **600 mm (tail cradle)** | **142 mm** | **269 mm** | **about 6°** |
 
-Heights above ground are for the 218 mm wheels, with the axles on the rail centreline.
+Heights above ground are for the 220 mm wheels, with the axles on the rail centreline.
 
-At the tail cradle the pad top is therefore about 142 mm above the rail top (160 mm above the rail and axle centreline), inclined about 6° higher at the rear. Each 1° difference between the wing underside and the fuselage datum moves this height by about 10 mm (wing incidence TBD, Section 6), so the pad is adjustable over at least ±20 mm and is set on the aircraft: wing seated on both trays, belly just bearing on the pad without lifting the leading edges.
+At the tail cradle the belly is therefore about 142 mm above the rail top (160 mm above the rail and axle centreline), inclined about 6° higher at the rear. Each 1° difference between the wing underside and the fuselage datum moves this height by about 10 mm (wing incidence TBD, Section 6), so the cradle height is set on the aircraft by the tail-post length: wing seated on both trays, belly just bearing in the cradle without lifting the leading edges. With a 120 mm tail post the cradle floor is 148 mm above the axle, and each millimetre of post raises it by a millimetre; the post is cut 140 mm and trimmed to fit.
 
 ### Launch Sequence
 
@@ -168,8 +171,9 @@ The following are known to matter but aren't specified yet, pending the open ite
 - Believer's wing incidence relative to the fuselage datum, and the relationship between the wing-underside angle on the trays and the AoA reference of the drag-polar data - not measured. Sets the lift-off speed for a given tray angle and shifts the tail-support height by about 10 mm per degree (Section 3c).
 - Tail-support final height - estimated at 142 mm above the rail top at the rear axle station (Section 3c); to be set on the aircraft.
 - Fuselage belly profile at the tail-support station - not measured; needed for the pad shape.
-- Rail spacing and front outrigger geometry (track, strut height) - concept values in Section 3c, to confirm in the Fusion model.
-- Propeller disc clearance to the trays, ramps and outriggers - with the propeller position scaled from the manufacturer drawing (motor station about 293 mm, propeller plane about 60 mm ahead of the wing leading edge), the ramp lips sit about 44 mm behind the discs, against the 75 mm used for the concept model. Depends on the motor spanwise station and propeller plane position, neither measured.
+- Sideways stability (REQ-DOL-01) on the 470 mm front and 420 mm rear track, without outriggers - not yet checked.
+- Wheel axles and how they mount to the frame - not yet designed (`docs/engineering/launch-dolly.md`).
+- Propeller disc clearance to the trays, ramps and front wheels - with the propeller position scaled from the manufacturer drawing (motor station about 293 mm, propeller plane about 60 mm ahead of the wing leading edge), the ramp lips sit about 44 mm behind the discs and the front tyres are about 60 mm from them, against the 75 mm used for the concept model. Depends on the motor spanwise station and propeller plane position, neither measured.
 - Clearance along the separation path over the ramp lips for the final geometry - TBD.
 - Quantified unevenness the dolly must tolerate (REQ-DOL-14) - "some level of unevenness" confirmed qualitatively, but no bump height/frequency spec yet.
 - Whether the dolly needs to handle crosswind/directional stability during the roll, or is intended for calm/near-headwind conditions only.
@@ -188,3 +192,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.6 | 2026-11-05 | Replaced the single-cradle concept (Section 3c) with the wing-saddle dolly with ramp stops, keeping the tail rise: configuration including braced front outrigger wheels, concept-of-operations and concept-view images, tail-support height estimate, and launch sequence (tail rises and the aircraft pitches down to a lower AoA before lifting over the ramp lips). Updated Section 2, Section 3b's separation-AoA note, REQ-DOL-10 and Sections 5 and 6 to match |
 | 0.7 | 2026-11-09 | REQ-DOL-01 now also requires the dolly not to tip sideways, so stability is stated as a requirement and outrigger front wheels are fitted only if the Fusion design needs them. Section 3c updated to the Fusion model's 580 mm wheelbase and 218 mm wheels (tail-support heights above ground raised by 11 mm), and the concept-of-operations image rescaled to match |
 | 0.8 | 2026-12-03 | Added the dolly design and build record, `docs/engineering/launch-dolly.md`, to the Section 3 references |
+| 0.9 | 2026-12-03 | Section 3c configuration brought into line with the Fusion model: rail centres 280 mm, front wheels just outboard of the front corner tees (track 470 mm, no outriggers), rear track 420 mm, 220 mm wheels, wing-support and ramp heights, and a 110 mm V-cradle whose height is set by the tail-post length. Concept-view images replaced by renders of the Fusion model; tail-support heights above ground raised 1 mm for the 220 mm wheels. Section 6: sideways stability without outriggers and the axle mounting added; the rail-spacing and outrigger item removed |
