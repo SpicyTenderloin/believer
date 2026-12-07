@@ -643,4 +643,6 @@ Axle model (2026-12-03): Julian asked for the end caps, the threaded rods, the n
 
 Julian then asked for the cross members in the model to be fixed. D and E now run 280 mm from rail centre to rail centre in their source designs, at the 33.4 mm DN25 diameter. The Front Tee has a 33.5 mm section around the rail centre, which a 34 mm body would have clashed with.
 
+Rear-Coupler branch lugs (2026-12-07): Julian asked for bolt lugs on the 45° branch like the three on the rail, one on the upper side and one on the lower side near the end of the rail tube. Without them the two halves of the branch were held only by the rail lugs. They are 55 mm (upper) and 63 mm (lower) along the branch from the junction centre. The lower lug sits just past the end of the rail tube and blends into the filled crotch on its inner side, so only its outer side has a base fillet. Each Rear-Coupler now takes five M5 bolts, so the printed couplers need reprinting.
+
 See [open-items.md](open-items.md) for what's still missing.

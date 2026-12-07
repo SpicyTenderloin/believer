@@ -105,7 +105,7 @@ A single-page PDF of all six views is [`launch-dolly-pvc-cut-list.pdf`](../asset
 |---|---|---|---|
 | Front Tee | 2 | Rail (A), front upright (B) and front cross member (D), at the front corner | Two-piece clamp, front and rear halves, with a through cross-bore |
 | Rear Tee | 2 | Rail (A) and rear cross member (E), at the rear corner | Two-piece clamp with a through cross-bore |
-| Rear-Coupler | 2 | Clamps on the rail (A) and takes the diagonal strut (C) at 45° | Two halves, split on the rail centreline |
+| Rear-Coupler | 2 | Clamps on the rail (A) and takes the diagonal strut (C) at 45° | Two halves, split on the rail centreline, bolted through five lugs with 5.2 mm holes (M5): three on the rail and two on the 45° branch |
 | Rear Rest Tee | 1 | Rear cross member (E) and tail post (F), on the centreline | Two-piece clamp with a through cross-bore |
 | Wing Support | 2 | Tops of the front upright (B) and diagonal strut (C) | Wedge tray with lightening cutouts, plus a separate ramp head at the front |
 | Rear Support (tail cradle) | 1 | Top of the tail post (F) | V-cradle |
