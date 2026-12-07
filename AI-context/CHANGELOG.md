@@ -3,6 +3,7 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-07
+- `docs/engineering/launch-dolly.md`, per Julian's Bunnings shopping list for the axles and wheels: the axle hardware line now says one 1.2 m M8 rod covers both axles (Bunnings sells M8 rod only in 1.2 m, hot-dip galvanised or stainless), recommends stainless because a galvanised coating can stop standard nuts and the 608s going on, adds the 8 bearings, limits the washers to about 17 mm across, and suggests cutting the rods about 10 mm long and trimming after assembly.
 - Fusion model, per Julian: two bolt lugs added to the Rear-Coupler's 45° branch (source design "Rear-Coupler" now v5), one on the upper side 55 mm along the branch from the junction and one on the lower side at 63 mm, just past the end of the rail tube. They match the three rail lugs: 15 mm thick across the split, 10 mm wide with an R5 end, 5.2 mm (M5) hole 25 mm from the tube axis, 4.99 mm base fillets. Built by script ClaudeBranchLugs at the end of the timeline (group "Claude branch lugs"), joined to each half separately so the split is unchanged; both holes are clear and the washer and nut seats clear the rest of the part by 1.4 mm. Dolly references updated to v5 and a Dolly version saved; an interference check of the whole Dolly finds nothing touching the new lugs (the other overlaps are the solid PVC bodies running into the fittings). `docs/engineering/launch-dolly.md`: Rear-Coupler row in the Printed Fittings table gives the five lugs.
 
 ## 2026-12-03

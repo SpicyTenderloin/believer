@@ -181,7 +181,7 @@ Stack on each end of the rod, from the tee outwards:
 
 The bearing spacer (8.5 mm bore, 12 mm OD, 26 mm long, PETG, printed standing on end) sits between the two bearings' inner races, inside the 19 mm bore between the bearing pockets. Without it, tightening the nyloc squeezes the inner races together and the bearings bind. Clamping the inner races also stops them turning on the threads.
 
-Hardware for both axles: two 1 m lengths of M8 threaded rod (535 + 490 mm does not fit in one), 4 M8 nuts, 4 M8 nyloc nuts, 12 M8 washers, 4 end caps and 4 bearing spacers. The axle hardware adds about 0.55 kg to the dolly, included in the stability estimate below.
+Hardware for both axles: M8 threaded rod for 535 + 490 mm (one 1.2 m length, as Bunnings sells it, or two 1 m lengths), 4 M8 nuts, 4 M8 nyloc nuts, 12 M8 washers, 8 608-2RS bearings, 4 end caps and 4 bearing spacers. Use stainless rod rather than hot-dip galvanised: the thick galvanised coating can stop standard nuts and the 608 bearings going on. A2 stainless (210 MPa yield or more) still covers the 135 MPa at 3 g. The washers must be no more than about 17 mm across so they bear only on the bearing inner race. Cutting each rod about 10 mm long and trimming after assembly allows for thicker washers. The axle hardware adds about 0.55 kg to the dolly, included in the stability estimate below.
 
 **Rod strength.** The worst-loaded front wheel carries about 38 N at MTOW (5.5 kg aircraft on the heaviest dolly estimate). It sits 31 mm outboard of the end-cap face, giving about 45 MPa of bending stress at the thread root, or about 135 MPa for a 3 g bump. Grade 4.6 rod yields at about 240 MPa.
 
