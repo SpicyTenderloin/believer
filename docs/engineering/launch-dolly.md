@@ -112,6 +112,8 @@ A single-page PDF of all six views is [`launch-dolly-pvc-cut-list.pdf`](../asset
 | Axle end cap | 4 (2 front, 2 rear) | Outboard end of each corner tee's cross-bore; locates the axle rod | Separate print: spigot and flange with an 8.5 mm centre hole (see Axles) |
 | Bearing spacer | 4 | Inside each wheel hub, between the two 608 inner races | Separate print: 26 mm tube, 12 mm OD, 8.5 mm bore |
 
+STL files for every printed part, one part per file and laid flat for the bed, are in [`launch-dolly-stl/`](launch-dolly-stl/README.md), with the quantity, material and orientation of each.
+
 ## Wheels
 
 Four identical non-pneumatic wheels, 220 mm in diameter over the tread and 40 mm wide, each running on two 608 bearings (8 mm bore).
