@@ -5,12 +5,5 @@ Thumbs.db
 ~$*
 tmp/
 docs/assets/presentations/
-docs/assets/livery/*
-!docs/assets/livery/out/
-docs/assets/livery/out/*
-!docs/assets/livery/out/print/
-docs/assets/livery/out/print/*
-!docs/assets/livery/out/print/believer-roundel.png
-!docs/assets/livery/out/print/believer-side-id.png
 .claude/settings.local.json
 .Codex/settings.local.json
