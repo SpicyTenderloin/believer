@@ -3,5 +3,7 @@ Thumbs.db
 *.tmp
 *.bak
 ~$*
+tmp/
+docs/assets/presentations/
 .claude/settings.local.json
 .Codex/settings.local.json
