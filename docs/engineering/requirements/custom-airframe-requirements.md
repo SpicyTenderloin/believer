@@ -3,23 +3,27 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-AIRFRAME-001 |
-| **Revision** | 1.3 |
-| **Date** | 2026-08-26 |
+| **Revision** | 1.4 |
+| **Date** | 2026-12-08 |
 | **Status** | Draft |
 
 ## 1. Scope
 
-This document defines the requirements for a new, custom-designed airframe to replace the currently-fitted commercial MakeFlyEasy "Believer" airframe. It covers structural configuration, maintainability and modularity, avionics/EMI integration, propulsion configuration, power and battery mounting, landing gear, camera/payload provisions, and top-level mass/performance targets.
+This document defines the requirements for a new, custom-designed airframe to replace the currently-fitted commercial MakeFlyEasy "Believer" airframe. It covers structural configuration, maintainability and modularity, avionics/EMI integration, propulsion integration, power and battery accommodation, ground operations, camera/payload provisions, and top-level mass/performance targets.
 
-It does not cover the flight controller software or parameter configuration (`docs/engineering/ICD.md`, `docs/operations/manual.md`), the custom power distribution board (separate document, `power-distribution-board-requirements.md`), or the launch dolly (separate document, `launch-dolly-requirements.md`) - those remain their own subsystem documents. Their relationship to this new airframe is noted where relevant (Section 5).
+It does not cover the flight controller software or parameter configuration (`docs/engineering/ICD.md`, `docs/operations/manual.md`), the custom power distribution board (separate document, `power-distribution-board-requirements.md`), or the launch dolly (separate document, `launch-dolly-requirements.md`) - those remain their own subsystem documents. Their relationship to this new airframe is noted where relevant.
 
 ## 2. Purpose and Concept of Operations
 
-The current Believer airframe is a commercial hobby platform not designed around this project's specific avionics fit, mission payload, or maintainability needs. A custom airframe is intended to address several limitations that recur through the project's build history: difficult access to internals for inspection and repair, no standardised way to add future hardware, no quick way to remove the wings for transport or maintenance, avionics packed close enough together to raise RF/EMI risk, no landing gear (forcing hand-launch and belly-landing), and no dedicated, swappable payload camera provision.
+The current Believer airframe is a commercial hobby platform not designed around this project's specific avionics fit, mission payload, or maintainability needs. A custom airframe is intended to address several limitations that recur through the project's build history: difficult access to internals for inspection and repair, no standardised way to add future hardware, no quick way to remove the wings for transport or maintenance, avionics packed close enough together to raise RF/EMI risk, dependence on an external launch method and belly landing, and no dedicated, swappable payload camera provision.
 
 The new airframe is intended as an endurance-focused observation platform for remote sensing applications (`README.md`) - a specific mission has not yet been selected - prioritising range/loiter time, stability, and aerodynamic efficiency over manoeuvrability.
 
 **Design philosophy**: requirements in this document shall be derived primarily from the mission need, not from the current Believer airframe's specifications. The current Believer is referenced throughout only as engineering context - lessons learned (Section 2 above), a structurally comparable reference point where no mission-derived alternative exists (e.g. CG target, REQ-AF-43), or an order-of-magnitude sanity check - and is called out explicitly wherever it is used that way, rather than treated as a design target in its own right.
+
+Requirements state the capability, performance, operating envelope, or interface the aircraft must provide. A particular mechanism, component, material, or layout is not mandatory unless the requirement explicitly identifies it as a stakeholder constraint. Examples and candidate components are design guidance only.
+
+**Operating design basis**: routine observation missions are expected to operate at 60-100m AGL, with 120m AGL as the baseline maximum under CASA's standard RPA operating conditions. These altitudes define the reference mission environment; they are not airframe design solutions. Performance verification shall use an approved reference mission configuration and profile once the payload, battery, and reserve policy are defined.
 
 ## 3. Reference Documents
 
@@ -27,8 +31,8 @@ The new airframe is intended as an endurance-focused observation platform for re
 - `AI-context/project-notes.md` - current Believer airframe manufacturer specs (baseline reference only)
 - `docs/engineering/ICD.md` - current avionics interfaces; most currently-fitted avionics are candidates to carry over (Section 3a)
 - `docs/engineering/requirements/power-distribution-board-requirements.md` - custom PDB, expected to carry over onto the new airframe
-- `docs/engineering/requirements/launch-dolly-requirements.md` - existing ground-roll launch cart concept for the current Believer airframe, which has no landing gear. This new airframe's own landing gear (REQ-AF-50) will make the launch dolly obsolete once built; the dolly remains in active use/development in the meantime, supporting the current Believer
-- `docs/engineering/requirements/underslung-camera-mount-requirements.md` - existing modular camera mount philosophy (fixed female base, swappable male carrier), extended here to a gimbal pod
+- `docs/engineering/requirements/launch-dolly-requirements.md` - existing ground-roll launch cart concept for the current Believer airframe. The new airframe shall take off and land under its own power without depending on this dolly (REQ-AF-50); the dolly remains specific to the current Believer
+- `docs/engineering/requirements/underslung-camera-mount-requirements.md` - existing modular camera-interface philosophy (fixed female base, swappable male carrier), retained as design guidance rather than a prescribed airframe solution
 - `AI-context/open-items.md`
 
 ## 3a. Candidate Carried-Over Components (Reference Only)
@@ -65,7 +69,7 @@ Sources:
 
 ## 3c. Operating Altitude - Research Findings (Reference Only)
 
-Researched 2026-08-26 per Julian's request. Recorded here as reference data - the requirements themselves are REQ-AF-72 and REQ-AF-74. A specific mission has not yet been selected for this project; the three mission types below are candidate remote-sensing applications used to bound a sensible altitude range, not a confirmed mission set.
+Researched 2026-08-26 per Julian's request. Recorded here as reference data supporting the operating design basis in Section 2. A specific mission has not yet been selected for this project; the three mission types below are candidate remote-sensing applications used to bound a sensible altitude range, not a confirmed mission set.
 
 **Regulatory maximum:**
 - Under CASR Part 101 standard operating conditions, RPA must not be flown higher than 120m (400ft) AGL; exceeding this requires a specific CASA approval, which is out of scope for this airframe's baseline design. This matches the project's current PX4 geofence configuration (`GF_MAX_VER_DIST`, `docs/operations/backups/Pixhawk Parameter Backup/parameter-change-log.md`).
@@ -75,7 +79,7 @@ Researched 2026-08-26 per Julian's request. Recorded here as reference data - th
 - **Ecosystem/vegetation monitoring**: published UAV remote-sensing research found the clearest spectral separation between vegetation and bare soil at 60m AGL (M-statistic 2.74), degrading noticeably by 80m and 100m AGL (1.86 and 1.55 respectively); Leaf Area Index correlation with NDVI peaked in the 80-100m AGL range in a separate study.
 - **Agricultural observation**: typical precision-agriculture UAV surveys for row crops fly at 80-120m AGL (3-10cm ground sample distance); orchard/vineyard surveys fly higher, 120-150m AGL, to clear canopy height. A mid-altitude band of roughly 120-160m AGL is cited as a general accuracy/coverage balance point for broader-area agricultural surveys, though this exceeds the CASA ceiling above.
 
-**Synthesis**: these three candidate mission types don't share one ideal altitude. Shark spotting and fine vegetation/soil discrimination favour the lower end (~60m AGL); broader agricultural or ecosystem-area coverage favours the upper end (~100m AGL, and would prefer more if the regulatory ceiling didn't cap it). All of this sits comfortably at or below the 120m regulatory limit, so REQ-AF-72 is not itself the binding constraint on sensor performance for any of these candidate missions - the mission itself, not the regulation, sets the more restrictive altitude in most cases.
+**Synthesis**: these three candidate mission types don't share one ideal altitude. Shark spotting and fine vegetation/soil discrimination favour the lower end (~60m AGL); broader agricultural or ecosystem-area coverage favours the upper end (~100m AGL, and would prefer more if the regulatory ceiling didn't cap it). All of this sits comfortably at or below the 120m regulatory limit, so the mission itself, not the regulation, sets the more restrictive altitude in most cases.
 
 Sources:
 - [Flight approvals and permissions - Civil Aviation Safety Authority](https://www.casa.gov.au/drones/flight-authorisations/flight-approvals-and-permissions)
@@ -110,7 +114,7 @@ Conducted 2026-08-26 per Julian's request. This is the trade study REQ-AF-73/75 
 
 The Trinity F90+ is the strongest comparison - it sits almost exactly in this project's target mass/wingspan class (REQ-AF-02: ≤4kg vs. its 5.0kg; REQ-AF-03: ≤3m vs. its 2.394m) and is a purpose-built mapping UAS, not a repurposed hobby airframe. Its 17 m/s optimal cruise, corroborated by WingtraOne's 16 m/s operational cruise on a different design, gives a **design cruise speed target of approximately 16 m/s** with reasonable confidence for this aircraft class.
 
-**Motion-blur cross-check.** Using the IMX335 (the one candidate camera already on file, `AI-context/project-notes.md` - illustrative only, since the actual gimbal payload camera is unselected, REQ-AF-60 open item) as a stand-in sensor: pixel pitch ≈2.0µm, focal length 3.65mm. Ground sample distance (GSD) at altitude *h* is approximately `GSD = (pixel_pitch / focal_length) x h`, giving ≈3.3cm/pixel at 60m AGL and ≈5.5cm/pixel at 100m AGL (REQ-AF-74's altitude band). Motion blur distance is `groundspeed x exposure_time`; at 16 m/s cruise and a 1/500s exposure (a normal daylight shutter speed for outdoor UAV imaging), blur is ≈3.2cm - under one pixel of GSD at 60m AGL, and a fraction of a pixel at 100m AGL. Even at a slower 1/250s exposure, blur stays around 2 pixels, generally acceptable for visual detection tasks (though tighter for precision mapping/orthomosaic stitching). **Conclusion: 16 m/s is not motion-blur-limited** for any reasonable daylight shutter speed at the target altitude band - the mission-class benchmark and the sensor physics agree.
+**Motion-blur cross-check.** Using the IMX335 (the one candidate camera already on file, `AI-context/project-notes.md` - illustrative only, since the actual camera payload is unselected, REQ-AF-60 open item) as a stand-in sensor: pixel pitch ≈2.0µm, focal length 3.65mm. Ground sample distance (GSD) at altitude *h* is approximately `GSD = (pixel_pitch / focal_length) x h`, giving ≈3.3cm/pixel at 60m AGL and ≈5.5cm/pixel at 100m AGL (the Section 2 operating design basis). Motion blur distance is `groundspeed x exposure_time`; at 16 m/s cruise and a 1/500s exposure (a normal daylight shutter speed for outdoor UAV imaging), blur is ≈3.2cm - under one pixel of GSD at 60m AGL, and a fraction of a pixel at 100m AGL. Even at a slower 1/250s exposure, blur stays around 2 pixels, generally acceptable for visual detection tasks (though tighter for precision mapping/orthomosaic stitching). **Conclusion: 16 m/s is not motion-blur-limited** for any reasonable daylight shutter speed at the target altitude band - the mission-class benchmark and the sensor physics agree.
 
 **Wind penetration.** The Trinity F90+ is independently rated for 12 m/s of wind tolerance in cruise flight at its 17 m/s cruise speed - i.e. it can make useful headway even when the wind is more than two-thirds of its cruise speed. Applying a similar margin to this project's ~16 m/s cruise target suggests a top speed on the order of 25 m/s (giving roughly 9 m/s of margin above cruise, comparable to Trinity's demonstrated performance with some added safety margin). This is a reasonable provisional target, but - unlike the cruise speed benchmark above - it has not been validated against actual wind conditions at this project's specific operating/flying sites, which remains a genuine gap (Section 5).
 
@@ -127,102 +131,98 @@ Sources:
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-01 | The airframe shall support the project's existing BVLOS observation mission set, prioritising range/loiter endurance, stability, and aerodynamic efficiency over aerobatic performance. |
-| REQ-AF-02 | Fully-assembled, ready-to-fly mass (including battery and camera payload) shall not exceed 4kg. |
-| REQ-AF-03 | Wingspan shall not exceed 3m. |
+| REQ-AF-01 | The aircraft shall support endurance-focused remote-sensing and observation missions. Safe, controllable flight, endurance, stability, and aerodynamic efficiency take priority over manoeuvrability; aerobatic capability is not required. |
+| REQ-AF-02 | Fully assembled, ready-to-fly mass in the approved reference mission configuration, including the operational battery and reference camera payload, shall not exceed 4kg. |
+| REQ-AF-03 | **Stakeholder constraint.** Assembled wingspan shall not exceed 3m. |
 
 ### 4.2 Structural, Accessibility and Modularity
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-10 | Motors, ESCs, and wing-internal components (servos, wiring) shall be accessible for inspection, adjustment, or replacement without major disassembly of the airframe. |
-| REQ-AF-11 | Electrical and electronic components shall be mechanically fastened, clipped, or otherwise removably mounted - not permanently bonded (e.g. glued) to the structure - so any component can be removed or replaced independently. |
-| REQ-AF-12 | The airframe shall provide modular, standardised mounting points (e.g. a consistent screw/rail pattern) at appropriate internal locations for future hardware not yet defined at design time. |
-| REQ-AF-13 | Wings shall attach to and detach from the fuselage via a quick-release mechanism requiring no tools. |
-| REQ-AF-14 | Electrical connections between each wing and the fuselage (servo signal, and any wing-mounted sensor or lighting power) shall be made through a single connectorised interface per wing root, disconnected as part of the same wing-removal action or immediately alongside it. |
-| REQ-AF-15 | Primary internal bays (avionics, battery, payload) shall be accessible via hatches or equivalent openings that require no tools to open. |
+| REQ-AF-10 | Motors, ESCs, servos, and wing wiring shall be inspectable, adjustable, and replaceable without dismantling primary load-bearing structure or removing unrelated systems. |
+| REQ-AF-11 | Each replaceable electrical or electronic component shall be independently removable and reinstallable without damage to the component or airframe. |
+| REQ-AF-12 | The airframe shall provide defined equipment zones and mechanical interfaces for future hardware within allocated mass, volume, centre-of-gravity, power, and cooling limits. The interfaces and reserved capacity shall be baselined at PDR. |
+| REQ-AF-13 | **Stakeholder constraint.** Each wing shall be removable and reinstallable without tools, within the assembly time specified by REQ-AF-91. |
+| REQ-AF-14 | **Stakeholder constraint.** Each removable wing shall connect all electrical services through one connectorised interface at its wing root. The interface shall support the assembly time in REQ-AF-91 and prevent an incorrect or reversed connection. |
+| REQ-AF-15 | The avionics, battery, and payload bays shall be accessible without tools and without removing unrelated equipment. |
 
 ### 4.3 Avionics Integration and RF/EMI
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-20 | The flight controller shall be mounted centrally, at or close to the airframe's centre of gravity, consistent with current practice. |
-| REQ-AF-21 | RF/EMI-emitting components (PDB and ESC switching noise, RC receiver, telemetry modem and its antenna, any future VTX, and any USB 3 device) shall be positioned at the greatest practical separation from the flight controller and its compass/GPS. Neither PX4 nor ArduPilot's official documentation specifies a fixed minimum distance for this - both state the principle qualitatively ("as far away as possible") rather than a numeric threshold (Section 3b). "Greatest practical separation" is therefore the requirement itself, not a placeholder for a number to be filled in later. |
-| REQ-AF-22 | Same-band RF antennas (e.g. the DBR4's 2.4GHz link and any 2.4GHz payload radio) shall be separated by at least one wavelength (~12cm at 2.4GHz) to support diversity reception, per general RF antenna design practice (Section 3b). |
-| REQ-AF-23 | GPS antennas/receivers shall be separated from the RF/EMI-emitting components in REQ-AF-21, and mounted with minimum occlusion of the sky (clear of carbon-fibre structure, wings, and other obstructions). A specific obstruction-angle target is not defined by PX4/ArduPilot documentation either - "minimum practical occlusion" is the requirement; a numeric target is an open item if the team wants one for detailed design (Section 5). |
-| REQ-AF-24 | Wiring shall use a connector standard per signal/power class, supporting the modularity and connectorised-wing goals in Section 4.2. The specific standard is not yet decided and is primarily an avionics-subsystem concern rather than an airframe one - this requirement is intentionally left general; the airframe design shall simply accommodate whatever standard the avionics subsystem settles on. |
-| REQ-AF-25 | Wiring runs shall be routed clear of control-surface linkages and propeller arcs. |
-| REQ-AF-26 | Signal wiring shall be organised into neat, traceable looms with clean, direct routing - not bundled in with power wiring or routed haphazardly - while remaining easily accessible for inspection and fault-finding. |
-| REQ-AF-27 | The flight controller shall be mounted on vibration-damping isolation (e.g. anti-vibration grommets or a damped tray), attenuating motor- and propulsion-induced vibration transmitted through the airframe structure to protect IMU sensor data quality. |
+| REQ-AF-20 | The flight-controller installation shall comply with the selected controller's installation constraints and shall provide a documented position, orientation, and lever arm sufficient for accurate state estimation. |
+| REQ-AF-21 | In all normal operating modes, propulsion, power, computing, and radio equipment shall not cause sensor errors, data loss, resets, or communication degradation beyond the acceptance limits defined in the system verification plan. |
+| REQ-AF-22 | The antenna installation shall support simultaneous operation of all required radio links without unacceptable mutual interference and shall maintain the required link performance throughout the normal aircraft attitude envelope. Antenna placement and orientation shall be justified by RF assessment and ground test. |
+| REQ-AF-23 | The GNSS installation shall provide reliable navigation performance throughout the normal aircraft attitude and operating envelope without unacceptable EMI or structural masking. Acceptance thresholds shall be defined for the selected receiver before CDR. |
+| REQ-AF-24 | Airframe wiring interfaces shall conform to the system interface-control documentation and shall be unambiguous, maintainable, and compatible with the voltage, current, and signal requirements of the connected subsystems. |
+| REQ-AF-25 | Wiring shall remain outside propeller arcs and the swept volume of control linkages under full control travel, vibration, and expected structural deflection. |
+| REQ-AF-26 | Wiring shall be identifiable end-to-end, inspectable, and accessible for fault isolation and replacement. Signal and power wiring shall be segregated where required to satisfy REQ-AF-21. |
+| REQ-AF-27 | Vibration at the flight-controller IMUs shall remain within the controller manufacturer's and flight software's acceptable limits throughout the normal operating envelope. |
 
-### 4.4 Propulsion
+### 4.4 Propulsion Integration
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-30 | The airframe shall retain a twin-motor configuration with true contra-rotating propellers by design - not the current interim same-direction workaround on the existing Believer. |
-| REQ-AF-31 | The design shall reuse the currently-owned T-MOTOR MN3110 KV700 motors and T-Motor AIR 40A ESCs where the new airframe's sizing and performance targets allow. |
-| REQ-AF-32 | Propeller-to-ground and propeller-to-structure clearance shall be sufficient, given the landing gear configuration (Section 4.6), that the propellers do not strike the ground or the airframe, do not cut grass, and do not risk striking uneven terrain during normal takeoff, landing, and ground handling. Folding propellers are not required if this clearance is met by design. |
+| REQ-AF-32 | Throughout ground handling, takeoff, landing, and normal operation, the propeller or propellers shall not contact the airframe, ground, or vegetation in a manner that could cause damage or loss of control. Compliance shall account for the representative grass surface in REQ-AF-51, full structural deflection, and normal ground-attitude variation. |
 
 ### 4.5 Power and Battery
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-40 | The battery mount shall allow the battery's fore-aft position to be adjusted to trim the aircraft's centre of gravity, without modifying or re-fabricating the mount itself. |
-| REQ-AF-41 | The battery bay shall positively retain the battery under flight loads at any adjusted position - not rely on friction fit alone (see the current Believer's AF-02 lesson learned, `docs/engineering/build-checklist.md`). |
-| REQ-AF-42 | The airframe shall accommodate the custom PDB under development (`power-distribution-board-requirements.md`) as its power distribution and servo-rail supply. |
-| REQ-AF-43 | The airframe's centre of gravity range and target shall be established by a stability analysis appropriate to the chosen tail configuration (Section 5) - a tail-volume analysis for a conventional/tailed layout, or a reflex/sweep-based stability analysis for a tailless flying wing - once that configuration is decided and the wing is designed. As a provisional reference point only, applicable if a conventional tailed configuration is chosen: target 25-30% MAC, based on the current Believer's confirmed, known-stable operating point (~25% MAC, `AI-context/project-notes.md`). This reference figure does not apply to a flying wing - a tailless layout typically has a substantially narrower stable CG band, since it has no tail moment arm providing additional pitch stability margin. |
-| REQ-AF-44 | The battery slide mount (REQ-AF-40) shall provide fore-aft adjustment travel and resolution sufficient to trim CG across the full stable range established by REQ-AF-43 for the chosen configuration, accounting for build tolerance and equipment/payload mass variance, without requiring supplementary ballast. For a conventional tailed configuration, at least ±5% MAC of travel is a reasonable provisional target. A flying wing's narrower stable band (REQ-AF-43) will demand finer adjustment resolution to reliably land within it, even though the total range of travel needed may be smaller in absolute terms - the exact figure is deferred to the same analysis. |
+| REQ-AF-40 | The aircraft shall provide sufficient centre-of-gravity adjustment to achieve the approved CG range across all approved battery and payload configurations without modifying the airframe or adding supplementary ballast. |
+| REQ-AF-41 | The battery shall remain secured at its selected position under all expected flight, landing, and ground-handling loads. |
+| REQ-AF-42 | **Stakeholder constraint.** The airframe shall provide the space, mounting interface, cooling, wiring access, and electrical interfaces required by the approved custom PDB. |
+| REQ-AF-43 | The aircraft shall have a defined, demonstrated stable and controllable CG envelope appropriate to its selected aerodynamic configuration. The approved CG limits and target shall be established by analysis before CDR, verified during test, and documented for operation. |
+| REQ-AF-44 | CG adjustment shall provide sufficient range and resolution to place the aircraft within the approved envelope in REQ-AF-43 despite build tolerance and approved equipment, battery, and payload variation. |
 
-### 4.6 Launch, Landing Gear and Ground Operations
+### 4.6 Takeoff, Landing and Ground Operations
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-50 | The airframe shall be fitted with landing gear suitable for takeoff and landing from grass fields with a usable runway length of 100m or less. |
-| REQ-AF-51 | The landing gear shall tolerate the unevenness typical of an informal grass runway. A quantified bump/unevenness spec has not yet been defined for this project - the same open item already exists against the launch dolly (`launch-dolly-requirements.md` Section 6) and should be resolved once, then shared by both documents. |
-| REQ-AF-52 | The airframe shall provide a structural launch interface (e.g. a reinforced fuselage hard point or catapult hook) capable of accepting a catapult launch system, as an additional departure method alongside grass-runway takeoff (REQ-AF-50). Catapult system type/spec, hard-point location, structural load rating, and release mechanism are not yet defined - see Section 5. |
+| REQ-AF-50 | The aircraft shall take off under its own power and land on a grass field, with neither operation requiring hand launch, a launch dolly, a catapult, or any other external launch or recovery device. The available runway length for each operation shall not exceed 100m. This requirement does not mandate a particular undercarriage arrangement. |
+| REQ-AF-51 | The aircraft shall complete ground handling, takeoff, and landing on the representative grass surface without loss of directional control, propeller strike, or structural damage. The representative grass height and surface-unevenness envelope shall be defined before PDR. |
 
 ### 4.7 Payload - Camera Systems
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-60 | The airframe shall provide an underslung mount for a gimbal-stabilised camera pod, capable of accepting a range of camera sizes and masses via a modular, swappable carrier interface - extending the fixed-base/swappable-carrier philosophy already established in `underslung-camera-mount-requirements.md`. The actual size/mass range to be supported is not yet well-defined and needs further investigation - see Section 5. |
-| REQ-AF-61 | The airframe shall provide a forward-facing mount for an FPV camera. |
-| REQ-AF-62 | The underslung gimbal camera pod mount shall incorporate impact protection (e.g. a breakaway mount, shock-absorbing standoffs, or a recessed/shielded position) to protect the camera payload from damage during a hard landing or belly strike - it is expected to be the airframe's single highest-value component. |
+| REQ-AF-60 | The aircraft shall accommodate approved mission-camera payloads within a defined mass, volume, power, field-of-view, and stabilisation envelope. Approved payload modules shall be interchangeable through a defined interface without structural modification to the airframe. |
+| REQ-AF-61 | The aircraft shall accommodate an FPV camera with an unobstructed forward field of view sufficient for safe operation. |
+| REQ-AF-62 | The mission-camera payload and its attachment shall prevent ground contact during normal operations and shall protect the payload from damage under the approved normal- and hard-landing load cases. |
 
 ### 4.8 Performance
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-70 | The wing and airframe shall be designed for aerodynamic efficiency (e.g. higher aspect ratio, low parasitic drag) consistent with the endurance-focused mission in REQ-AF-01. |
-| REQ-AF-71 | The airframe shall target a minimum mission (flight) time of 30 minutes. A firm payload-mass budget to design the airframe and camera pod against is not yet defined - see Section 5. |
-| REQ-AF-72 | The airframe shall be designed for a maximum operating altitude of 120m AGL, matching CASA's standard RPA operating conditions under CASR Part 101 (Section 3c). Operation above this altitude would require a specific CASA approval and is out of scope for this design. This also matches the project's current geofence configuration (`GF_MAX_VER_DIST`, `docs/operations/backups/Pixhawk Parameter Backup/parameter-change-log.md`). |
-| REQ-AF-73 | The airframe's wing and propulsion system shall be optimised for maximum aerodynamic/propulsive efficiency at a design cruise speed of 16 m/s. This is set by a mission-class benchmarking trade study against comparable purpose-built survey/mapping UAS, cross-checked against motion-blur/GSD tolerance at the typical operating altitude (REQ-AF-74) - not from the current Believer airframe (Section 3e). Provisional pending the new wing's actual drag polar and final selection of the payload camera (REQ-AF-60). |
-| REQ-AF-74 | The airframe's typical mission operating altitude shall be in the range of 60-100m AGL, informed by mission-specific remote sensing practice (Section 3c): shark-spotting and fine vegetation/soil discrimination favour the lower end (~60m AGL), while broader agricultural or ecosystem-area coverage favours the upper end (~100m AGL). This range retains comfortable margin below the 120m regulatory ceiling (REQ-AF-72). |
-| REQ-AF-75 | The airframe shall be capable of a top speed of at least 25 m/s, giving approximately 9 m/s of margin above the design cruise speed (REQ-AF-73) for headwind/crosswind penetration - informed by a comparable mission-class aircraft's demonstrated 12 m/s in-cruise wind tolerance (Section 3e). This provisional target still needs validation against actual wind conditions at this project's specific operating/flying sites, which have not been gathered (Section 5). |
+| REQ-AF-70 | At the 16 m/s design cruise point and in the approved reference mission configuration, the aircraft shall meet the aerodynamic-performance and cruise-power targets derived from the approved 30-minute mission energy budget. |
+| REQ-AF-71 | The aircraft shall achieve at least 30 minutes airborne time in the approved reference mission configuration and mission profile while retaining the landing reserve defined by the operational safety plan. |
+| REQ-AF-73 | The aircraft shall sustain steady, level flight at the provisional design cruise speed of 16 m/s in the approved reference mission configuration while meeting REQ-AF-71. The cruise point shall be confirmed against the final drag polar, propulsion selection, and payload before CDR. |
+| REQ-AF-75 | The aircraft shall achieve a top speed of at least 25 m/s in the approved reference mission configuration while retaining adequate controllability and structural margin. The target remains provisional until validated against site wind data before CDR. |
 
 ### 4.9 Human Factors and Logistics
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-90 | The disassembled airframe (wings removed per REQ-AF-13) shall fit within a standard passenger car for transport, without requiring a roof rack, trailer, or van. |
-| REQ-AF-91 | Two people shall be able to assemble the airframe from its transport/storage configuration to flight-ready in under 5 minutes, using no tools - consistent with the quick-release wings (REQ-AF-13) and tool-less hatches (REQ-AF-15). |
+| REQ-AF-90 | In its transport configuration, the complete aircraft and required ground equipment shall fit within the nominated passenger-car cargo envelope without a roof rack, trailer, or van. The reference vehicle and usable cargo envelope shall be defined before PDR. |
+| REQ-AF-91 | Two trained people shall be able to transition the aircraft from its transport configuration to mechanically assembled and electrically connected in less than 5 minutes without tools. Normal preflight inspection and functional checks are excluded from this assembly-time measurement. |
 
 ## 5. Open Items
 
-- **GPS sky-occlusion numeric target (REQ-AF-23)**: PX4/ArduPilot documentation doesn't define one either (Section 3b) - "minimum practical occlusion" is the requirement as written; only open if the team wants a specific angle for detailed design.
-- **Landing gear vs. launch dolly**: this airframe's landing gear (REQ-AF-50) will make the launch dolly (`launch-dolly-requirements.md`) obsolete once built. The dolly remains in active use/development in the meantime, supporting the current Believer airframe while this new airframe is being developed. No action needed against the dolly document now; it should be formally retired/marked superseded once the new airframe's landing gear is flying.
-- **Catapult launch interface (REQ-AF-52)**: catapult system type (bungee, pneumatic, electric winch, etc.) not yet chosen or specified - whether the club already owns or plans a specific system is unknown. Hard-point location, structural load rating, and the tow/release mechanism all depend on that choice and are undefined until it's made.
-- **Tail configuration**: intentionally left open to the team's design judgement (V-tail, conventional, or other). The current Believer is V-tail, listed in Section 3a as reference only - not carried forward as a requirement.
-- **Construction material/method**: not yet decided (composite, foam/EPO, built-up balsa/ply, or a hybrid) - affects weight, crash-repairability, cost, and fabrication path.
-- **Fabrication/build path**: scratch-build in-house vs. a commissioned/contracted build vs. a heavily modified kit - not yet decided, out of scope for this requirements document, but will need its own tracking once design starts (mirrors the same open item already flagged for the custom PDB).
-- **Gimbal axis count** for the camera pod (REQ-AF-60) and **FPV camera mount angle/adjustability** (REQ-AF-61) not yet defined.
-- **Camera pod size/mass range (REQ-AF-60)**: acknowledged as ill-defined and needing further investigation - what range of camera modules the pod should realistically accommodate (from something IMX335-sized up to a larger gimbal-mounted payload) is not yet settled.
-- **Payload mass budget (REQ-AF-71)**: the 30-minute mission-time target is set, but the payload mass allowance it should be designed against is not - the current Believer's manufacturer-quoted ~670g payload capacity is a reference starting point only, not a target for the new design.
-- **Regulatory weight class**: staying at or under 4kg (REQ-AF-02) is worth checking against CASA's RPA weight categories once the design mass is firmer, in case a small margin either way changes the applicable operating rules for BVLOS flight.
-- **Design cruise speed (REQ-AF-73)**: resolved to a provisional 16 m/s via mission-class benchmarking (Section 3e). Would benefit from revisiting once the payload camera (REQ-AF-60) is chosen, so the motion-blur cross-check uses the real sensor rather than the illustrative IMX335 stand-in, and once an actual mission area-coverage-rate target exists.
-- **Top-speed / wind-penetration target (REQ-AF-75)**: a provisional 25 m/s target has been set from comparable-aircraft wind-tolerance data (Section 3e), but this still needs validation against actual wind conditions at the project's specific operating/flying sites, which have not been gathered.
-- **Airspeed envelope generally**: stall speed and the rest of the controlled-airspeed envelope are outputs of the new wing's actual drag polar, not available until that design exists.
-- **CG target precision (REQ-AF-43/44)**: 25-30% MAC and ±5% MAC adjustment travel are provisional figures carried over from the current Believer's conventional-tail, known-stable operating point - they explicitly do not apply if a flying wing is chosen (Section 3, tail configuration open item), which would need its own, likely much narrower, CG band and a finer-resolution adjustment mechanism. A proper stability analysis matched to whichever configuration is chosen is needed before either requirement can be finalised.
+- **Reference mission configuration and energy budget (REQ-AF-02/70/71/73/75)**: define the battery, payload mass, mission profile, atmospheric conditions, and landing reserve used for performance verification. The current Believer's manufacturer-quoted payload capacity is context only.
+- **Serviceability acceptance criteria (REQ-AF-10 to REQ-AF-15)**: assign removal/access times and any permitted tools for the components that require quantitative maintenance targets.
+- **Avionics and RF acceptance limits (REQ-AF-20 to REQ-AF-27)**: define the selected equipment, link-performance thresholds, GNSS thresholds, and acceptable IMU-vibration limits in the system verification plan and interface-control documentation.
+- **Tail and aerodynamic configuration**: intentionally left to the team's design judgement. The current Believer's V-tail is reference only.
+- **Structural concept**: a 3D-printed structure reinforced by carbon rods or tubes is the current baseline concept, not a mandatory solution. The team shall validate the print material, carbon load paths, joints, thermal/creep behaviour, structural allowables, repairability, and achievable mass before PDR.
+- **Fabrication path**: confirm printer access, build-volume constraints, quality control, and whether any specialist fabrication or outsourced work is required.
+- **Ground surface definition (REQ-AF-32/50/51)**: define the representative grass height, surface unevenness, slope, and surface condition used for design and verification.
+- **Camera payload envelope (REQ-AF-60/62)**: define approved camera mass, dimensions, power, required stabilisation, field of view, and normal/hard-landing load cases.
+- **FPV field of view (REQ-AF-61)**: define the required viewing angle and whether in-flight or ground adjustment is needed.
+- **Transport envelope (REQ-AF-90)**: nominate the representative passenger vehicle and usable cargo-space dimensions.
+- **Regulatory weight class**: check the 4kg limit in REQ-AF-02 against the applicable CASA category and intended operating approvals once the design mass is firmer.
+- **Design cruise speed (REQ-AF-73)**: 16 m/s remains provisional until checked against the actual drag polar, propulsion selection, payload camera, and mission area-coverage requirement.
+- **Top speed and wind penetration (REQ-AF-75)**: validate the provisional 25 m/s target against wind data from the intended operating sites.
+- **Airspeed envelope**: derive stall speed, manoeuvring speed, and the remaining controlled-airspeed envelope from the selected aerodynamic design.
+- **CG envelope and adjustment (REQ-AF-40/43/44)**: derive the stable CG range, target, and required adjustment resolution from the selected aerodynamic configuration and approved equipment range.
 
 Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 
@@ -243,3 +243,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 1.1 | 2026-08-26 | Split airspeed into two distinct requirements per Julian: reworded REQ-AF-73 as a single-point design cruise speed (15 m/s, the current Believer's actual as-flown trim) to optimise wing/propulsion efficiency around, rather than a range; added REQ-AF-75, a top-speed target (20 m/s) referenced against the current airframe's `FW_AIRSPD_MAX` and the original manufacturer's recommended cruise speed. Added Section 3d recording the airspeed reference data and the rationale for using the manufacturer's and as-flown figures for two different requirements rather than treating their disagreement as a contradiction |
 | 1.2 | 2026-08-26 | Corrected methodology per Julian - requirements shall be derived primarily from mission need, not the current Believer airframe's specifications. Removed the Believer-derived 15/20 m/s figures as the basis for REQ-AF-73/75; both now call for a mission-based trade study (endurance, area-coverage rate, sensor motion-blur tolerance, regional wind conditions) not yet run, with the Believer's figures demoted to non-authoritative context only (Section 3d, reworded). Added a design-philosophy note to Section 2 stating this principle for the document going forward, and updated Section 5 with the specific mission inputs the airspeed trade study still needs |
 | 1.3 | 2026-08-26 | Ran the design cruise speed trade study called for in Rev 1.2, per Julian's request. Added Section 3e benchmarking against comparable mission-class survey/mapping UAS (Quantum Trinity F90+, WingtraOne, senseFly eBee X - not the Believer), cross-checked against a motion-blur/GSD physics calculation using the IMX335 as an illustrative sensor stand-in. Resolved REQ-AF-73 to a provisional 16 m/s design cruise speed and REQ-AF-75 to a provisional 25 m/s top speed (informed by the Trinity F90+'s demonstrated 12 m/s in-cruise wind tolerance); both remain subject to final validation once the payload camera is chosen and site-specific wind data is gathered |
+| 1.4 | 2026-12-08 | Reworked the requirements to state outcomes and interfaces rather than preferred design solutions. Removed the twin-motor/contra-rotating propulsion requirement (REQ-AF-30), component-reuse requirement (REQ-AF-31), and catapult-interface requirement (REQ-AF-52). Replaced the landing-gear prescription with a requirement for self-powered takeoff and landing from grass within 100m without hand launch or external launch/recovery equipment (REQ-AF-50). Moved altitude figures to the operating design basis; clarified deliberate stakeholder constraints; and rewrote serviceability, EMI, vibration, CG, payload, performance, transport, and assembly requirements for objective verification. |
