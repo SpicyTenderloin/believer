@@ -2,6 +2,9 @@
 
 All notable changes to the Believer project repo are logged here, most recent first.
 
+## 2026-12-10
+- Added `docs/assets/diagrams/ruddervator-side-view-dimensions.png`, the approximate hand-measured side-view geometry of one ruddervator element, including the fixed tip, control surface, hinge line, linkage position and key dimensions. Linked it from the actuator-output section of `docs/engineering/ICD.md` and advanced that document to revision 2.14.
+
 ## 2026-12-07
 - Synced the standing commit-and-push authority into the local Codex allow-list, per Julian's approval. Added `.Codex/settings.local.json` to `.gitignore` and updated `AI-context/authorities.md` to record the Codex sync alongside the existing Claude setting.
 - Added `docs/engineering/launch-dolly-stl/`, per Julian: an STL for each printed part of the launch dolly (16 files, 35 parts for one dolly), exported from Fusion "Dolly" v20 and its linked designs at their latest versions (Front Tee v7, Rear Tee v2, Rear Rest Tee v2, Rear-Coupler v5, Wing Support v2, Rear Support v2, Rear Wheel v10) by script ClaudeExportPrints, then laid on the largest flat face (the split face for the clamps). The README lists each file with its part, quantity, material, size on the bed and orientation, and flags the tray, ramp head and tail cradle orientations for checking in the slicer. Linked from the Printed Fittings section of `docs/engineering/launch-dolly.md`.

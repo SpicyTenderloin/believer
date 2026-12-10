@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | ICD-BELIEVER-001 |
-| **Revision** | 2.13 |
-| **Date** | 2026-10-12 |
+| **Revision** | 2.14 |
+| **Date** | 2026-12-10 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -105,6 +105,12 @@ Roll/pitch/yaw torque contribution and mixer trim per control surface, as config
 | 4 | Right V-Tail | 0.00 | 0.50 | -0.50 | 0.00 |
 
 V-tail yaw-effectiveness coefficients restored 2026-09-02 from ±0.85 to the PX4 type-default ±0.50 (`docs/engineering/build-checklist.md` CTL-06) - the ±0.85 pair had been mistakenly treated as an "85% rudder mix" (a conventional transmitter-mixer percentage), when these are actually actuator-effectiveness coefficients used by the control allocator; see CTL-06's background notes for the full explanation. Aileron mixer trims rechecked and updated following the CTL-06 PWM endpoint recalibration - no longer the 2026-07-10 TMAC session's original values. Pitch and yaw on the V-tail servos are both driven through PX4's ruddervator mixing (Section on the V-tail actuator outputs above).
+
+#### Ruddervator Geometry
+
+The following side-view drawing records the approximate, hand-measured geometry of one ruddervator element, including the fixed tip, control surface, hinge line and linkage position.
+
+![Ruddervator side-view dimensions](../assets/diagrams/ruddervator-side-view-dimensions.png)
 
 #### Connected Devices
 
@@ -392,3 +398,4 @@ Tracked in [AI-context/open-items.md](../../AI-context/open-items.md).
 | 2.11 | 2026-10-10 | Julian confirmed the channel-value logic for SA and SD directly: Loiter active at SA = 100%, Armed at SD = 100%, Disarmed at SD = -100% - consistent with the existing Up/Down table. SC (Return) remains the only unconfirmed switch. Also fixed `gx12-front-switches.png` and `gx12-top-switches.png` directly (Python/Pillow, available in this environment) rather than leaving them as a manual-only open item - see the RC Channel Map and CTL-04 in `docs/engineering/build-checklist.md` |
 | 2.12 | 2026-10-12 | Cross-referenced the ground-side RFD900x modem's own parameter backup (INT-04) - moved from the repo root into the new `docs/operations/backups/GCS RFD900 Modem Backup/` folder, alongside the project's other dated hardware backups |
 | 2.13 | 2026-10-12 | Corrected INT-02d/f, the actuator connected-devices table, and the motor spec block, which had never been updated after the MN3110 KV700 failed (2026-09-26) and was replaced by the reinstalled T-Motor U5 KV400 (PROP-11, 2026-09-30) - all still described the removed MN3110. Updated to the U5 KV400: KV/current rating, the 12x6E propeller (was still showing the 11x7" Hobbyrama), and the PWM Max endpoints (1800 was the MN3110-era ceiling; the live value, confirmed from the maiden flight's own embedded parameters, is 2000). Corrected the propeller-rotation row, which incorrectly stated contra-rotation was "confirmed not required" - the maiden flight found the opposite (roll-authority asymmetry, contra-rotating propellers now a decided Critical fix, PROP-12) |
+| 2.14 | 2026-12-10 | Added the approximate, hand-measured ruddervator side-view drawing under INT-02, documenting the fixed tip, control surface, hinge line, linkage position and key dimensions |
