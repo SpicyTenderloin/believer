@@ -712,5 +712,6 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - The model reads about 19% high against the stand at 10 A per motor and 3% high at 14.6 A, so the thrust at first movement is uncertain by about 20%.
 - The last second of run 3 was left out of the fit. Acceleration dropped there while the dolly was turning right under rudder.
 - Julian suspects unequal thrust, not misaligned motors, as the cause of the left yaw. Claude's lever-arm estimate supports this; it is not measured.
+- Runway measured from `docs/operations/site-imagery/`, per Julian. The image is in Web Mercator, so its 0.15 m pixels are 0.133 m on the ground at this latitude. Measuring at 0.15 m overstates lengths by about 13%. The mown edge was traced by eye, to about 1 m.
 
 See [open-items.md](open-items.md) for what's still missing.

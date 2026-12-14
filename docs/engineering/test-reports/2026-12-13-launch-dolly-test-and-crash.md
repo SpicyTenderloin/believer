@@ -20,7 +20,7 @@ The log is consistent with repeated stalls during hard pull-ups, as the pilot su
 
 The dip after release came from leaving the dolly at about stalling speed and then letting the elevator go to neutral. Up elevator applied just before release probably triggered the early departure. Throttle was already full, and the log shows no sign of the dolly catching the aircraft.
 
-The aircraft had enough thrust to accelerate itself and the dolly, despite club members' doubts. It started rolling at 60 to 74% throttle and reached 8.9 m/s in 15.9 m. That was too slow to fly away cleanly, and reaching 12 m/s needs an estimated 31 m at full throttle. See *Takeoff Performance on the Dolly*.
+The aircraft had enough thrust to accelerate itself and the dolly, despite club members' doubts. It started rolling at 60 to 74% throttle and reached 8.9 m/s in 15.9 m. That was too slow to fly away cleanly, and reaching 12 m/s needs an estimated 31 m at full throttle. The 109 m main strip has room for that and for stopping, if the run starts near one end. See *Takeoff Performance on the Dolly*.
 
 The dolly can launch the aircraft. Clean release and repeatability are not demonstrated. The aircraft must not fly again until the damage is assessed and the left roll is explained - see *Outstanding*.
 
@@ -116,7 +116,28 @@ A headwind shortens these: 3 m/s would cut the 31 m to about 18 m.
 
 **Tyres.** The dolly ran on bare 144 mm rims. The design has 220 mm tyres, which should roll more easily over grass and bumps. They also add about 0.74 kg, so the estimated roll to 12 m/s is about 33 m if they cut rolling resistance by 20%, and 37 m if they do not cut it at all. They would need to cut it by roughly 30% to shorten the roll. The likelier benefits are easier starting and a smoother run. This needs a test.
 
-**Is the distance acceptable?** About 30 m to a safe speed looks reasonable for a grass runway, but the usable length at the field is TBD.
+**Is the distance acceptable?** Yes, if the run starts near the end of the main strip and uses full throttle. The runway was measured from the [aerial image of the field](../../operations/site-imagery/bnemac-field-aerial-2026-06-22.jpg):
+
+![Mown runway area with measured lengths and the three ground runs](../../assets/test-reports/2026-12-13-launch-dolly-test-and-crash/runway-measurement-2026-12-13.png)
+
+Nearmap image, 2026-06-22. The dashed line is the mown edge, traced by eye. Arrows show the longest straight run with 5 m clear on each side. Circles mark where each run started.
+
+| | Value |
+|---|---|
+| Main strip, straight run | 109 m, on about 351°/171° |
+| Main strip width | About 34 m at the northern end and 25 to 29 m at the southern end |
+| South-west arm, straight run | 84 m, on about 40°/220° |
+| Mown grass ahead of run 3 at its start | 55 m |
+
+The test for a safe takeoff is room to reach flying speed and still stop if something goes wrong. Stopping from 12 m/s takes up to an estimated 57 m with the throttle closed, since the dolly has no brakes. The model overestimates the stop on run 2, so the real distance may be shorter.
+
+| Takeoff at 12 m/s, no wind | To reach 12 m/s | To reach 12 m/s, then stop | Fits the 109 m strip? |
+|---|---|---|---|
+| 100% throttle | 31 m | 88 m | Yes, from near the end |
+| 90% throttle | 43 m | 100 m | Barely |
+| 80% throttle | 70 m | 127 m | No |
+
+Run 3 started partway along the strip and crossed it diagonally. It had room to reach 12 m/s, but not to stop from that speed before the mown edge. Start the next run near one end of the main strip and point along it, if the wind allows. The dolly must also track straight, because it drifted up to 2.7 m sideways under power on these runs.
 
 ### Separation
 
@@ -277,6 +298,5 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 
 - The pilot's account of the left stick inputs at t = 26 and 30 s.
 - Weigh the dolly, with and without tyres. Repeat a ground run with the tyres fitted and compare the throttle at first movement, acceleration and slowdown.
-- Record the usable runway length at the field.
 
 Full detail and task tracking: [`docs/engineering/build-checklist.md`](../build-checklist.md). Provenance and decision history: [`AI-context/project-notes.md`](../../../AI-context/project-notes.md).
