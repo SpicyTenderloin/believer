@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.15 |
+| **Revision** | 0.16 |
 | **Date** | 2026-12-15 |
 | **Status** | Draft |
 
@@ -175,7 +175,7 @@ The following are known to matter but aren't specified yet, pending the open ite
 - Sideways stability (REQ-DOL-01) on the 470 mm front and 420 mm rear track, without outriggers - estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`): tipping needs at least 0.83 g sideways, above the grip available on grass, and a wing tip touches the ground first, at 24° of roll. Rests on an estimated aircraft CG height and an assumed wing dihedral (none) and tip chord (220 mm); to confirm with a tilt test on the built dolly.
 - Propeller disc clearance to the trays, ramps and front wheels - with the propeller position scaled from the manufacturer drawing (motor station about 293 mm, propeller plane about 60 mm ahead of the wing leading edge), the ramp lips sit about 44 mm behind the discs and the front tyres are about 60 mm from them, against the 75 mm used for the concept model. Depends on the motor spanwise station and propeller plane position, neither measured.
 - Clearance along the separation path over the ramp lips for the final geometry - TBD.
-- Release speed and tray angle - on the first launch (2026-12-13) the aircraft left at 8.9 m/s ground speed and about 8 m/s indicated, below the 11-13 m/s target, and still at its resting angle of about 5° rather than at a lower AoA after a tail rise. Up elevator applied about 0.15 s earlier probably triggered the release, but the aircraft was already close to lifting off at that angle. It then dipped and touched the ground. The tray angle stays at 5°, to avoid reprinting the trays. The next launch will let the aircraft leave on its own in Stabilized (`docs/operations/manual.md`, Section 8). The release speed this gives is still to be measured. See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
+- Release speed and tray angle - on the first launch (2026-12-13) the aircraft left at 8.9 m/s ground speed and about 8 m/s indicated, below the 11-13 m/s target, and still at its resting angle of about 5° rather than at a lower AoA after a tail rise. Up elevator applied about 0.15 s earlier probably triggered the release, but the aircraft was already close to lifting off at that angle. It then dipped by about 0.2 m, with a sharp jolt whose cause is not confirmed. The tray angle stays at 5°, to avoid reprinting the trays. The next launch will let the aircraft leave on its own in Stabilized (`docs/operations/manual.md`, Section 8). The release speed this gives is still to be measured. See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
 - Quantified unevenness the dolly must tolerate (REQ-DOL-14) - "some level of unevenness" confirmed qualitatively, but no bump height/frequency spec yet. For roll, a drop of about 90 mm under one side (allowing 2x dynamic overshoot) brings a wing tip to the ground.
 - Whether the dolly needs to handle crosswind/directional stability during the roll, or is intended for calm/near-headwind conditions only.
 
@@ -200,3 +200,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.13 | 2026-12-14 | Section 6: noted that up elevator probably triggered the early release on the first launch |
 | 0.14 | 2026-12-15 | Section 6: elevator technique at release decided (natural separation, in Stabilized); the tray angle remains open |
 | 0.15 | 2026-12-15 | Section 6: tray angle kept at 5°; the release speed with natural separation is still to be measured |
+| 0.16 | 2026-12-15 | Section 6: the jolt after release on the first launch is no longer described as a ground touch; its cause is not confirmed |

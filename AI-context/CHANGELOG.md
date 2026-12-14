@@ -3,6 +3,7 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-15
+- `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`: the "hard contact" after leaving the dolly is now described as a jolt of unconfirmed cause, after Julian questioned it. Added the log evidence, the alternatives and what to inspect, and relabelled the separation plot. `launch-dolly-requirements.md` (rev 0.16), `open-items.md` and `project-notes.md` updated to match.
 - Launch dolly trays stay at 5°, per Julian, to avoid reprinting. Updated `launch-dolly-requirements.md` (rev 0.15), `launch-dolly.md`, `2026-12-13-launch-dolly-test-and-crash.md`, `open-items.md` and `project-notes.md`.
 - `docs/operations/manual.md` (rev 1.2), per Julian: the launch dolly takeoff now uses Stabilized throughout instead of Manual, with natural separation, ground speed callouts and a 50 m abort point. `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md` gained a comparison of what Stabilized would have commanded. `launch-dolly-requirements.md` (rev 0.14), `open-items.md` and `project-notes.md` updated to match.
 - `docs/engineering/requirements/custom-airframe-requirements.md` (rev 1.5), per Julian: added REQ-AF-53, landing gear required and ideally retractable. Roadmap updated to refer to it.
