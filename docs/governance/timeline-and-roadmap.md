@@ -48,6 +48,19 @@ The aircraft crashed on 2026-12-13, on its second flight, and is damaged. It wil
 
 ## Roadmap
 
+### Scope: Two Airframes
+
+The roadmap covers the whole project, across two airframes:
+
+| | Current Believer | Custom airframe |
+|---|---|---|
+| **Role** | Flight testing, and developing the avionics and payload | Long-term observation platform, replacing the Believer |
+| **Takeoff** | Pilot-flown from the launch dolly, then Mission mode in the air | Automatic, from its own landing gear |
+| **Landing** | On its belly | On its own landing gear |
+| **Landing gear** | None | Planned, ideally retractable |
+
+The launch dolly is an interim solution for the Believer only. Automatic takeoff from the dolly is not planned: PX4 steers a takeoff with a steerable wheel, not the rudder, so it would need custom firmware or a steerable dolly. When the custom airframe will be designed and built is TBD.
+
 ### Phase 1 - First Flight (Complete, 2026-10-11)
 
 The maiden flight was flown in a mix of Manual, Acro, Stabilized, Position Hold, and Mission modes with no crash or structural incident - see `docs/engineering/test-reports/2026-10-11-maiden-flight.md`. PID auto-tune succeeded; the mission flew without rejection or fault.
@@ -87,7 +100,7 @@ Extend the platform with advanced autonomous flight and sensing capabilities.
 Key activities:
 - Source and procure appropriate LiDAR (terrain following, obstacle avoidance, or precision landing)
 - Install and configure LiDAR
-- Configure and validate auto takeoff procedure
+- Configure and validate auto takeoff on the custom airframe
 - Configure and validate auto land procedure
 - Develop and test autonomous mission profiles
 
@@ -110,13 +123,14 @@ Capabilities not required for current flight-readiness but planned for later pha
 | Category | Task | Notes |
 |---|---|---|
 | Airframe | Custom airframe | New custom-designed airframe to replace the commercial MakeFlyEasy Believer airframe - see `docs/engineering/requirements/custom-airframe-requirements.md` |
+| Airframe | Landing gear | For the custom airframe, ideally retractable. Needs a wheel PX4 can steer for automatic takeoff. Retraction adds mass, complexity and a failure mode, so compare it with fixed gear. Blocked by: Custom airframe |
 | Power | Custom power distribution board | Bespoke PDB to replace the Holybro PM03D - see `docs/engineering/requirements/power-distribution-board-requirements.md` |
-| Airframe | Launch dolly | Releasable ground-roll launch cart, replacing the current assisted hand launch - design decided (tail-rising trolley), not yet built - see `docs/engineering/requirements/launch-dolly-requirements.md`. Interim solution for the current Believer airframe - expected to be made obsolete by the custom airframe's own landing gear once built |
+| Airframe | Launch dolly | Releasable ground-roll launch cart, replacing the assisted hand launch. Built and first used 2026-12-13; clean release and repeatability still to be demonstrated - see `docs/engineering/requirements/launch-dolly-requirements.md`. Interim solution for the current Believer airframe - expected to be made obsolete by the custom airframe's own landing gear once built |
 | Airframe | Parachute/payload bay servo | Install a servo in the parachute bay and wire it for parachute or payload deployment |
 | Avionics | Companion computer mount | Design and install a mount for the companion computer inside the airframe |
 | Avionics | Camera mount | Design and install a mount for the IMX335 5MP USB camera |
 | Payload | Configure camera to record on arm | Configure the companion computer to begin camera recording automatically when the aircraft arms. Blocked by: Companion computer mount, Camera mount |
 | Sensors | Source LiDAR | Identify and procure an appropriate LiDAR unit for terrain following, obstacle avoidance, or precision landing |
 | Sensors | Install LiDAR | Mount and wire the LiDAR; configure PX4 driver and distance sensor parameters. Blocked by: Source LiDAR |
-| Configure and Tune | Configure auto takeoff | Configure and test PX4 hand-launch or runway takeoff procedure for autonomous departure. Blocked by: Install LiDAR |
+| Configure and Tune | Configure auto takeoff | Custom airframe only. Configure and test PX4's runway takeoff (`RWTO_TKOFF`, `FW_W_EN`), which holds heading with a steerable wheel. Blocked by: Custom airframe, Landing gear |
 | Configure and Tune | Configure auto land | Configure and test PX4 automated landing approach and touchdown sequence. Blocked by: Install LiDAR |

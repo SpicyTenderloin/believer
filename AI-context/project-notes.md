@@ -715,4 +715,11 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - Runway measured from `docs/operations/site-imagery/`, per Julian. The image is in Web Mercator, so its 0.15 m pixels are 0.133 m on the ground at this latitude. Measuring at 0.15 m overstates lengths by about 13%. The mown edge was traced by eye, to about 1 m.
 - Julian confirmed the takeoff directions: either way on the strip parallel to the clubhouse, and only away from the clubhouse on the cross strip. Julian also pointed out the fence in front of the clubhouse, so the cross strip starts 5 m clear of it (58 m, not 66 m). Headings were measured from the image. Magnetic headings use the 11.2° east declination stored in `EKF2_MAG_DECL`.
 
+**Automatic takeoff (2026-12-15).** Julian asked whether PX4 would use the rudder to track straight in an automatic takeoff. Checked in the PX4 1.16.1 source: it would not.
+
+- With `RWTO_TKOFF` = 0 (current), PX4 assumes a hand launch and does not control yaw. With it at 1, the heading controller and the pilot's yaw stick both go only to the steering wheel output. The V-tail gets yaw-rate damping alone, about 3% rudder at 10°/s.
+- Julian rejected hand launch as an alternative, since its problems are why the dolly was built.
+- Julian plans landing gear on the custom airframe, ideally retractable. The roadmap now puts automatic takeoff on that airframe and keeps the Believer's dolly takeoff pilot-flown.
+- Manual for the ground roll is Claude's recommendation, accepted by Julian for the manual. It has not been flown.
+
 See [open-items.md](open-items.md) for what's still missing.

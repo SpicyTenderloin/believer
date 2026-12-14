@@ -3,6 +3,8 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-15
+- `docs/operations/manual.md` (rev 1.1), per Julian: added a provisional launch dolly takeoff procedure as the normal launch, with Manual for the ground roll. Hand launch is now a fallback.
+- `docs/governance/timeline-and-roadmap.md`, per Julian: added a scope section covering the current Believer and the custom airframe. Automatic takeoff moved to the custom airframe, landing gear (ideally retractable) added, and the launch dolly entry corrected to show it is built. `open-items.md` and `project-notes.md` updated to match.
 - `docs/operations/site-imagery/bnemac-runway-headings.png` and `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`, per Julian: shortened the cross strip from 66 to 58 m to clear the fence in front of the clubhouse, and marked the fence on both figures. `project-notes.md` updated to match.
 
 ## 2026-12-14
