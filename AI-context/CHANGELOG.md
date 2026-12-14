@@ -3,6 +3,7 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-15
+- `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`: closed the question about the two left stick inputs late in the flight. Julian does not remember them, so the reasons are recorded as not known.
 - `docs/operations/manual.md` (rev 1.3), per Julian: every test must now be filmed, including ground tests, because the lack of video left the jolt below unresolved. `test-report-format.md` now asks for the video link.
 - `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`: the "hard contact" after leaving the dolly is now described as a jolt that may have been a brief touch on the ground, after Julian questioned it. Added the log evidence and the pilot's recollection, and relabelled the separation plot. `launch-dolly-requirements.md` (rev 0.17), `open-items.md` and `project-notes.md` updated to match.
 - Launch dolly trays stay at 5°, per Julian, to avoid reprinting. Updated `launch-dolly-requirements.md` (rev 0.15), `launch-dolly.md`, `2026-12-13-launch-dolly-test-and-crash.md`, `open-items.md` and `project-notes.md`.

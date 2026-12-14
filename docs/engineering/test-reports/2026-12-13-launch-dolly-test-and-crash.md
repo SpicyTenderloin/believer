@@ -221,9 +221,9 @@ This shows the commands only. With different commands the aircraft would have mo
 
 **Full throttle, t = 11.5 to 22.5 s.** The aircraft was banked left for the entire climb, by 36° on average and up to 67°. The roll stick was never left of centre and averaged 42% right.
 
-**Reduced throttle, from t = 22.6 s.** With throttle cut to about 72% and right stick held, the aircraft rolled from 55° left to 34° right in 3 s. This was the only time the wings came level. The pilot then applied left stick, and the aircraft rolled back left to about 80° by t = 28 s, with the stick near centre for the last part of the roll.
+**Reduced throttle, from t = 22.6 s.** With throttle cut to about 72% and right stick held, the aircraft rolled from 55° left to 34° right in 3 s. This was the only time the wings came level. The pilot then applied left stick from about t = 25.7 to 27.3 s. The aircraft passed through level at about t = 26.3 s and rolled on to about 80° left by t = 28 s, with the stick near centre for the last part of the roll. The first part of this input fits levelling the wings. The pilot does not remember the reason for it.
 
-**Final descent, from t = 28.4 s.** Height peaked at about 33 m with indicated airspeed near 8 m/s. The nose fell to 45° down. The stick was fully left from about t = 30.3 to 30.9 s, when the aircraft was already banked steeply left; the reason is not established. Full back stick and then full right stick followed, but the aircraft rolled rapidly left through inverted and hit the ground at t = 32.2 s (31 g recorded).
+**Final descent, from t = 28.4 s.** Height peaked at about 33 m with indicated airspeed near 8 m/s. The nose fell to 45° down. The stick was fully left from about t = 30.3 to 30.9 s, when the aircraft was already banked steeply left. The pilot does not remember this input, so the reason is not known. Full back stick and then full right stick followed, but the aircraft rolled rapidly left through inverted and hit the ground at t = 32.2 s (31 g recorded).
 
 ![GPS track of the flight](../../assets/test-reports/2026-12-13-launch-dolly-test-and-crash/flight-track-2026-12-13.png)
 
@@ -328,7 +328,6 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 
 **Investigation, not blocking:**
 
-- The pilot's account of the left stick inputs at t = 26 and 30 s.
 - Weigh the dolly, with and without tyres. Repeat a ground run with the tyres fitted and compare the throttle at first movement, acceleration and slowdown.
 
 Full detail and task tracking: [`docs/engineering/build-checklist.md`](../build-checklist.md). Provenance and decision history: [`AI-context/project-notes.md`](../../../AI-context/project-notes.md).
