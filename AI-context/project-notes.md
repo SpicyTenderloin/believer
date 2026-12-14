@@ -693,4 +693,11 @@ Julian's laptop was the ground station, so its two telemetry logs were added to 
 
 Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees were Senior BNEMAC Members, that the right motor bearing had not been fixed before the flight, and that the propellers were a 12x6E on the left and a 12x6EP on the right, counter-rotating inwards. Claude's reading: a dragging right bearing should pull the aircraft right, so it does not by itself explain the left tendency. The thrust of each side still needs measuring.
 
+**Left roll re-analysis (2026-12-14).** Julian asked what causes the left roll, what the autopilot did about it, whether it follows throttle, and whether PX4 ever uses differential thrust or differential aileron. Claude re-analysed the maiden flight log and Julian asked for the findings to go in the maiden flight report.
+
+- Method: least-squares fits on 20 Hz data from above 12 m height, leaving out the autotune runs. Thrust was taken as proportional to throttle squared. True airspeed came from GPS velocity and PX4's wind estimate, because the airspeed sensor appears to read low. Sideslip came from sideways acceleration divided by airspeed squared, not from PX4's own estimate, which assumes sideslip is near zero.
+- Yaw acceleration fit (R² 0.77): thrust -71°/s² at full throttle, rudder +286°/s² at full deflection and 20 m/s, hence about a quarter rudder to cancel.
+- Correction to the first version of the report: it treated Acro as direct stick-to-surface. Acro is rate-controlled in roll, and only Manual is direct. PX4 made no yaw correction in either mode.
+- Not resolved: the fits cannot tell unequal thrust from misaligned thrust lines, since both yaw the aircraft in proportion to thrust.
+
 See [open-items.md](open-items.md) for what's still missing.

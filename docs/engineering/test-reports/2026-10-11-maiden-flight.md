@@ -14,7 +14,7 @@ Unless stated otherwise, t = 0 throughout this report is arming (t = 0.11s by th
 
 On 11 October 2026, the Believer completed its maiden flight at the BNEMAC field. The aircraft was armed for 24 minutes 47 seconds, airborne from takeoff (t = 32.6s) to landing (t = 1482.5s, disarmed t = 1486.0s), and completed most of the planned test-plan phases before landing successfully following an aborted first approach.
 
-The hand launch left little margin above stall and is not recommended for future flights. Flight-log analysis confirmed the pilot's report of reduced roll response to the right relative to the left; common-direction propeller torque is a plausible but unconfirmed contributor. Post-flight inspection found a defective bearing in the right motor.
+The hand launch left little margin above stall and is not recommended for future flights. Flight-log analysis confirmed the pilot's report of reduced roll response to the right relative to the left; later analysis found that power yaws the nose left and the resulting sideslip rolls the aircraft left. The cause of the yaw is not established. Post-flight inspection found a defective bearing in the right motor.
 
 The RFD900x telemetry link dropped 18 times, three exceeding the 10s data-link-loss timeout. `NAV_DLL_ACT` had been set to 0 (Disabled) before the flight, so none of these triggered an automatic Return-to-Launch; this is a documented configuration decision, not a fully closed issue, since it also removes PX4's automatic response to a genuine telemetry failure. Separately, PX4's airspeed validator rejected the differential-pressure sensor 16.4s after takeoff and did not revalidate it in flight, despite the raw sensor continuing to produce plausible readings throughout - sensor accuracy itself has not been independently confirmed.
 
@@ -251,15 +251,45 @@ Sink rate was not constant: shallow initially (0.3-1.2 m/s), steepening through 
 
 ### Lateral Control and Propulsion Effects
 
-**Observation.** The pilot reported difficulty rolling right, particularly at higher throttle, and flagged they might have the direction confused. Stick-to-roll-rate sensitivity in Manual/Acro (direct stick-to-surface mapping, |stick| > 0.3) measured 32°/s per unit stick to the right versus 75°/s per unit stick to the left - more than double the authority to the left, matching the pilot's account directly. A separate check - the mean roll-torque the rate controller commanded to hold wings level in Stabilized/Position Hold (near-zero commanded roll rate, so purely correcting a disturbance, not executing a turn) - found a persistent rightward correction through the mid-to-high throttle range, consistent in direction with the stick-sensitivity finding, though not cleanly monotonic with throttle in this data. Nearly all right-roll samples in this flight happened to be at higher throttle, so the pilot's specific claim that right rolls ease at low throttle could not be directly checked both ways.
+*Revised 2026-12-14 after a second analysis of this flight's log. It replaces the earlier conclusion that propeller torque was the likely cause.*
 
-**Interpretation.** PX4's control allocation assigns zero lateral offset to both motors (`CA_ROTOR0_PY` = `CA_ROTOR1_PY` = 0); both motor outputs were commanded identically at every sample (`MAIN4`/`MAIN6`, bit-for-bit, 14,871 samples). The asymmetry is therefore not a control-allocation or mixing artefact. It is consistent with reaction torque from both propellers spinning the same direction (no second prop to cancel it) - the mechanism the pilot suspected - but this has not been isolated from other possible contributors, including airframe asymmetry and the right motor's bearing fault found post-flight.
+**Observation.** The pilot reported difficulty rolling right, particularly at higher throttle, and flagged they might have the direction confused. The log confirms it. With the roll stick more than 30% over in Manual or Acro, the aircraft rolled at 32°/s per unit of stick to the right and 75°/s to the left. The comparison is not like for like: the right-stick samples averaged 80% throttle and the left-stick samples 59%.
 
-**Related findings.** Stabilized mode does not use differential thrust for roll, and neither does any other mode on this airframe - roll is 100% aileron everywhere, a control-allocation-level setting, not something that changes between modes. The throttle command path is also identical across Manual, Acro and Stabilized (same linear stick-to-output relationship, statistically indistinguishable across all three; Position Hold/Loiter shows almost no throttle-stick dependence, as expected since TECS manages throttle automatically there). The "less punchy" feel the pilot described in Stabilized is therefore more likely explained by that mode's attitude control damping out the pitch/roll disturbance that thrust changes cause, rather than a different throttle response - inference from the aircraft's architecture, not separately measured here. Takeoff requires full throttle to reach safe climb-out speed, which is also where the torque effect is strongest - the same finding, not a separate one.
+**Finding: power yaws the nose left, and the sideslip rolls the aircraft left.** The left roll is mainly a result of yaw, not a direct rolling force from the propellers or wing.
+
+![Sideslip against power, and autopilot aileron against sideslip](../../assets/test-reports/2026-10-11-maiden-flight/roll-tendency-power-and-sideslip-2026-10-11.png)
+
+- **Power causes the yaw.** A fit of yaw acceleration against the controls, sideslip and throttle explains 77% of its variation. It gives a left yaw at full throttle and 20 m/s that needs about a quarter of full right rudder to cancel. The direction is the same in each half of the flight fitted separately, and in Manual and Acro alone.
+- **Sideslip causes the roll.** In the autopilot-levelled modes, the right aileron needed to hold the wings level follows sideslip closely (correlation 0.88). Once sideslip is accounted for, power has no remaining left-roll effect.
+- **With little power the tendency goes away.** This makes a twisted wing, an off-centre CG or a fixed aileron offset unlikely as the main cause.
+- **Right aileron makes it worse.** It also yaws the nose left (adverse yaw), which adds to the sideslip it is fighting.
+
+**What the autopilot did.** Sideslip is not measured directly. It is inferred from sideways acceleration, scaled for airspeed. Figures are 1 s averages with bank under 20° and roll rate under 10°/s, in Stabilized, Position Hold and Mission modes.
+
+| Power relative to airspeed (throttle² ÷ (airspeed / 20 m/s)²) | Average aileron applied | Samples |
+|---|---|---|
+| Below 0.3 | 4% left | 37 |
+| 0.3 to 0.6 | None (under 1%) | 116 |
+| 0.6 to 0.9 | 11% right | 81 |
+| Above 0.9 | 25% right | 24 |
+
+- **Stabilized:** the autopilot also held right rudder, 10% on average. That removed most of the sideslip, so little aileron was needed.
+- **Acro:** the autopilot controls roll rate but leaves yaw alone. With the stick centred it held 17% right aileron on average, and the aircraft still rolled left at 5°/s. Its automatic roll trim was at or near its limit for 48% of the time in Acro.
+- **Manual:** no correction of any kind. The pilot used no significant rudder.
+
+**Correlation with throttle.** Throttle position alone is a weak predictor of the aileron needed (correlation 0.15). Power relative to airspeed is better (0.43), because the same thrust has more effect when the aircraft is slow. The tendency is therefore strongest at full throttle and low speed, which is takeoff and climb-out.
+
+**Differential thrust: never used.** Both motors received exactly the same command at every sample (`MAIN4`/`MAIN6`, 14,871 samples). PX4 is configured with both motors on the centreline (`CA_ROTOR0_PY` = `CA_ROTOR1_PY` = 0), so it cannot use them to yaw or roll in any mode. Roll is controlled by the ailerons alone.
+
+**Differential aileron: never used.** The two aileron commands were exactly equal and opposite at every sample, in every mode, and the flap and spoiler commands were zero throughout. Both servos centre at 1528 µs and reach 1978 µs at full right and 1100 µs at full left, so right roll has about 5% more servo travel than left. This describes the commands only. Whether the linkages turn them into equal up and down movement has not been measured.
+
+**Cause of the yaw: not established.** Candidates are unequal thrust (the left side weaker), motor thrust lines that are not parallel to the fuselage, and propeller slipstream or torque from two propellers turning the same way. The left tendency remained on 2026-12-13 with counter-rotating propellers, which makes the last one unlikely as the main cause. The right motor's bad bearing would be expected to pull the nose right, so it does not explain this either.
+
+**Related findings.** The throttle command path is identical across Manual, Acro and Stabilized (same linear stick-to-output relationship, statistically indistinguishable across all three; Position Hold/Loiter shows almost no throttle-stick dependence, as expected since TECS manages throttle automatically there). The "less punchy" feel the pilot described in Stabilized is therefore more likely explained by that mode's attitude control damping out the pitch/roll disturbance that thrust changes cause, rather than a different throttle response - inference from the aircraft's architecture, not separately measured here. Takeoff requires full throttle to reach safe climb-out speed, which is also where the left yaw is strongest.
 
 Per-motor thrust output cannot be verified from this log - both motors received identical commands, so any imbalance would originate in the motors/ESCs/propellers themselves, but no per-motor current or RPM telemetry exists to check it directly. This is an existing instrumentation gap, more important to close now that a bearing fault has been found in the right motor (see *Post-Flight Inspection Findings*); a side-by-side thrust-stand comparison of the two installed motors is the more immediate option.
 
-**Decision.** Contra-rotating propellers are needed before the next flight. Tracked in `AI-context/open-items.md`.
+**Decision at the time.** Contra-rotating propellers are needed before the next flight. They were fitted for the 2026-12-13 flight and the left tendency remained. The cause is now tracked as CTL-11 in `docs/engineering/build-checklist.md`.
 
 ### Other anomalies observed
 
@@ -272,13 +302,13 @@ Per-motor thrust output cannot be verified from this log - both motors received 
 
 Not from the log - found during post-flight inspection of the airframe:
 
-- **Right motor bearing**: a bad bearing was found in the right motor. Needs rectifying before the next flight, and may be relevant to the motor-balance question in *Lateral Control and Propulsion Effects* - a degraded bearing is a plausible contributor to an actual thrust/efficiency difference between the two motors, independent of the identical commands PX4 sent them. Tracked in `AI-context/open-items.md`.
+- **Right motor bearing**: a bad bearing was found in the right motor. Needs rectifying before the next flight, and may be relevant to the motor-balance question in *Lateral Control and Propulsion Effects* - a degraded bearing could reduce the right motor's thrust. That would yaw the nose right, so it does not explain the left tendency. Tracked in `AI-context/open-items.md`.
 
 ## Conclusions and Limitations
 
 The maiden flight established basic airworthiness and exercised Position Hold, Stabilized, Acro and Mission modes, PID auto-tune, and a go-around/power-off landing, without a crash or structural incident. It also surfaced handling and avionics issues - roll authority, airspeed validation, and telemetry-failsafe configuration - that should be addressed before the flight-test envelope is expanded.
 
-The airspeed sensor hardware operated normally throughout the flight; the near-total `airspeed_validated` invalidity was a validator configuration issue (see *Airspeed System Assessment*), though independent confirmation of sensor accuracy is still outstanding. The roll-authority asymmetry is real and matches the pilot's report, and is not a control-allocation artefact; its proposed cause (common-direction propeller torque) is plausible but unconfirmed. The `NAV_DLL_ACT` failsafe change is supported by this flight's own link behaviour but trades away an automatic response to genuine telemetry loss, and the dropouts' root cause remains open.
+The airspeed sensor hardware operated normally throughout the flight; the near-total `airspeed_validated` invalidity was a validator configuration issue (see *Airspeed System Assessment*), though independent confirmation of sensor accuracy is still outstanding. The roll-authority asymmetry is real and matches the pilot's report, and is not a control-allocation artefact; it comes mainly from power yawing the nose left. The cause of that yaw is not established. The `NAV_DLL_ACT` failsafe change is supported by this flight's own link behaviour but trades away an automatic response to genuine telemetry loss, and the dropouts' root cause remains open.
 
 **Not established by this flight:** a reliable Phase E (Cruise Efficiency Sweep) power-vs-airspeed dataset; a deliberate Phase J (Return to Home, CH10) test; per-motor thrust balance; the cause of the t=574.1s critical-failure flag or the recurring GCS dropouts; and independent confirmation of airspeed-sensor accuracy. A pilot-provided phase-by-phase timing record would allow a finer breakdown of the flight-test phases than `nav_state` alone supports.
 
@@ -287,7 +317,7 @@ The airspeed sensor hardware operated normally throughout the flight; the near-t
 **Required before the next flight:**
 
 - Launch dolly in place of hand-launching - see `docs/engineering/requirements/launch-dolly-requirements.md`.
-- Contra-rotating propellers, to address the roll-authority asymmetry and the takeoff torque effect.
+- Contra-rotating propellers, to address the roll-authority asymmetry and the takeoff torque effect. (Fitted for 2026-12-13; did not cure it - see CTL-11.)
 - Right motor bearing replaced/rectified.
 - `ASPD_FS_T_START` (decided: -1 -> 2s) applied to the physical FC.
 - Brief physical inspection and bench verification of the pitot/static system, to independently confirm sensor accuracy.

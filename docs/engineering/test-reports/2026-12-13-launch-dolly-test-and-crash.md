@@ -116,6 +116,8 @@ The maiden flight stalled at 8.2 to 10.0 m/s indicated in level flight. On the s
 
 The tendency is in the same direction on both flights. Propeller torque, the suspected cause after the maiden flight, should largely cancel with counter-rotating propellers, so it is unlikely to be the main cause.
 
+Further analysis of the maiden flight log found that power yaws the nose left, and the resulting sideslip rolls the aircraft left - see *Lateral Control and Propulsion Effects* in `docs/engineering/test-reports/2026-10-11-maiden-flight.md`. This flight fits that pattern: sideways acceleration shows the nose left of the flight path in 8 of the 10 one-second averages between t = 12 and 22 s, and the dolly also turned left under power. The flight was in Manual mode with no rudder after about t = 15 s, so nothing was correcting the yaw. The flight is too short, and the manoeuvring too rough, to separate the effect of power from the yaw caused by the right aileron being held.
+
 Both motors received identical commands on this flight, and no control-mixing, trim or PWM setting changed between the two flights. Any thrust difference would therefore come from the motors, ESCs or propellers.
 
 Two known differences between the sides have not been measured. The right motor flew with its bad bearing, and the two propellers are different models. A dragging bearing would be expected to reduce thrust on the right and pull the aircraft right, so on its own it does not explain a tendency to the left.

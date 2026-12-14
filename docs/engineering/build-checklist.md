@@ -328,6 +328,7 @@ Elevated from Non-critical to Critical/flight-clearance-blocking, 2026-09-02. Th
 - `FW_RLL_TO_YAW_FF` (roll-to-yaw feedforward gain, currently 0.0) remains 0.0 in the baseline configuration - not preemptively set to a fixed value.
 - During flight testing (under CTL-02), observe whether the nose yaws outside the desired turn on roll entry and whether turn coordination is otherwise acceptable (PX4 Stabilized mode already performs a coordinated turn when the roll stick is non-zero).
 - Only if meaningful adverse yaw is demonstrated should `FW_RLL_TO_YAW_FF` be tuned upward in small, documented increments, with the flight-test evidence and rationale recorded alongside the change.
+- The maiden flight log shows measurable adverse yaw: right aileron pushes the nose left. Leave `FW_RLL_TO_YAW_FF` at 0 until the left yaw under power (CTL-11) is fixed, because that yaw would distort the tuning.
 
 <details>
 <summary>Background and engineering notes</summary>
@@ -401,8 +402,11 @@ The flight battery changed on 2026-09-26 (custom 6S4P Li-ion pack, AF-01/AF-02),
 
 **Scope**
 - The aircraft rolled left on both flights, more strongly at high throttle. It remained after counter-rotating propellers were fitted, so propeller torque is unlikely to be the main cause. The launch dolly also turned left under power and straightened once the throttle closed. See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
+- The maiden flight log shows the roll is mainly a result of yaw: power pushes the nose left and the sideslip rolls the aircraft left. With little power the tendency goes away. Look first for what makes power yaw the aircraft. See *Lateral Control and Propulsion Effects* in `docs/engineering/test-reports/2026-10-11-maiden-flight.md`.
 - Measure left and right drive thrust separately at the same command, each with its installed motor, ESC and propeller. The right drive has an unrepaired bearing (PROP-13) and a different propeller model (12x6EP, against 12x6E on the left), so test it before and after the bearing repair if the motor is safe to run.
-- Check lateral balance, aileron neutral positions, wing alignment and motor thrust-line alignment.
+- Measure the direction each motor points, left to right and up and down, against the fuselage centreline. The motor mounts are 3D-printed PETG, so check for distortion.
+- If one drive is weaker, swap the motors, ESCs and propellers between sides one at a time to find which part is responsible.
+- Lower priority, because the tendency goes away with little power: lateral balance, aileron neutral positions and wing alignment.
 
 **Acceptance criteria**
 - Cause identified and corrected, or each candidate measured and ruled out.
