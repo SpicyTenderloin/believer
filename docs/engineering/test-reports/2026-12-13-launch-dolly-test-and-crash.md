@@ -12,7 +12,7 @@ Unless stated otherwise, t is seconds since arming in the flight log, `22_27_13.
 
 ## Summary
 
-The dolly carried the approximately 4 kg Believer over uneven grass through two ground runs and a third run that the pilot extended into a takeoff. The aircraft left the dolly after about 16 m, dropped by about 0.2 m, then climbed away at about t = 11.5 s. The log shows a sharp jolt at the bottom of the drop. Its cause is not confirmed. It stayed banked to the left for the whole full-throttle climb, reached about 33 m, and hit the ground at t = 32.2 s about 46 m from where it started.
+The dolly carried the approximately 4 kg Believer over uneven grass through two ground runs and a third run that the pilot extended into a takeoff. The aircraft left the dolly after about 16 m, dropped by about 0.2 m, then climbed away at about t = 11.5 s. The log shows a sharp jolt at the bottom of the drop, possibly a brief touch on the ground. It stayed banked to the left for the whole full-throttle climb, reached about 33 m, and hit the ground at t = 32.2 s about 46 m from where it started.
 
 The log shows the roll was to the left and worst at full throttle. The pilot held right stick for most of the climb and could only bring the wings level after reducing throttle. The maiden flight had the same left tendency, so the change to counter-rotating propellers did not cure it. The dolly also turned left under power on each ground run and straightened once the throttle closed. The maiden flight log shows that power yaws the nose left and the sideslip then rolls the aircraft left. Unequal thrust is the more likely cause than misaligned motors, but neither has been measured. The full investigation is in the [maiden flight report](2026-10-11-maiden-flight.md#lateral-control-and-propulsion-effects).
 
@@ -175,15 +175,17 @@ The height lost was only about 0.2 m. The aircraft left the dolly too slowly, pr
 
 **Without the early elevator** the aircraft would probably have stayed on the dolly only a few tenths of a second longer and left about 1 m/s faster. This is an estimate from the dolly design data: lift at 5° is about 84% of that at 6.4°, so it needs about 9% more airspeed. That would still be near or below the bottom of the 11 to 13 m/s target, so the tray angle matters as well as the elevator. Run 2 does not settle it: the elevator stayed neutral and the aircraft stayed on the dolly at up to 8.3 m/s ground speed, but that is slower than the 8.9 m/s release and throttle was already being reduced.
 
-**Ramp lip.** Club members suggested the lip delayed release. The log does not support that: release was early, and forward acceleration rose smoothly with no sign of the aircraft catching. The nose did start to fall within 0.1 s of release, so a light touch cannot be ruled out. Check the lip and wing for marks before changing it.
+**Ramp lip.** Club members suggested the lip delayed release. The log does not support that: release was early, and forward acceleration rose smoothly with no sign of the aircraft catching. The nose did start to fall within 0.1 s of release, so a light touch cannot be ruled out. Check the lip for marks before changing it.
 
-**The jolt at t = 11.1 s.** Its cause is not confirmed. The pilot does not think the aircraft hit the ground, nobody reported seeing it do so, and no video was taken. The log alone suggests a brief touch of the rear belly or tail on the grass:
+**The jolt at t = 11.1 s.** The aircraft may have briefly touched the ground. The pilot does not recall it dropping all the way to the ground, but considers it possible. The log fits a touch of the rear belly or tail on the grass:
 
 - The aircraft was sinking at about 1.5 m/s and stopped within about 0.05 s. GPS shows the same change, from 1.2 m/s down to 0.5 m/s up between its readings either side.
 - The jolt was upward and rearward together (about 10 g and 3 g), and ground speed dipped slightly. Wing lift at that speed could not produce this.
 - Height then stayed level for about 0.3 s, about 0.2 m below its height on the dolly. The belly's height on the bare rims is estimated at 0.16 to 0.2 m, not measured.
 
-The main alternative is the tail striking the dolly. The aircraft was by then an estimated 0.8 to 1.7 m ahead of where the dolly would have been, so the tail had probably cleared it. Something loose shifting inside the aircraft has not been checked. Motor current did not rise, so there is no sign of a propeller strike.
+A strike on the dolly is unlikely. The pilot does not think it happened, and the aircraft was by then an estimated 0.8 to 1.7 m ahead of where the dolly would have been. Motor current did not rise, so there is no sign of a propeller strike.
+
+This cannot be settled now. No video was taken, and any marks from a ground touch could not be told apart from the crash damage.
 
 **The recovery caused the next problem.** Full up elevator was held for about 0.5 s. The nose reached 25° up at only about 12 m/s indicated, and the aircraft was banked 45° left by t = 12.0 s.
 
@@ -304,9 +306,12 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 
 **Test planning.** Deciding to fly during the session took the test beyond its planned scope. Future ground tests should state the stopping point in the briefing and end there. Flight should be a separate decision, with its own readiness review and an agreed flight mode. The operating manual already specifies Stabilized as the normal launch mode, and the pilot also proposed evaluating it for future launches.
 
+**Video.** No video was taken, so the release, the possible ground touch and the crash can only be reconstructed from the logs and from memory. Every future test should be filmed, however small.
+
 ## Actions Taken
 
 - Onboard logs and parameters backed up (`docs/operations/backups/`).
+- Filming every test is now a requirement in the [flight manual](../../operations/manual.md), Section 8.
 - No repairs or other corrective actions are recorded yet.
 
 ## Outstanding
@@ -317,7 +322,6 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 - Measure the thrust of the left and right drives separately, each with its own motor, ESC and propeller.
 - Repair or replace the right motor's bad bearing. It was due before this flight and was not done.
 - Check lateral balance, aileron neutral positions and wing alignment, including for damage that predates the crash.
-- Look for the cause of the jolt at t = 11.1 s: grass or dirt on the rear belly and tail, marks on the tail, wing, dolly and ramp lip, and anything loose inside the aircraft. Crash damage may hide some of this.
 - Test the avionics, battery and propulsion electronics before reuse.
 - Check the pitot-static system against a reference airspeed.
 - Load and verify a horizontal geofence, or set `GF_MAX_HOR_DIST`.

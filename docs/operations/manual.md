@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | MAN-BELIEVER-001 |
-| **Revision** | 1.2 |
+| **Revision** | 1.3 |
 | **Date** | 2026-12-15 |
 | **Status** | Draft |
 
@@ -233,6 +233,8 @@ Intended safe startup condition, to be verified before every flight:
 
 ## 8. Pre-Flight Checklist
 
+**Film every test, however small.** This includes ground runs and dolly tests, not only flights. Before the first arming, name who is filming or set up a fixed camera, and confirm it is recording. Keep filming until the aircraft is disarmed. The pilot and ground station operator should not be the ones filming.
+
 ### Site and conditions
 
 1. Check the weather forecast. Confirm wind speed, gusts, and visibility are within acceptable limits for the planned flight.
@@ -353,6 +355,7 @@ See also [build-checklist.md](../engineering/build-checklist.md) for the build, 
 
 | Rev | Date | Description |
 |---|---|---|
+| 1.3 | 2026-12-15 | Section 8: every test must be filmed, including ground tests |
 | 1.2 | 2026-12-15 | Launch dolly takeoff changed from Manual to Stabilized for the whole launch, with natural separation, ground speed callouts and a 50 m abort point |
 | 1.1 | 2026-12-15 | Added the launch dolly takeoff procedure (Section 8) as the normal launch, in Manual for the ground roll. Hand launch kept as a fallback. Launch modes updated in Sections 3, 5.1, 5.3 and 7 |
 | 1.0 | 2026-10-12 | Merged `docs/engineering/flight-modes.md` into this document as Sections 4-6 (Flight Mode Selection, per-mode technical detail, Failsafe Interactions) and Section 9 (Open Items), per Julian's repo restructure - the two documents covered overlapping ground (pilot quick-reference vs. PX4 configuration detail for the same flight modes) and are now one. `flight-modes.md`'s own prior revision history (1.0-1.17, 2026-07-17 to 2026-10-11) is preserved in `AI-context/CHANGELOG.md` and git history, not duplicated here. Path references updated for the same restructure (`docs/project/` -> `docs/governance/`, backup folders moved under `docs/operations/backups/`) |

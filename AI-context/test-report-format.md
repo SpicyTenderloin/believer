@@ -60,6 +60,7 @@ Add a section only when the content does not fit one of these. Keep the order.
 - Give units, and the sign convention for angles and stick inputs.
 - State sample size or logging rate when it limits a result.
 - Name the log file and parameter names in backticks. Put repeated measurements in tables.
+- Link the test video. Every test should be filmed (`docs/operations/manual.md`, Section 8), so if there is none, say so and why.
 - Embed plots next to the finding they support, with alt text. Link videos rather than embedding them.
 - Record test-conduct lessons, such as departures from the plan, plainly and without blame.
 

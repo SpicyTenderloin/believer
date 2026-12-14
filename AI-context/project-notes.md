@@ -725,7 +725,9 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - The 5° nose up command and the 50 m abort point are Claude's suggestions. The abort point is the 109 m strip less the estimated 57 m stopping distance.
 - Julian decided to keep the 5° trays, to avoid reprinting them. Claude's estimate supports this: lift-off at 3° needs about 50 m, against 33 m at 5°. If more release speed is needed, holding slightly less back stick (about 4° nose up) may let the tail rise and delay lift-off without new parts. Untested.
 
-**Jolt after leaving the dolly (2026-12-15).** The crash report said the aircraft made hard contact, probably with the ground. Julian, who was flying, does not think it did. The ground contact was Claude's reading of the log, not something anyone reported. A second look at the log still favours a brief belly or tail touch, but cannot confirm it, so the records now give the cause as unconfirmed.
+**Jolt after leaving the dolly (2026-12-15).** The crash report first said the aircraft made hard contact, probably with the ground. That was Claude's reading of the log, not something anyone reported. Julian, who was flying, does not recall it dropping all the way to the ground but considers it possible, and does not think it hit the dolly. Marks would not help, because of the extensive crash damage.
+
+**Film every test (2026-12-15).** Julian decided that all future tests, big or small, need to be filmed, because the lack of video left the jolt unresolved. Added to the flight manual, Section 8.
 - Landing gear for the custom airframe is a requirement, per Julian. Retraction is only a preference.
 
 See [open-items.md](open-items.md) for what's still missing.
