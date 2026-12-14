@@ -3,6 +3,7 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-14
+- `docs/engineering/build-checklist.md`: added NAV-09, per Julian, to investigate the waypoint corner cutting seen on the maiden flight. The matching item in `open-items.md` now points to it.
 - Recorded details from Julian about the 2026-12-13 flight in its test report: Julian was the pilot, the other attendees were Senior BNEMAC Members, the right motor bearing had not been repaired, and the propellers were 12x6E (left) and 12x6EP (right), counter-rotating inwards. Updated to match: `docs/engineering/ICD.md` (rev 2.16), `docs/engineering/build-checklist.md` (PROP-12, PROP-13, CTL-11), `docs/governance/timeline-and-roadmap.md`, `open-items.md`, `project-overview.md` and `project-notes.md`.
 - `parameter-change-log.md` and `project-notes.md`: corrected the `MIS_TKO_LAND_REQ` reason, per Julian. It was changed only so that a mission without a landing is accepted, not to prevent landings. Removed the related item from `open-items.md`.
 - `AI-context/authorities.md`: noted that the commit-and-push authority is now in the local Claude settings on Julian's ground station laptop.

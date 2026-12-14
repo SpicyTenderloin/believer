@@ -428,6 +428,26 @@ The flight battery changed on 2026-09-26 (custom 6S4P Li-ion pack, AF-01/AF-02),
 **Scope**
 - Verify the pitot tube protrudes sufficiently ahead of the airframe to sample undisturbed freestream air; check for interference from the fuselage, wing, or other structure; reposition if clearance is insufficient.
 
+### NAV-09 - Investigate waypoint corner cutting in Mission mode
+
+- [ ] **Status:** Not started
+- **Priority:** NON-CRITICAL
+- **Depends on:** None for the log analysis and simulation; AF-09 and CTL-11 for the check flight
+
+**Scope**
+- On the 2026-10-11 maiden flight the aircraft turned before reaching its waypoints. The log shows it switched to the next leg 26 to 47 m early.
+- `NAV_ACC_RAD` was since lowered from 10 to 5 m, which is not expected to help. Fixed-wing PX4 uses the path controller's (NPFG) switch distance instead, which was 23 to 46 m on that flight. See `docs/operations/backups/Pixhawk Parameter Backup/parameter-change-log.md`.
+- From the maiden flight log, measure how far the track missed each waypoint and how far it strayed from each leg after the turn. Compare this with the turn angle, ground speed, wind and bank angle.
+- Work out how much of the miss is unavoidable. At the 20 m/s trim airspeed and 50° bank limit, the tightest level turn has a radius of about 34 m in still air, and more if the airspeed sensor reads low.
+- Compare the options: lower `NPFG_SW_DST_MLT` (0.32), change `NPFG_PERIOD` (10 s), or redesign the mission with wider turns and longer legs. Switching later can make the aircraft overshoot the next leg, so test any parameter change in simulation first.
+- Decide whether to keep `NAV_ACC_RAD` at 5 m or return it to the default of 10 m.
+
+**Acceptance criteria**
+- Cause confirmed from the log, with the miss distance at each waypoint recorded.
+- An acceptable miss distance agreed (TBD).
+- Chosen fix applied and recorded in the parameter change log or mission plan.
+- Miss distance within the agreed limit on a later Mission mode flight, without excessive overshoot.
+
 ---
 
 ## F. RC, Telemetry and RF
