@@ -1,5 +1,5 @@
 """Believer launch dolly: concept-of-operations image (six phases, side view, to scale).
-Uses the side-view fit in fit_side_view.py; writes docs/assets/diagrams/launch-dolly-conops.png."""
+Uses the side-view fit in fit_side_view.py; writes docs/assets/launch-dolly/launch-dolly-conops.png."""
 import os, math, numpy as np, cv2
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -200,5 +200,5 @@ arrow(ax, (-180, 450), (120, 540), NAVY, lw=1.6, ms=11)
 
 fig.text(0.012, 0.015, f"Lower AoA shown at {A_LOW:.0f}° for illustration: the value the aircraft settles at depends on its trim and elevator input (TBD). "
          "Angles are of the wing underside, assuming it is parallel to the fuselage datum (wing incidence TBD).", fontsize=8.5, color="#444")
-fig.savefig(os.environ.get("OUTPNG", os.path.join(F.HERE, "..", "..", "..", "..", "assets", "diagrams", "launch-dolly-conops.png")), dpi=140)
+fig.savefig(os.environ.get("OUTPNG", os.path.join(F.HERE, "..", "..", "..", "..", "assets", "launch-dolly", "launch-dolly-conops.png")), dpi=140)
 print("d_alpha", round(d_alpha, 2), "h_lip", round(h_lip, 1), "x_T", round(x_T), "tail", TAIL.round(1), "LE", LE.round(1))

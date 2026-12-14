@@ -4,7 +4,7 @@ Screenshot scale from Julian's Fusion measure: 40 mm circles at the rear axle an
 570.35 mm apart (570.0 mm in the side plane, 19.8 mm lateral offset) = 595.35 px."""
 import os, math, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
-TV = os.environ.get("TV", os.path.join(HERE, "..", "..", "..", "..", "assets", "livery", "out", "three-view-clean.png"))
+TV = os.environ.get("TV", os.path.join(HERE, "three-view-clean.png"))
 SS = os.environ.get("SS", os.path.join(HERE, "dolly-side-view-input.png"))
 
 # ---- manufacturer side view (drawing px); 1070 mm overall length = 1750 - 1082 px

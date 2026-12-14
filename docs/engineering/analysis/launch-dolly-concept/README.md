@@ -22,7 +22,7 @@ Parametric CAD model, checks and drawing set for a wing-saddle launch dolly for 
 
 To regenerate: `pip install cadquery scipy matplotlib`, then `python dolly_drawings.py` (sheet 1 only). With the environment variable `ALL_SHEETS=1` set, the script also generates the GA, three-view, launch-geometry and cut-list sheets (BLV-DOL-002 to 005) and `out/dolly-results.json`; these are not current at Rev B.
 
-![Concept isometric](../../../assets/diagrams/launch-dolly-BLV-DOL-001.png)
+![Concept isometric](../../../assets/launch-dolly/launch-dolly-BLV-DOL-001.png)
 
 ## Concept
 

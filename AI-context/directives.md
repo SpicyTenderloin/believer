@@ -9,6 +9,9 @@ Standing conventions for working in this repo. Update this file when the user gi
     - `docs/engineering/ICD.md` - interface control document
     - `docs/engineering/build-checklist.md` - current flight-readiness dashboard and work-package task tracking
     - `docs/engineering/launch-dolly.md` - launch dolly design and build record (Fusion model renders, dimensions, PVC cut list, fittings, wheels)
+    - `docs/engineering/drawings/` - drawings and measured dimensions to look up or print; its `README.md` is the index
+    - `docs/engineering/livery/` - final decal set only: mockup, artwork, print files and a `README.md` with sizes and status (no option boards or scripts)
+    - `docs/engineering/component-photos/` - photos of components
     - `docs/engineering/component-datasheets/` - manufacturer datasheets, named `<component>-datasheet.pdf` / `<component>-manual.pdf`
     - `docs/engineering/requirements/` - system requirements documents, one file per subsystem
     - `docs/engineering/test-plans/` - dated test plans, one file per planned test session
@@ -18,12 +21,18 @@ Standing conventions for working in this repo. Update this file when the user gi
   - `docs/operations/` - how the aircraft is flown, and the backups that support that
     - `docs/operations/manual.md` - operating manual: flight modes, switch mapping, pre-flight checklist, procedures, and PX4 flight-mode configuration detail
     - `docs/operations/backups/` - functional restore images and raw data pulled from hardware: `GX12 Radio Backup/` (EdgeTX SD card), `Pixhawk Parameter Backup/` (`parameter-change-log.md` and the raw parameter dump), `Pixhawk Mission Backup/`, `Pixhawk SD Card Backup/` (copy of the Pixhawk's microSD card: raw PX4 `.ulg` logs, `dataman`, `etc/`, `parameters_backup.bson`), `GCS RFD900 Modem Backup/`, `GCS Telemetry Log Backup/` (QGroundControl's own `.tlog` session logs)
+    - `docs/operations/site-imagery/` - georeferenced aerial imagery of the flying site
   - `docs/governance/` - project management, funding, and formal records
     - `docs/governance/timeline-and-roadmap.md` - milestone history and forward roadmap
     - `docs/governance/purchase-history/` - `purchase-history.md` and its `invoices/` subfolder, named `<vendor>-<item>-<date>.pdf`
     - Formal reference documents kept in original format (signed proposal, funding application)
-  - `docs/assets/` - diagrams and photos referenced by docs, shared across all three subfolders
+  - `docs/assets/` - only images, plots and videos shown in or linked as evidence from a page, in one folder per page or subject (see below)
   - `AI-context/` - this folder: persistent project memory and directives for Claude
+
+- **Where an image or drawing goes:**
+  - Would someone go looking for the file itself (a measurement, dimension drawing, cut list, print file)? Put it in `docs/engineering/drawings/`, or the subject's own folder such as `livery/`, and add it to the index in `docs/engineering/drawings/README.md`. Pages can still embed it from there.
+  - Does it only illustrate a page? Put it in `docs/assets/`, in the folder for that page or subject. Test plans and reports each get `docs/assets/test-plans/<plan name>/` or `docs/assets/test-reports/<report name>/`, matching the Markdown file name.
+  - Do not sort assets by file type, and do not leave files loose in `docs/assets/` or the repo root.
 
 - **`docs/engineering/component-datasheets/` holds datasheets for components currently installed in the aircraft, plus components already acquired with an active install task tracked in `docs/engineering/build-checklist.md`** (e.g. the T-MOTOR MN3110 KV700 motors and T-Motor AIR 40A ESCs - not yet installed, but tracked under PROP-01). Exception: the Radiomaster GX12 (ground-side transmitter) also gets a manual here, given how heavily its switch/channel mapping is referenced throughout the ICD and manual. Still excluded: purchased-but-unused components with no install plan (MatekSys PDB, Holybro PM06 V2) and future-phase components with no active install task (IMX335 camera). When no official manufacturer PDF exists, note the gap rather than fabricating one.
 

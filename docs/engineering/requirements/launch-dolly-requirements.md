@@ -70,7 +70,7 @@ Using the Weish√§upl et al. 2024 drag-polar reference data (`CL0` = 0.2570, `CLŒ
 
 **Decided:** a wing-saddle dolly with ramp stops. The aircraft rests on the underside of its wing on two wing supports, one each side inboard of the motors, and on a tail support under the rear fuselage. Thrust is transmitted to the dolly through the wing leading edges bearing on a ramp at the front of each wing support, so the aircraft drives the dolly down the runway. As airspeed builds, the tail lifts off its support and the aircraft pitches nose-down about the leading edges to a lower AoA; it then lifts its wing off the supports and over the ramp lips.
 
-![Launch dolly concept of operations](../../assets/diagrams/launch-dolly-conops.png)
+![Launch dolly concept of operations](../../assets/launch-dolly/launch-dolly-conops.png)
 
 ### Configuration
 
@@ -84,9 +84,9 @@ Using the Weish√§upl et al. 2024 drag-polar reference data (`CL0` = 0.2570, `CLŒ
 | Front wheels | One each side, just outboard of the front corner tee on the front cross-member axis. Front track 470 mm (wheel centres), inboard of the propeller discs |
 | Rear wheels | One each side, just outboard of the rear corner tee on the rear cross-member axis. Rear track 420 mm (wheel centres) |
 
-![Launch dolly, front three-quarter view](../../assets/diagrams/launch-dolly-render-iso-front.png)
+![Launch dolly, front three-quarter view](../../assets/launch-dolly/launch-dolly-render-iso-front.png)
 
-![Launch dolly, rear three-quarter view showing the tail cradle](../../assets/diagrams/launch-dolly-render-iso-rear.png)
+![Launch dolly, rear three-quarter view showing the tail cradle](../../assets/launch-dolly/launch-dolly-render-iso-rear.png)
 
 Further renders, key dimensions and the concept drawings are in `docs/engineering/launch-dolly.md`.
 
@@ -94,7 +94,7 @@ Further renders, key dimensions and the concept drawings are in `docs/engineerin
 
 Estimated by resting the manufacturer's side view at 1:1 on the wing supports, with the wing underside parallel to the fuselage datum (the side-view fit in `docs/engineering/analysis/launch-dolly-concept/rear-support-fit/`):
 
-![Believer side view at 1:1 on the dolly, with the estimated tail support](../../assets/diagrams/launch-dolly-side-fit.png)
+![Believer side view at 1:1 on the dolly, with the estimated tail support](../../assets/launch-dolly/launch-dolly-side-fit.png)
 
 
 | Tail-support station, aft of wing LE | Belly above rail top | Belly above ground | Belly slope (higher at rear) |

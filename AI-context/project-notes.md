@@ -599,7 +599,7 @@ Rather than resign the plot to using known-wrong waypoints, pulled the real miss
 
 Also explained a point of confusion: the flown track's long diagonal transit leg across the middle of the pattern is expected PX4 behaviour, not a bug - Mission mode was engaged mid-flight while the aircraft was physically near the south end of the pattern, and PX4 resumed at waypoint 2 rather than restarting from Takeoff, so it had to fly across to reach it.
 
-Separately, swapped the plot's basemap from free Esri tiles to Julian's own Nearmap export (15cm GSD, georeferenced JPEG + world file, downloaded via MapBrowser's Basic/Single Image export with "Include georeferenced file" checked) - sharp enough to see the actual mown pattern in the grass at BNEMAC. Verified the georeferencing by checking all mission/flight coordinates fall inside the image's computed extent before trusting it. Saved the source imagery into a new `docs/assets/site-imagery/` folder per Julian's request, for reuse on future test reports at the same field, rather than treating it as a one-off plot input.
+Separately, swapped the plot's basemap from free Esri tiles to Julian's own Nearmap export (15cm GSD, georeferenced JPEG + world file, downloaded via MapBrowser's Basic/Single Image export with "Include georeferenced file" checked) - sharp enough to see the actual mown pattern in the grass at BNEMAC. Verified the georeferencing by checking all mission/flight coordinates fall inside the image's computed extent before trusting it. Saved the source imagery into a new `docs/assets/site-imagery/` folder (now `docs/operations/site-imagery/`) per Julian's request, for reuse on future test reports at the same field, rather than treating it as a one-off plot input.
 
 ## Airspeed "Fault" Was a Validator Config Issue, Not a Cut Line - 2026-10-11
 
@@ -644,5 +644,25 @@ Axle model (2026-12-03): Julian asked for the end caps, the threaded rods, the n
 Julian then asked for the cross members in the model to be fixed. D and E now run 280 mm from rail centre to rail centre in their source designs, at the 33.4 mm DN25 diameter. The Front Tee has a 33.5 mm section around the rail centre, which a 34 mm body would have clashed with.
 
 Rear-Coupler branch lugs (2026-12-07): Julian asked for bolt lugs on the 45° branch like the three on the rail, one on the upper side and one on the lower side near the end of the rail tube. Without them the two halves of the branch were held only by the rail lugs. They are 55 mm (upper) and 63 mm (lower) along the branch from the junction centre. The lower lug sits just past the end of the rail tube and blends into the filled crotch on its inner side, so only its outer side has a base fillet. Each Rear-Coupler now takes five M5 bolts, so the printed couplers need reprinting.
+
+## Full Decal Set Chosen - 2026-12-14
+
+The roundels and side IDs (C and C1 above) were printed by QUT DigiFab and collected. The rest of the set was designed between 2026-12-09 and 2026-12-14 and is recorded in `docs/engineering/livery/README.md`. Julian's choices:
+
+- All orange tape is replaced: the hinges and nacelle joints get plain navy vinyl, and the motor-wiring panels and inboard leading edge get white tape. Patterned hinge strips (chevrons, facets, slashes) were rejected in favour of plain navy.
+- The tail flash is an arrow tip on the fixed part of each ruddervator, on both faces. A plain logo there looked out of place.
+- The underside has navy bands under the left wing and orange under the right, so the aircraft is easier to see and its orientation easier to read. There is no side ID or owner label underneath.
+- The name is a script "Believer" with an orange swoosh, chosen from 28 options.
+- CG marks carry no text and go on both the top and underside.
+
+The tail flash was first drawn at about 145 x 130 mm from photos. It was refitted to Julian's ruddervator measurements combined with the panel outline traced from a photo, which agree to within about 10 mm, and is now 176 x 182 mm. The CG marks are 65 mm aft of the root leading edge, the value used in `docs/engineering/analysis/launch-dolly-stability/`. They sit about 60 mm outboard of the root to clear the wing joint.
+
+The option boards, scripts and vector print files for the roundel and side ID were removed from the repo on 2026-12-08, so the `docs/assets/livery/` paths in the 2026-11-16 section above no longer exist. They can be recovered from commit 6d2fd18.
+
+## Repo Layout Reviewed - 2026-12-14
+
+Julian asked for the layout to be reviewed: the livery folder did not belong at the repo root, and files people look for directly, such as the ruddervator measurements, were getting lost in `docs/assets/`. The by-file-type folders from 2026-10-11 (`diagrams/`, `test-plots/`, `config-screenshots/` and so on) were replaced with one folder per page or subject, and look-up files moved out to their own folders. The placement rule is in `AI-context/directives.md`. Older entries in this file and the changelog keep the paths that were correct when they were written.
+
+Left as they are: `docs/engineering/analysis/Motor Testing/` keeps its name because it mirrors the folder in Julian's MATLAB workspace, and the dolly's requirements, analysis and STL folders stay under their existing headings, linked from `docs/engineering/launch-dolly.md`.
 
 See [open-items.md](open-items.md) for what's still missing.

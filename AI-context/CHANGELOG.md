@@ -2,6 +2,12 @@
 
 All notable changes to the Believer project repo are logged here, most recent first.
 
+## 2026-12-14
+- Reorganised where images and drawings live, per Julian. `docs/assets/` now holds only files shown in or linked from a page, in one folder per page or subject (`avionics/`, `launch-dolly/`, `powertrain-model/`, `test-plans/<plan>/`, `test-reports/<report>/`) instead of by file type, with a short `README.md`. Files people look up directly moved out: the ruddervator dimensions, MakeFlyEasy three-view and dolly PVC cut list to the new `docs/engineering/drawings/` (with an index `README.md`), component photos to `docs/engineering/component-photos/`, and the BNEMAC aerial image to `docs/operations/site-imagery/`. 66 files moved with `git mv`; every live link and the output paths of four dolly scripts updated. Page content is otherwise unchanged, so document revisions were not advanced.
+- Moved `Livery/` from the repo root to `docs/engineering/livery/` and added the full decal set, per Julian: `livery-mockup.png`, `livery-artwork.png`, the 1:1 `tail-flash-template-A4.pdf`, and a `README.md` with sizes, quantities, positions and status. Choices recorded in `AI-context/project-notes.md`; the livery item in `AI-context/open-items.md` now lists what to test-fit and measure.
+- `docs/engineering/analysis/launch-dolly-concept/rear-support-fit/`: restored `three-view-clean.png` (from commit 6d2fd18) beside `fit_side_view.py`, which had been unable to find it since the livery clean-up on 2026-12-08.
+- Placement rule for images and drawings added to `AI-context/directives.md`; layout updated in `README.md`, `AI-context/project-overview.md` and `AI-context/style-guide.md`.
+
 ## 2026-12-10
 - Added `docs/assets/diagrams/ruddervator-side-view-dimensions.png`, the approximate hand-measured side-view geometry of one ruddervator element, including the fixed tip, control surface, hinge line, linkage position and key dimensions. Linked it from the actuator-output section of `docs/engineering/ICD.md` and advanced that document to revision 2.14.
 

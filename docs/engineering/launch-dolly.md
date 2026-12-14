@@ -10,7 +10,7 @@ The launch dolly carries the Believer through a powered ground roll on a grass r
 
 ## Concept of Operations
 
-![Launch dolly concept of operations](../assets/diagrams/launch-dolly-conops.png)
+![Launch dolly concept of operations](../assets/launch-dolly/launch-dolly-conops.png)
 
 1. **Set-up.** The dolly points into wind. Both wing roots sit on the wing-support trays with the leading edges just behind the ramp faces, and the rear fuselage rests in the tail cradle.
 2. **Ground roll.** Under thrust, the leading edges bear on the ramp faces and the aircraft pushes the dolly down the runway.
@@ -23,13 +23,13 @@ Lift-off speed, release angle and the open launch questions are in SRD Section 3
 
 ## Renders
 
-![Launch dolly, front three-quarter view](../assets/diagrams/launch-dolly-render-iso-front.png)
+![Launch dolly, front three-quarter view](../assets/launch-dolly/launch-dolly-render-iso-front.png)
 
-![Launch dolly, rear three-quarter view showing the tail cradle](../assets/diagrams/launch-dolly-render-iso-rear.png)
+![Launch dolly, rear three-quarter view showing the tail cradle](../assets/launch-dolly/launch-dolly-render-iso-rear.png)
 
-![Launch dolly, low front-left view](../assets/diagrams/launch-dolly-render-low-front-left.png)
+![Launch dolly, low front-left view](../assets/launch-dolly/launch-dolly-render-low-front-left.png)
 
-![Front wheel and Front Tee close-up](../assets/diagrams/launch-dolly-render-wheel.png)
+![Front wheel and Front Tee close-up](../assets/launch-dolly/launch-dolly-render-wheel.png)
 
 ## Configuration
 
@@ -85,19 +85,19 @@ Total 2632 mm of tube in 9 pieces, plus about 3 mm of saw kerf per cut.
 
 Mark and cut one piece at a time, measuring from the freshly cut end, so kerf and marking error do not accumulate.
 
-A single-page PDF of all six views is [`launch-dolly-pvc-cut-list.pdf`](../assets/diagrams/launch-dolly-pvc-cut-list.pdf).
+A single-page PDF of all six views is [`launch-dolly-pvc-cut-list.pdf`](drawings/launch-dolly-pvc-cut-list.pdf).
 
-![PVC cut lengths, top view](../assets/diagrams/launch-dolly-cut-list-top.png)
+![PVC cut lengths, top view](../assets/launch-dolly/launch-dolly-cut-list-top.png)
 
-![PVC cut lengths, front view](../assets/diagrams/launch-dolly-cut-list-front.png)
+![PVC cut lengths, front view](../assets/launch-dolly/launch-dolly-cut-list-front.png)
 
-![PVC cut lengths, rear view](../assets/diagrams/launch-dolly-cut-list-rear.png)
+![PVC cut lengths, rear view](../assets/launch-dolly/launch-dolly-cut-list-rear.png)
 
-![PVC cut lengths, left side view](../assets/diagrams/launch-dolly-cut-list-left.png)
+![PVC cut lengths, left side view](../assets/launch-dolly/launch-dolly-cut-list-left.png)
 
-![PVC cut lengths, right side view](../assets/diagrams/launch-dolly-cut-list-right.png)
+![PVC cut lengths, right side view](../assets/launch-dolly/launch-dolly-cut-list-right.png)
 
-![PVC cut lengths, isometric view](../assets/diagrams/launch-dolly-cut-list-iso.png)
+![PVC cut lengths, isometric view](../assets/launch-dolly/launch-dolly-cut-list-iso.png)
 
 ## Printed Fittings
 
@@ -150,9 +150,9 @@ Print one rim and one tyre first and check:
 
 The axles are modelled in the Fusion Dolly design, in the Axles component: the two rods, the end caps, nuts, washers, nylocs, bearing spacers and simplified 608 bearings. The end caps and bearing spacers are separate prints from the tees and the wheels.
 
-![Front axle end with the wheel hidden: end cap (blue) in the Front Tee, M8 nut, washers, 608 bearing, bearing spacer (blue), 608 bearing, washer and nyloc](../assets/diagrams/launch-dolly-render-axle-front.png)
+![Front axle end with the wheel hidden: end cap (blue) in the Front Tee, M8 nut, washers, 608 bearing, bearing spacer (blue), 608 bearing, washer and nyloc](../assets/launch-dolly/launch-dolly-render-axle-front.png)
 
-![Front and rear axle ends in section, with the part sizes and positions](../assets/diagrams/launch-dolly-axle-section.png)
+![Front and rear axle ends in section, with the part sizes and positions](../assets/launch-dolly/launch-dolly-axle-section.png)
 
 Each axle is a length of M8 threaded rod. It runs across the full width of the dolly, through the front (or rear) cross member and the corner tees, with a wheel on each end. A printed end cap in the outboard end of each corner tee's cross-bore locates the rod, and an M8 nut on the rod holds the cap against the tee. The cross member is a sleeve around the rod and does not carry the wheel load. At the rear the rod runs inside the rear cross member, through the Rear Rest Tee.
 
@@ -191,7 +191,7 @@ Hardware for both axles: M8 threaded rod for 535 + 490 mm (one 1.2 m length, as 
 
 Estimated in [`analysis/launch-dolly-stability/`](analysis/launch-dolly-stability/README.md) for REQ-DOL-01. The dolly does not need outriggers to resist tipping. The limiting case is a wing tip touching the ground at 24° of roll, well before the loaded dolly would tip over.
 
-![Sideways stability, front view](../assets/diagrams/launch-dolly-sideways-stability.png)
+![Sideways stability, front view](../assets/launch-dolly/launch-dolly-sideways-stability.png)
 
 | Check | Result |
 |---|---|
@@ -208,13 +208,13 @@ Confirm with a tilt test on the built dolly: with the aircraft seated and unpowe
 
 Sheets from the concept model in [`analysis/launch-dolly-concept/`](analysis/launch-dolly-concept/README.md). They show concept geometry. The dimensions and cut lengths on this page are from the Fusion model.
 
-![BLV-DOL-001 wing-saddle concept isometric](../assets/diagrams/launch-dolly-BLV-DOL-001.png)
+![BLV-DOL-001 wing-saddle concept isometric](../assets/launch-dolly/launch-dolly-BLV-DOL-001.png)
 
-![BLV-DOL-006 concept views](../assets/diagrams/launch-dolly-BLV-DOL-006.png)
+![BLV-DOL-006 concept views](../assets/launch-dolly/launch-dolly-BLV-DOL-006.png)
 
-![BLV-DOL-007 tail support cradle](../assets/diagrams/launch-dolly-BLV-DOL-007.png)
+![BLV-DOL-007 tail support cradle](../assets/launch-dolly/launch-dolly-BLV-DOL-007.png)
 
-![Believer side view at 1:1 on the dolly, with the estimated tail support](../assets/diagrams/launch-dolly-side-fit.png)
+![Believer side view at 1:1 on the dolly, with the estimated tail support](../assets/launch-dolly/launch-dolly-side-fit.png)
 
 ## Related Documents
 

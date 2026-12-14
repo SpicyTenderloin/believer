@@ -86,7 +86,10 @@ believer/
 │   │   ├── ICD.md                   ← Interface control document
 │   │   ├── build-checklist.md       ← Flight-readiness dashboard and work-package task tracking
 │   │   ├── launch-dolly.md          ← Launch dolly design and build: renders, dimensions, cut list, wheels
+│   │   ├── drawings/                ← Drawings and measurements to look up or print, with an index (README.md)
+│   │   ├── livery/                  ← Decal set: mockup, artwork, sizes, print files (README.md)
 │   │   ├── component-datasheets/    ← Manufacturer datasheets for installed components
+│   │   ├── component-photos/        ← Photos of components
 │   │   ├── requirements/            ← System requirements documents (one file per subsystem)
 │   │   ├── test-plans/              ← Dated test plans (one file per planned test session)
 │   │   ├── test-reports/            ← Dated test/session reports (one file per session)
@@ -94,6 +97,7 @@ believer/
 │   │   └── references/              ← External reference material (papers, standards)
 │   ├── operations/                  ← How the aircraft is flown, and supporting backups
 │   │   ├── manual.md                ← Operating manual: flight modes, procedures, PX4 configuration detail
+│   │   ├── site-imagery/            ← Georeferenced aerial imagery of the flying site
 │   │   └── backups/                 ← Functional restore images and raw hardware data
 │   │       ├── GX12 Radio Backup/
 │   │       │   └── MODELS/model00.yml     ← GX12 model config - channel/mixer definitions
@@ -109,7 +113,12 @@ believer/
 │   │   │   ├── purchase-history.md  ← Component purchases (cost, funder, installed status)
 │   │   │   └── invoices/            ← Purchase invoices, named <vendor>-<item>-<date>.pdf
 │   │   └── (proposal, signed funding application - formal docs kept in original format)
-│   └── assets/                      ← Diagrams and photos referenced by docs
+│   └── assets/                      ← Images shown in docs, one folder per page or subject
+│       ├── avionics/                ← ICD.md and manual.md
+│       ├── launch-dolly/            ← launch-dolly.md, its requirements and analysis
+│       ├── powertrain-model/        ← powertrain-performance-model.md
+│       ├── test-plans/<plan>/       ← Same name as the test plan
+│       └── test-reports/<report>/   ← Same name as the test report
 ```
 
 ---

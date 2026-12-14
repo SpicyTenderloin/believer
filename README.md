@@ -29,7 +29,10 @@ AI use on this project is open and acknowledged. See [`AI-context/academic-integ
 - `docs/` - engineering documentation, written as clean as-built records (not working notes), split by purpose
   - `engineering/` - how the aircraft is built, works, and is verified
     - `ICD.md` - interface control document: all physical, electrical, and data interfaces between avionics subsystems
+    - `drawings/` - drawings and measured dimensions to look up or print, with an index of where other diagrams are
+    - `livery/` - decal set: mockup, artwork, sizes and print files
     - `component-datasheets/` - manufacturer datasheets and manuals for components currently installed in the aircraft
+    - `component-photos/` - photos of components, for identification and connectors
     - `build-checklist.md` - build completion, retention checks, and flight controller configuration checklist
     - `launch-dolly.md` - launch dolly design and build: renders, key dimensions, PVC cut list, printed fittings and wheels
     - `requirements/` - system requirements documents, one file per subsystem
@@ -40,11 +43,12 @@ AI use on this project is open and acknowledged. See [`AI-context/academic-integ
   - `operations/` - how the aircraft is flown, and the backups that support that
     - `manual.md` - flight modes, switch mapping, pre-flight checklist, operating procedures, and PX4 flight-mode configuration detail
     - `backups/` - functional restore images and raw data pulled from hardware: GX12 Radio Backup (EdgeTX SD card), Pixhawk Parameter Backup (`parameter-change-log.md` and the raw parameter dump), Pixhawk Mission Backup, Pixhawk SD Card Backup (copy of the Pixhawk's microSD card: raw PX4 `.ulg` logs, mission store, startup script), GCS RFD900 Modem Backup
+    - `site-imagery/` - georeferenced aerial imagery of the flying site
   - `governance/` - project management, funding, and formal records
     - `timeline-and-roadmap.md` - milestone history and forward roadmap
     - `purchase-history/` - component purchase log (`purchase-history.md`) with cost, funder, and installed status, plus its `invoices/` subfolder
     - formal reference documents in their original format (signed proposal, funding application)
-  - `assets/` - diagrams and photos referenced by the docs above
+  - `assets/` - images, plots and videos shown in the docs above, in one folder per page or subject
 
 ## `AI-context/` - project memory for AI tools
 

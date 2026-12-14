@@ -4,7 +4,7 @@ Geometry is from the Fusion "Dolly" model (2026-12-03). Coordinates: x forward
 (front axle at x = 120 mm, rear axle at x = -460 mm), h = height above ground,
 lateral distances from the dolly centreline. Run with `python sideways_stability.py`;
 writes `results.json` next to this file and
-`docs/assets/diagrams/launch-dolly-sideways-stability.png`.
+`docs/assets/launch-dolly/launch-dolly-sideways-stability.png`.
 
 Checks:
   1. Combined (aircraft + dolly) CG and the static stability factor
@@ -276,7 +276,7 @@ def plot(res):
     ax.set_aspect("equal")
     ax.axis("off")
     fig.tight_layout()
-    out = os.path.normpath(os.path.join(HERE, "..", "..", "..", "assets", "diagrams", "launch-dolly-sideways-stability.png"))
+    out = os.path.normpath(os.path.join(HERE, "..", "..", "..", "assets", "launch-dolly", "launch-dolly-sideways-stability.png"))
     fig.savefig(out, facecolor="white", bbox_inches="tight", pad_inches=0.15)
     print("wrote", out)
 

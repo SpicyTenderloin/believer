@@ -49,11 +49,11 @@ Required follow-up actions concern launch method, roll authority, motor conditio
 
 The aircraft was hand-launched from a hill at the BNEMAC field, using nearly all of the available elevation to reach flying speed.
 
-[Launch video](../../assets/flight-footage/maiden-flight-launch-2026-10-11.mp4) | [Launch, ground view](../../assets/flight-footage/maiden-flight-launch-ground-view-2026-10-11.mp4)
+[Launch video](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-launch-2026-10-11.mp4) | [Launch, ground view](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-launch-ground-view-2026-10-11.mp4)
 
 Time in this section is measured from the moment altitude first leaves the ground (release), not from arming as elsewhere in this report. After release, the aircraft descended 3.3m below launch height before establishing a sustained climb approximately 4s later, with a second, shallower sag (~1.8m) around t=3.5s.
 
-![Launch profile: altitude vs. time, coloured by EKF true airspeed, first 10 seconds](../../assets/test-plots/launch-profile-first-10s-2026-10-11.png)
+![Launch profile: altitude vs. time, coloured by EKF true airspeed, first 10 seconds](../../assets/test-reports/2026-10-11-maiden-flight/launch-profile-first-10s-2026-10-11.png)
 
 The lowest point coincided with the lowest airspeed of the window, 12.4 m/s true airspeed - only 1.4 m/s above `FW_AIRSPD_STALL` (11 m/s, defined in calibrated airspeed; true airspeed exceeds calibrated airspeed by under 0.3 m/s at this altitude and speed, not enough to change the conclusion). This window falls entirely within the period the airspeed validator still trusted the sensor (see *Airspeed System Assessment*), so the figure is EKF-fused, not a ground-speed proxy.
 
@@ -86,7 +86,7 @@ Ground speed varied between flight modes, as summarised below.
 | Position Hold   | 16.7           | 22.1                      | 24.1              |
 | Auto Mission    | 13.7           | 17.7                      | 20.7              |
 
-![2D ground speed distribution by flight mode](../../assets/test-plots/maiden-flight-speed-histogram-by-mode-2026-10-11.png)
+![2D ground speed distribution by flight mode](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-speed-histogram-by-mode-2026-10-11.png)
 
 Auto Mission exhibited the lowest and most consistent ground speeds (13.7 m/s mean), with the tightest distribution - consistent with TECS holding a steady cruise through the mission pattern's repeated turns (`NAV_LOITER_RAD` = 50m). Acro showed the greatest spread and the longest high-speed tail, consistent with the manoeuvring described in *Climb and Altitude Performance*; the maximum recorded ground speed (31.3 m/s) occurred at t=435.6s during an Acro segment with substantial roll and pitch changes (t=426.3-443.6s) - a transient manoeuvring speed, not the aircraft's maximum sustained level-flight speed.
 
@@ -96,7 +96,7 @@ The aircraft was powered by a custom 6S4P lithium-ion battery pack with a nomina
 
 Average power consumption was 221.4 W, mean current draw 9.45 A. Peak recorded power reached approximately 790 W during the initial climb-out, shortly after takeoff; maximum recorded current was 33.47 A. Battery voltage decreased from 24.97 V to 22.99 V over the flight (minimum 22.38 V under load), consistent with `BAT1_V_EMPTY` (3.2 V/cell x 6 = 19.2V) never being approached.
 
-![Battery current draw vs. time, shaded by flight mode](../../assets/test-plots/maiden-flight-current-vs-time-2026-10-11.png)
+![Battery current draw vs. time, shaded by flight mode](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-current-vs-time-2026-10-11.png)
 
 Power consumption varied considerably between flight modes:
 
@@ -111,7 +111,7 @@ Power consumption varied considerably between flight modes:
 
 Position Hold and Auto Mission drew substantially less power than the pilot-controlled modes - Auto Mission's 115.0 W mean compares with 271.1 W in Acro and 239.7 W in Stabilized - consistent with the more controlled, less aggressive flight profile under autonomous operation, though differences in manoeuvring, throttle demand and flight conditions prevent a direct efficiency comparison between modes.
 
-![Battery current draw distribution by flight mode](../../assets/test-plots/maiden-flight-current-histogram-by-mode-2026-10-11.png)
+![Battery current draw distribution by flight mode](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-current-histogram-by-mode-2026-10-11.png)
 
 The per-mode distributions show the same pattern as the table: Position Hold and Auto Mission sit in tight, low-current clusters (means 6.9 A and 5.0 A), while the pilot-flown modes are both higher and more spread out. Acro's distribution is the widest and most multimodal, consistent with its mix of sustained manoeuvring and the launch-climb transient (33.47 A peak) that it contains.
 
@@ -125,9 +125,9 @@ The `airspeed_validated` topic - the airspeed source for TECS-dependent modes - 
 
 Airspeed reconstructed from the raw differential-pressure sensor remained physically plausible (13-24 m/s, no negative, zero, or stuck readings) for the entire flight, and tracked GPS ground speed closely for the whole flight with a systematic offset (mean +4.53 m/s, std 2.81) consistent with PX4's independent wind estimate (`airspeed_wind`, mean 3.88 m/s - see *Mission mode* for the full wind comparison).
 
-![GPS speed vs. raw-sensor indicated airspeed, difference, and heading, full flight](../../assets/test-plots/maiden-flight-gps-vs-airspeed-2026-10-11.png)
+![GPS speed vs. raw-sensor indicated airspeed, difference, and heading, full flight](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-gps-vs-airspeed-2026-10-11.png)
 
-An [interactive version](../../assets/test-plots/maiden-flight-gps-vs-airspeed-2026-10-11.html) (zoom, hover for exact values) is saved alongside the static plot. The near-zero region at the start (both traces close to zero, with sensor noise) is the handler holding the aircraft stationary before the throw, bounded by the log's arming (t=0.11s) and `Takeoff detected` (t=32.73s) messages. The wind estimate is well-conditioned here: the aircraft's heading swept through a full compass rotation repeatedly during this window (sustained circular flight in Hold/Mission loiters), the condition PX4's wind estimator needs to triangulate the wind vector well.
+An [interactive version](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-gps-vs-airspeed-2026-10-11.html) (zoom, hover for exact values) is saved alongside the static plot. The near-zero region at the start (both traces close to zero, with sensor noise) is the handler holding the aircraft stationary before the throw, bounded by the log's arming (t=0.11s) and `Takeoff detected` (t=32.73s) messages. The wind estimate is well-conditioned here: the aircraft's heading swept through a full compass rotation repeatedly during this window (sustained circular flight in Hold/Mission loiters), the condition PX4's wind estimator needs to triangulate the wind vector well.
 
 The absence of anomalous raw-sensor readings suggests the failure originated in PX4's validation logic rather than the physical sensor, and the ground-speed trend agreement is consistent with that. Neither observation independently establishes sensor accuracy, however - this report's raw-sensor-derived figures (*Stall speed*, *Glide slope*) depend on the sensor reading correctly, which has not been verified against a reference airspeed source.
 
@@ -213,11 +213,11 @@ No control surface (`MAIN1`/`MAIN2` V-tail, `MAIN3`/`MAIN5` ailerons) was pegged
 
 **The uploaded mission was replanned at the field and no longer matches the repo's backup.** The real mission (recovered from the Pixhawk's onboard mission storage and cross-checked against the flight's own telemetry to sub-metre precision) has 28 items, not the 32 in `docs/operations/backups/Pixhawk Mission Backup/maiden-mission.plan`: item 0 is a camera-mode setup command; item 1 is Takeoff; items 2-20 are 19 waypoints, all at 50m relative altitude (not 40m as the stale backup has it); items 21-25 are a landing-sequence marker plus speed/camera commands; item 26 is a Loiter-to-Alt descent point 405m from the pattern; item 27 is a Land item. The repo's mission backup and the test plan's Section 5 are now known stale and are not yet corrected - flagged in `AI-context/open-items.md` pending a decision on how to regenerate `maiden-mission.plan` from this validated data.
 
-![Planned mission (waypoints 1-20) vs actual flown track, overlaid on Nearmap aerial imagery of the BNEMAC field (captured 2026-06-22), with the in-flight-averaged wind vector annotated](../../assets/test-plots/mission-mode-planned-vs-actual-2026-10-11.png)
+![Planned mission (waypoints 1-20) vs actual flown track, overlaid on Nearmap aerial imagery of the BNEMAC field (captured 2026-06-22), with the in-flight-averaged wind vector annotated](../../assets/test-reports/2026-10-11-maiden-flight/mission-mode-planned-vs-actual-2026-10-11.png)
 
 The flown track (coloured by altitude AGL) tracks the planned mission (orange) closely - mean deviation 17.7m, within normal fixed-wing turn/overshoot tolerance. The long diagonal leg from the "Mission-mode engaged" marker up to the pattern is expected PX4 behaviour: the aircraft was already airborne and physically near waypoints 15-17 when Mission mode engaged, and PX4 resumed at waypoint 2 (the first real waypoint after Takeoff) rather than restarting from the ground, so it transited across the pattern to reach it first.
 
-![Altitude AGL vs. time over the same Mission-mode window (t=1112-1211s), with the planned 50m AGL altitude marked and a dashed vertical line/label for when each mission item was accepted](../../assets/test-plots/mission-mode-altitude-vs-time-2026-10-11.png)
+![Altitude AGL vs. time over the same Mission-mode window (t=1112-1211s), with the planned 50m AGL altitude marked and a dashed vertical line/label for when each mission item was accepted](../../assets/test-reports/2026-10-11-maiden-flight/mission-mode-altitude-vs-time-2026-10-11.png)
 
 That transit shows in the altitude trace too: the aircraft was at 89m AGL when Mission mode engaged, and spent the first ~35s descending to the planned 50m before settling into a 48-53m band for the remainder - normal altitude-hold behaviour through a series of turns, not an anomaly. The plot's vertical lines mark when each waypoint was actually accepted (reached its acceptance radius), not when it first became the active target, so WP2's line sits at the end of the transit/descent, not the start. Leg timing between acceptances is otherwise fairly even (mostly 3-5s), with two longer legs - WP2 itself (17.97s after engage, the transit leg) and WP10 (12.35s after WP9) - both consistent with longer straight legs in the pattern. The aircraft had reached WP20 and advanced to item 26 (Loiter-to-Alt) by t=1209.1s, 2s before the pilot switched out of Mission mode.
 
@@ -229,7 +229,7 @@ No site anemometer reading exists for this flight. Open-Meteo's historical reana
 
 The altitude log confirms a genuine go-around: the aircraft descended to approximately 5.6m AGL around t=1443-1445s, climbed back to approximately 38m AGL by t=1454.1s, then flew a second approach to landing. `nav_state` stayed in Stabilized throughout both the low approach and climb-out - the go-around was a pilot stick/throttle decision, not PX4-triggered.
 
-[Go-around video](../../assets/flight-footage/maiden-flight-go-around-2026-10-11.mp4) | [Landing video](../../assets/flight-footage/maiden-flight-landing-2026-10-11.mp4)
+[Go-around video](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-go-around-2026-10-11.mp4) | [Landing video](../../assets/test-reports/2026-10-11-maiden-flight/maiden-flight-landing-2026-10-11.mp4)
 
 **Glide slope.** The final approach was confirmed power-off two ways: the throttle stick was pinned at idle, and actual motor PWM (`actuator_outputs`) was 1000us (idle) from t=1463.1s through touchdown. (`actuator_motors.control[0]` briefly suggested full throttle here in an earlier pass through the data - a `NaN` artefact in the analysis script, not real data; the raw PWM is unambiguous.)
 

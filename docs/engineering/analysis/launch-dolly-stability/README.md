@@ -9,7 +9,7 @@
 
 Static and quasi-static roll checks for the Believer resting on the launch dolly. `sideways_stability.py` holds all inputs and writes `results.json` and the figure below. Run `python sideways_stability.py` (needs matplotlib).
 
-![Sideways stability, front view](../../../assets/diagrams/launch-dolly-sideways-stability.png)
+![Sideways stability, front view](../../../assets/launch-dolly/launch-dolly-sideways-stability.png)
 
 ## Result
 

@@ -27,7 +27,7 @@ The servo rail is electrically isolated from the main flight controller power su
 
 ## 4. System Block Diagram
 
-![Believer ICD Block Diagram](../assets/diagrams/icd-block-diagram.svg)
+![Believer ICD Block Diagram](../assets/avionics/icd-block-diagram.svg)
 
 ## 5. Interface Summary
 
@@ -91,7 +91,7 @@ Endpoints independently remeasured as actual safe mechanical limits per servo an
 
 Motor max lowered from 2000 to 1800 on 2026-09-02 (PROP-08), as a throttle ceiling for the then-fitted MN3110 KV700's 21A continuous rating, based on a thrust-test log correlation showing ~42A total current draw (~21A/motor) at ~1800-1809us. Raised back to 2000 on 2026-10-02, following the MN3110's failure and replacement by the T-Motor U5 KV400 (PROP-11, see below) - the U5's higher 30A continuous rating gives ample margin at full throttle, confirmed by the 2026-10-02 ground test (29.4-30.9A total, about 15.5A/motor) and the 2026-09-30 thrust-stand sustained run. PROP-08 remains For review pending a dedicated sustained in-aircraft run - see `docs/engineering/build-checklist.md` PROP-08.
 
-![PX4 Actuator Output Configuration](../assets/config-screenshots/actuator-output-config.png)
+![PX4 Actuator Output Configuration](../assets/avionics/actuator-output-config.png)
 
 #### Control Surface Mixing
 
@@ -110,7 +110,7 @@ V-tail yaw-effectiveness coefficients restored 2026-09-02 from ±0.85 to the PX4
 
 The following side-view drawing records the approximate, hand-measured geometry of one ruddervator element, including the fixed tip, control surface, hinge line and linkage position.
 
-![Ruddervator side-view dimensions](../assets/diagrams/ruddervator-side-view-dimensions.png)
+![Ruddervator side-view dimensions](drawings/ruddervator-side-view-dimensions.png)
 
 #### Connected Devices
 
@@ -135,7 +135,7 @@ The following side-view drawing records the approximate, hand-measured geometry 
 | Speed @ 4.8V / 6.0V | 0.15 / 0.13 sec/60° |
 | Spline | 23T |
 
-![Emax ES3054 tail servo](../assets/component-photos/emax-es3054-tail-servo.jpg)
+![Emax ES3054 tail servo](component-photos/emax-es3054-tail-servo.jpg)
 
 **Aileron Servos (MAIN 3, MAIN 5) - Hitec HS-5125MG**
 
@@ -149,7 +149,7 @@ The following side-view drawing records the approximate, hand-measured geometry 
 | Speed @ 4.8V / 6.0V | 0.17 / 0.13 sec/60° |
 | Spline | Micro 25T |
 
-![Hitec HS-5125MG wing servo](../assets/component-photos/hitec-hs5125mg-wing-servo.jpg)
+![Hitec HS-5125MG wing servo](component-photos/hitec-hs5125mg-wing-servo.jpg)
 
 **Motors (MAIN 4, MAIN 6) - T-Motor U5 KV400**
 
@@ -244,13 +244,13 @@ SA (Loiter/CH8), SC (Return/CH10), SB (aileron rate/CH9), and SE (elevator rate/
 
 The channel-value logic for SA and SD was also confirmed directly, 2026-10-10: Loiter is active when the SA channel reads 100%, and SD reads 100% when armed and -100% when disarmed - consistent with the Up/Down table above and with the extrapolated pattern (100% = the "down" position, per SD/SF). SC (Return) remains unconfirmed - extrapolation still suggests SC up likely engages Return, but this hasn't been checked on the physical radio yet.
 
-![PX4 Flight Modes / Switch Settings Configuration](../assets/config-screenshots/flight-modes-config.png)
+![PX4 Flight Modes / Switch Settings Configuration](../assets/avionics/flight-modes-config.png)
 
 #### GX12 Physical Switch Locations
 
-![GX12 front view with switch functions annotated](../assets/diagrams/gx12-front-switches.png)
+![GX12 front view with switch functions annotated](../assets/avionics/gx12-front-switches.png)
 
-![GX12 top view with switch functions annotated](../assets/diagrams/gx12-top-switches.png)
+![GX12 top view with switch functions annotated](../assets/avionics/gx12-top-switches.png)
 
 #### Flight-Mode Mapping (GR1)
 
@@ -288,7 +288,7 @@ Device `/dev/ttyS4`. `BATTERY_STATUS` is forced to 5Hz via a `mavlink stream` co
 
 The table above is the FC-side (air unit) configuration. The ground-side RFD900x modem's own AT-command settings (air data rate, frequency range, net ID, encryption, serial speed) are backed up separately in `docs/operations/backups/GCS RFD900 Modem Backup/GCS_RFD900_params.ini` - `SERIAL_SPEED` = 57 (57600 baud) there matches `SER_TEL2_BAUD` above; `ENCRYPTION_LEVEL` = 0 (disabled).
 
-![RFD900x Pinout Diagram](../assets/diagrams/rfd900-pinout-diagram.png)
+![RFD900x Pinout Diagram](../assets/avionics/rfd900-pinout-diagram.png)
 
 #### RFD900x Connector Pinout (full 16-pin)
 
