@@ -69,7 +69,7 @@ The pilot suspected uneven grass. That may have contributed, but runs 1 and 2 st
 | 11.4 | Lift-off at about 13 m/s ground speed, still with full back stick |
 | 12.0 | 23° nose up, already banked 45° left |
 
-The dip the pilot saw is the nose drop at t = 10.8 to 11.1 s. The height lost was only about 0.2 m. The log shows a contact but cannot show whether the aircraft hit the dolly's retaining lip or the ground, and the pilot could not say whether the wing touched the lip.
+The dip the pilot saw is the nose drop at t = 10.8 to 11.1 s. The height lost was only about 0.2 m. The log shows a contact but cannot show whether the aircraft hit the dolly's retaining lip or the ground. No video was taken, and the pilot could not say whether the wing touched the lip.
 
 The pilot recalled climbing after increasing throttle. Throttle had already been full for 3 s. The recovery came from full back stick.
 
@@ -122,9 +122,14 @@ PX4 marked the airspeed sensor as failed at t = 21.3 s and accepted it again at 
 
 The sensor appears to read low. Fitting the maiden flight's 1,370 airspeed samples to GPS velocity, with one scale factor and a constant wind, gives a best match when airspeed is multiplied by 1.32. That halves the mismatch, from 3.6 to 1.8 m/s. This flight is too short for its own estimate but points the same way. True stall speed could be roughly 30% above the figures in the maiden flight report. The stall comparison above is unaffected because it uses the same sensor on both sides.
 
+### Telemetry, Mission and Geofence
+
+- The aircraft reported losing the ground station twice during the ground runs, for about 32 s and 6 s, and again after the crash. The ground station received the aircraft's telemetry throughout (`docs/operations/backups/GCS Telemetry Log Backup/2026-12-14 21-45-05.tlog`), so only the ground-to-aircraft direction failed. Two of the three long dropouts on the maiden flight were the same.
+- No mission, geofence polygon or rally points were loaded on the flight controller. This did not affect a Manual flight at this height and distance, but `GF_MAX_HOR_DIST` is 0, so there was no horizontal limit. The only geofence in force was the 120 m height limit.
+
 ### Damage
 
-Initial visual inspection only. Photographs are not yet available.
+Initial visual inspection only. Photographs: TBD, to be added here.
 
 | Area | Condition |
 |---|---|
@@ -165,10 +170,10 @@ Initial visual inspection only. Photographs are not yet available.
 - Review the dolly's leading-edge lip and release, and check both dolly and wing for contact marks.
 - Test the avionics, battery and propulsion electronics before reuse.
 - Check the pitot-static system against a reference airspeed.
+- Load and verify a horizontal geofence, or set `GF_MAX_HOR_DIST`.
 
 **Investigation, not blocking:**
 
-- Any video of the launch, to show what the aircraft hit at t = 11.1 s.
 - The pilot's account of the left stick inputs at t = 26 and 30 s.
 
 Full detail and task tracking: [`docs/engineering/build-checklist.md`](../build-checklist.md). Provenance and decision history: [`AI-context/project-notes.md`](../../../AI-context/project-notes.md).

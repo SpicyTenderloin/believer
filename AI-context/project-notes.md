@@ -683,4 +683,12 @@ Parameter backup: built from the flight log plus PX4's `parameters_backup.bson`,
 
 Julian also asked for a fixed test report format. `AI-context/test-report-format.md` sets it out, based on the headings the existing reports already share. Earlier reports were left as written.
 
+Julian's reasons for the three parameter changes (2026-12-14):
+
+- `BAT1_V_EMPTY` to 3.0: a safe minimum for Li-ion chemistry, with the earlier figure (he recalled 3.3; the logs show 3.2) too conservative.
+- `MIS_TKO_LAND_REQ` to 0: so a mission without a landing is accepted, since he does not want the aircraft to land itself.
+- `NAV_ACC_RAD` to 5: the maiden flight cut corners, and he wanted the aircraft closer to each waypoint before moving on. The maiden log shows this parameter was not the limit - see the parameter change log.
+
+Julian's laptop was the ground station, so its two telemetry logs were added to the backups. They also showed that no geofence polygon was loaded on either flight.
+
 See [open-items.md](open-items.md) for what's still missing.
