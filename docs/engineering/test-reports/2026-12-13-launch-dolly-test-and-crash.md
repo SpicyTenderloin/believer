@@ -184,8 +184,28 @@ The height lost was only about 0.2 m. The aircraft left the dolly too slowly, pr
 **For the next launch:**
 
 - Stay on the dolly to a higher speed. The design target is 11 to 13 m/s airspeed. A lower tray angle would do this without relying on the pilot: the dolly design data gives lift-off at 14.5 m/s for 3°, against 12.4 m/s for 5°. The real aircraft left earlier than that data predicts, so confirm it with a ground run.
-- Keep the elevator neutral on the dolly until the target airspeed is reached. Then apply about 15 to 20% up elevator and hold it through release, adjusting smoothly. Avoid pulling early, relaxing to neutral, or going to full up.
-- Stabilized mode would damp the nose drop, but centred stick commands level pitch, so some back stick is still needed.
+- Let the aircraft leave the dolly on its own, rather than pulling it off.
+- Use Stabilized, holding about 5° nose up from the start of the roll (see below). In Manual, a natural separation would still need the pilot to add up elevator at the right moment.
+
+The procedure is in the [flight manual](../../operations/manual.md), Section 8.
+
+#### What Stabilized Would Have Done
+
+The run was flown in Manual. Feeding its recorded motion through PX4's Stabilized control calculations, with the current gains, shows what that mode would have commanded:
+
+| t (s) | What was happening | Used in Manual | Stabilized, stick centred | Stabilized, holding 5° nose up |
+|---|---|---|---|---|
+| 10.5 | Just left the dolly, 6° nose up | 18% up elevator | 31% down | 1% up |
+| 10.7 | Nose falling | 2% up | 12% down | 21% up |
+| 10.9 | 2° nose down | 33% up | 17% up | 52% up |
+| 11.7 | 14° left bank | 3% right aileron | 100% right | 100% right |
+
+- Holding 5° nose up would have put in up elevator as soon as the nose fell, when the pilot had returned to neutral.
+- A centred stick would have made the dip worse, because it commands level pitch.
+- It would have opposed the left roll with full aileron straight away. Whether that would have been enough is not known.
+- **Steering is the weak point.** The dolly ran straight with about 40% right rudder at 6 m/s. Full rudder stick in Stabilized would have given about 44% at that moment.
+
+This shows the commands only. With different commands the aircraft would have moved differently, so it does not show that the crash would have been avoided.
 
 ### Loss of Control
 
@@ -291,7 +311,7 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 - Measure the thrust of the left and right drives separately, each with its own motor, ESC and propeller.
 - Repair or replace the right motor's bad bearing. It was due before this flight and was not done.
 - Check lateral balance, aileron neutral positions and wing alignment, including for damage that predates the crash.
-- Check the dolly's ramp lip and the wing for contact marks. Decide whether to lower the tray angle so the aircraft leaves at a higher speed, and agree an elevator technique for release.
+- Check the dolly's ramp lip and the wing for contact marks. Decide whether to lower the tray angle so the aircraft leaves at a higher speed.
 - Test the avionics, battery and propulsion electronics before reuse.
 - Check the pitot-static system against a reference airspeed.
 - Load and verify a horizontal geofence, or set `GF_MAX_HOR_DIST`.

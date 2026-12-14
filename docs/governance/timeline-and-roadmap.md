@@ -123,7 +123,7 @@ Capabilities not required for current flight-readiness but planned for later pha
 | Category | Task | Notes |
 |---|---|---|
 | Airframe | Custom airframe | New custom-designed airframe to replace the commercial MakeFlyEasy Believer airframe - see `docs/engineering/requirements/custom-airframe-requirements.md` |
-| Airframe | Landing gear | For the custom airframe, ideally retractable. Needs a wheel PX4 can steer for automatic takeoff. Retraction adds mass, complexity and a failure mode, so compare it with fixed gear. Blocked by: Custom airframe |
+| Airframe | Landing gear | For the custom airframe, ideally retractable (REQ-AF-53, `docs/engineering/requirements/custom-airframe-requirements.md`). Needs a wheel PX4 can steer for automatic takeoff. Retraction adds mass, complexity and a failure mode, so compare it with fixed gear. Blocked by: Custom airframe |
 | Power | Custom power distribution board | Bespoke PDB to replace the Holybro PM03D - see `docs/engineering/requirements/power-distribution-board-requirements.md` |
 | Airframe | Launch dolly | Releasable ground-roll launch cart, replacing the assisted hand launch. Built and first used 2026-12-13; clean release and repeatability still to be demonstrated - see `docs/engineering/requirements/launch-dolly-requirements.md`. Interim solution for the current Believer airframe - expected to be made obsolete by the custom airframe's own landing gear once built |
 | Airframe | Parachute/payload bay servo | Install a servo in the parachute bay and wire it for parachute or payload deployment |

@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-AIRFRAME-001 |
-| **Revision** | 1.4 |
-| **Date** | 2026-12-08 |
+| **Revision** | 1.5 |
+| **Date** | 2026-12-15 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -179,8 +179,9 @@ Sources:
 
 | ID | Requirement |
 |---|---|
-| REQ-AF-50 | The aircraft shall take off under its own power and land on a grass field, with neither operation requiring hand launch, a launch dolly, a catapult, or any other external launch or recovery device. The available runway length for each operation shall not exceed 100m. This requirement does not mandate a particular undercarriage arrangement. |
+| REQ-AF-50 | The aircraft shall take off under its own power and land on a grass field, with neither operation requiring hand launch, a launch dolly, a catapult, or any other external launch or recovery device. The available runway length for each operation shall not exceed 100m. The landing gear is covered by REQ-AF-53. |
 | REQ-AF-51 | The aircraft shall complete ground handling, takeoff, and landing on the representative grass surface without loss of directional control, propeller strike, or structural damage. The representative grass height and surface-unevenness envelope shall be defined before PDR. |
+| REQ-AF-53 | The aircraft shall have landing gear that supports it during ground handling, takeoff and landing on the representative grass surface. The landing gear should ideally be retractable. Retraction is a preference, not a mandatory requirement, and fixed gear is acceptable. The wheel arrangement is left to the design team. |
 
 ### 4.7 Payload - Camera Systems
 
@@ -214,6 +215,7 @@ Sources:
 - **Tail and aerodynamic configuration**: intentionally left to the team's design judgement. The current Believer's V-tail is reference only.
 - **Structural concept**: a 3D-printed structure reinforced by carbon rods or tubes is the current baseline concept, not a mandatory solution. The team shall validate the print material, carbon load paths, joints, thermal/creep behaviour, structural allowables, repairability, and achievable mass before PDR.
 - **Fabrication path**: confirm printer access, build-volume constraints, quality control, and whether any specialist fabrication or outsourced work is required.
+- **Landing gear (REQ-AF-53)**: choose the wheel arrangement, and compare retractable with fixed gear on drag, mass, complexity and reliability. Automatic takeoff in PX4 steers with a wheel, not the rudder, so decide whether the gear needs a steerable wheel.
 - **Ground surface definition (REQ-AF-32/50/51)**: define the representative grass height, surface unevenness, slope, and surface condition used for design and verification.
 - **Camera payload envelope (REQ-AF-60/62)**: define approved camera mass, dimensions, power, required stabilisation, field of view, and normal/hard-landing load cases.
 - **FPV field of view (REQ-AF-61)**: define the required viewing angle and whether in-flight or ground adjustment is needed.
@@ -244,3 +246,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 1.2 | 2026-08-26 | Corrected methodology per Julian - requirements shall be derived primarily from mission need, not the current Believer airframe's specifications. Removed the Believer-derived 15/20 m/s figures as the basis for REQ-AF-73/75; both now call for a mission-based trade study (endurance, area-coverage rate, sensor motion-blur tolerance, regional wind conditions) not yet run, with the Believer's figures demoted to non-authoritative context only (Section 3d, reworded). Added a design-philosophy note to Section 2 stating this principle for the document going forward, and updated Section 5 with the specific mission inputs the airspeed trade study still needs |
 | 1.3 | 2026-08-26 | Ran the design cruise speed trade study called for in Rev 1.2, per Julian's request. Added Section 3e benchmarking against comparable mission-class survey/mapping UAS (Quantum Trinity F90+, WingtraOne, senseFly eBee X - not the Believer), cross-checked against a motion-blur/GSD physics calculation using the IMX335 as an illustrative sensor stand-in. Resolved REQ-AF-73 to a provisional 16 m/s design cruise speed and REQ-AF-75 to a provisional 25 m/s top speed (informed by the Trinity F90+'s demonstrated 12 m/s in-cruise wind tolerance); both remain subject to final validation once the payload camera is chosen and site-specific wind data is gathered |
 | 1.4 | 2026-12-08 | Reworked the requirements to state outcomes and interfaces rather than preferred design solutions. Removed the twin-motor/contra-rotating propulsion requirement (REQ-AF-30), component-reuse requirement (REQ-AF-31), and catapult-interface requirement (REQ-AF-52). Replaced the landing-gear prescription with a requirement for self-powered takeoff and landing from grass within 100m without hand launch or external launch/recovery equipment (REQ-AF-50). Moved altitude figures to the operating design basis; clarified deliberate stakeholder constraints; and rewrote serviceability, EMI, vibration, CG, payload, performance, transport, and assembly requirements for objective verification. |
+| 1.5 | 2026-12-15 | Added REQ-AF-53 per Julian: the aircraft shall have landing gear, ideally retractable but not as a strict requirement. Reworded REQ-AF-50 to refer to it. Added a landing gear open item, including wheel steering for automatic takeoff. REQ-AF-52 is not reused, as it was the catapult interface removed in Rev 1.4 |

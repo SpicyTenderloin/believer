@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | MAN-BELIEVER-001 |
-| **Revision** | 1.1 |
+| **Revision** | 1.2 |
 | **Date** | 2026-12-15 |
 | **Status** | Draft |
 
@@ -44,14 +44,14 @@ GR1 is a six-button switch group on the GX12 (only one of SW1-SW6 active at a ti
 
 | GX12 Button | PX4 Mode | Behaviour | Use |
 |---|---|---|---|
-| SW1 | Manual | Sticks drive the control surfaces directly - no self-levelling | Launch dolly ground roll and release; direct-control backup |
+| SW1 | Manual | Sticks drive the control surfaces directly - no self-levelling | Direct-control backup; not used for launch |
 | SW2 | Acro | Sticks command roll/pitch rate directly - no self-levelling, but centring the sticks stops rotation | Startup/default switch position; direct-response flying |
-| SW3 | Stabilized | Centring the sticks levels the aircraft; altitude and heading drift freely | Climb-out after a dolly launch; fallback hand launch |
+| SW3 | Stabilized | Centring the sticks levels the aircraft; altitude and heading drift freely | Launch mode, for the launch dolly and the fallback hand launch |
 | SW4 | Altitude | As Stabilized, plus altitude is held automatically; heading still drifts | Holds altitude; pilot still flies direction |
 | SW5 | Position | As Altitude, plus GPS holds ground track against wind | GPS-assisted track/altitude holding |
 | SW6 | Mission | Autonomous; flies a pre-uploaded waypoint mission | Future autonomous missions only |
 
-**GR1 defaults to SW2 (Acro) at startup** - since 2026-08-19 this is no longer Stabilized. Always confirm the active flight mode in QGroundControl and deliberately select the launch mode before launch: Manual (SW1) for the launch dolly, or Stabilized (SW3) for a hand launch. Do not assume the default switch position.
+**GR1 defaults to SW2 (Acro) at startup** - since 2026-08-19 this is no longer Stabilized. Always confirm the active flight mode in QGroundControl and deliberately select Stabilized (SW3) before launch. Do not assume the default switch position.
 
 **Hold vs. Loiter:** these are the same PX4 mode - "Hold" is the formal PX4 name, "Loiter" is the older/common name still used in switch labelling. Hold is no longer in the GR1 group (freed 2026-08-19 for Acro, since it duplicated CH8) - it is reachable directly via CH8. When engaged, the Believer flies a circle around the point where Hold was activated while holding altitude - it cannot stop and hover like a multirotor.
 
@@ -101,7 +101,7 @@ These three parameters scale stick-to-actuator commands **specifically in full M
 
 **Bench behaviour in Acro or Stabilized is not evidence about these parameters.** Apparent early control-surface saturation was observed on the bench and initially suspected to be a `FW_MAN_*_SC` scaling fault. An informal bench comparison narrowed it to Acro mode specifically - consistent with the hypothesis that its rate controller integrates against a persistent, unclosing error on a stationary airframe that can never achieve the commanded rate (integral windup), driving a surface to its endpoint well before the stick reaches full travel - but this has not yet been confirmed via CTL-08's formal, logged Manual-mode test. A direct, proportional stick-to-surface relationship should only be expected in full Manual mode.
 
-Used during ground functional checks (Section 8, step 32-33) and as the emergency direct-control fallback. Also used for the launch dolly ground roll and release (Section 8, Launch dolly takeoff).
+Used during ground functional checks (Section 8, step 32-33) and as the emergency direct-control fallback. Not used for launch.
 
 ### 5.2 Acro
 
@@ -127,7 +127,7 @@ Centring the roll/pitch sticks levels the aircraft's attitude and holds it there
 | `FW_MAN_YR_MAX` | 30 deg/s | Maximum manual yaw rate |
 | `FW_PSP_OFF` | 0 deg | Pitch angle offset for level flight |
 
-This is the mode selected after a launch dolly takeoff, once the aircraft is clear and climbing, and the normal mode for a fallback hand launch (Section 8). It is reachable via GR1 SW3. On the V-tail airframe, pitch and yaw commands are both output through the V-tail servos (MAIN 1/2, `docs/engineering/ICD.md` INT-02a/INT-02b) via PX4's ruddervator mixing rather than separate elevator and rudder surfaces.
+This is the launch mode, for both the launch dolly and the fallback hand launch (Section 8). It is reachable via GR1 SW3. On the V-tail airframe, pitch and yaw commands are both output through the V-tail servos (MAIN 1/2, `docs/engineering/ICD.md` INT-02a/INT-02b) via PX4's ruddervator mixing rather than separate elevator and rudder surfaces.
 
 No yaw authority was observed in Stabilized mode during the 2026-07-10 TMAC session (CTL-01, `docs/engineering/build-checklist.md`). This has been resolved: the expected direct yaw-stick response is properly Acro mode's behaviour (Section 5.2), not Stabilized's, and Acro has been added to the GR1 group to provide it. The V-tail yaw mixing gain (`CA_SV_CS2_TRQ_Y`/`CA_SV_CS3_TRQ_Y`, `docs/engineering/ICD.md` Control Surface Mixing) was also raised from 0.50 to 0.85 as part of finalising the 2026-07-10 TMAC trim values. **Note (2026-08-31):** a subsequent control-allocation review found this ±0.85 pair was not a validated rudder-mix ratio, and the target is to restore it to the PX4 type-default ±0.50 - the live value remains ±0.85 as of this writing, pending `docs/engineering/build-checklist.md` CTL-06.
 
@@ -224,7 +224,7 @@ Intended safe startup condition, to be verified before every flight:
 | Channel | State |
 |---|---|
 | CH5 (Arm) | Disarmed |
-| CH6 (Flight mode) | Launch mode selected: SW1 Manual for the launch dolly, SW3 Stabilized for a hand launch |
+| CH6 (Flight mode) | SW3 selected: Stabilized |
 | CH7 (Kill) | Inactive |
 | CH8 (Loiter) | Inactive |
 | CH9 (Aileron rate) | TBD - confirm intended default/starting rate position |
@@ -296,19 +296,28 @@ The launch dolly is the normal way to launch the Believer. It replaced the hand 
 
 **Do not use PX4's Takeoff mode, or start a mission on the ground.** PX4 does not steer the dolly with the rudder, and with the current parameters the motors can start as soon as the aircraft is armed.
 
-Use Manual for the ground roll because it gives full rudder directly from the stick. In Stabilized, full rudder stick gives only about 37% rudder at first (calculated from the current gains), and the test needed up to 54%.
+Use Stabilized for the whole launch. It holds the pitch and levels the wings as the aircraft leaves the dolly, and no mode change is needed near the ground. Two things to know:
 
-- **D1.** Confirm the runway, the area beyond it and the airspace overhead are clear of people, animals, obstructions and other aircraft.
-- **D2.** Choose the direction of the main strip that is closest to into wind: 351° or 171° true. See the [runway headings](site-imagery/bnemac-runway-headings.png). The cross strip (252°) is too short to stop on after an aborted takeoff at flying speed.
-- **D3.** Place the dolly near one end of the strip, pointing straight along it. Seat the aircraft with both wing roots on the trays, the leading edges about 3 mm behind the ramp faces, and the rear fuselage on the tail support.
-- **D4.** Pilot: select Manual (GR1 SW1), calling out the mode change. Confirm the mode in QGroundControl and that throttle is at minimum.
-- **D5.** Confirm everyone is clear of the propellers and the takeoff path. Pilot: arm the aircraft (CH5), calling out "armed" once confirmed in QGroundControl.
-- **D6.** Pilot: advance the throttle smoothly to 100%. Expect the dolly to start rolling at about 60 to 75%. Keep it straight with rudder and leave the elevator neutral.
-- **D7.** If it will not track straight or anything looks wrong, close the throttle. The dolly has no brakes and may need up to about 57 m to stop from 12 m/s.
-- **D8.** At 11 to 13 m/s airspeed, apply about 15 to 20% up elevator and hold it until clear of the dolly. Do not pull early, let the elevator return to neutral, or use full up elevator. How the pilot will be told the airspeed is TBD, and the sensor appears to read low.
-- **D9.** Keep the wings level and let the aircraft build speed before climbing.
-- **D10.** Once clear of the ground, climbing and wings level, select Stabilized (GR1 SW3).
-- **D11.** Climb to a safe altitude before selecting any other mode. If flying a mission, select Mission (GR1 SW6) there. PX4 then treats the mission's takeoff item as a normal waypoint.
+- **Hold a little back stick from the start, about 5° nose up** (about one sixth of full travel). This matches the angle the aircraft sits at on the dolly. A centred stick commands level pitch, which would push the nose down at release.
+- **The pilot still has to steer.** Stabilized resists turning but does not hold a heading. Full rudder stick gives about 37 to 45% rudder on the ground roll, and the 2026-12-13 test needed about 40% to run straight. That leaves little margin, so the left pull (CTL-11) must be fixed and straight tracking shown in a ground run first.
+
+These figures are calculated from the current gains and the test log.
+
+Two people are needed: a **pilot** and a **ground station operator**, who calls out ground speed from QGroundControl.
+
+- **D1.** During the ground functional checks, with propellers removed and the aircraft seated on the dolly, arm in Stabilized. Find the back stick position where the tail surfaces sit neutral. This is the position to hold during the ground roll.
+- **D2.** Confirm the runway, the area beyond it and the airspace overhead are clear of people, animals, obstructions and other aircraft.
+- **D3.** Choose the direction of the main strip that is closest to into wind: 351° or 171° true. See the [runway headings](site-imagery/bnemac-runway-headings.png). Do not take off with a tailwind. The cross strip (252°) is too short to stop on after an aborted takeoff at flying speed.
+- **D4.** Place the dolly near one end of the strip, pointing straight along it. Seat the aircraft with both wing roots on the trays, the leading edges about 3 mm behind the ramp faces, and the rear fuselage on the tail support.
+- **D5.** Mark the abort point, 50 m along the strip from the start.
+- **D6.** Pilot: select Stabilized (GR1 SW3), calling out the mode change. Confirm the mode in QGroundControl and that throttle is at minimum.
+- **D7.** Confirm everyone is clear of the propellers and the takeoff path. Pilot: arm the aircraft (CH5), calling out "armed" once confirmed in QGroundControl.
+- **D8.** Pilot: hold the back stick position from D1 and advance the throttle smoothly to 100%. Expect the dolly to start rolling at about 60 to 75%. Keep it straight with rudder.
+- **D9.** Ground station operator: call out ground speed throughout the roll. The display lags, so the real speed is slightly higher than the call.
+- **D10.** Let the aircraft lift off the dolly on its own. Do not pull it off. Expect this at about 10 to 12 m/s ground speed in still air, and lower in a headwind.
+- **D11.** Abort by closing the throttle if the dolly will not track straight, anything looks wrong, or the aircraft is still on the dolly at the 50 m mark. The dolly has no brakes and may need up to about 57 m to stop from 12 m/s.
+- **D12.** After lift-off, keep holding the same back stick and let the aircraft build speed before climbing. Do not use full up elevator.
+- **D13.** Climb to a safe altitude before selecting any other mode. If flying a mission, select Mission (GR1 SW6) there. PX4 then treats the mission's takeoff item as a normal waypoint.
 
 ### Assisted hand launch (fallback)
 
@@ -337,12 +346,13 @@ See also [build-checklist.md](../engineering/build-checklist.md) for the build, 
 
 ## 9. Open Items
 
-- Launch dolly takeoff (Section 8): not yet flown. The elevator technique, how airspeed is called to the pilot, and the point for switching to Stabilized need to be agreed.
+- Launch dolly takeoff (Section 8): not yet flown. Rudder authority in Stabilized needs to be shown in a ground run. If it is not enough, raising `FW_MAN_YR_MAX` from 30 to 50 deg/s would give about 60% rudder at full stick, but it also makes the yaw stick stronger in flight.
 - None of the Acro rate limits (Section 5.2), airspeed, roll/pitch limit, or TECS climb/sink parameters in Sections 5.4-5.5 have been deliberately tuned for the Believer yet (CTL-02, `docs/engineering/build-checklist.md`) - values shown are the as-exported PX4 generic fixed-wing airframe defaults.
 
 ## 10. Revision History
 
 | Rev | Date | Description |
 |---|---|---|
+| 1.2 | 2026-12-15 | Launch dolly takeoff changed from Manual to Stabilized for the whole launch, with natural separation, ground speed callouts and a 50 m abort point |
 | 1.1 | 2026-12-15 | Added the launch dolly takeoff procedure (Section 8) as the normal launch, in Manual for the ground roll. Hand launch kept as a fallback. Launch modes updated in Sections 3, 5.1, 5.3 and 7 |
 | 1.0 | 2026-10-12 | Merged `docs/engineering/flight-modes.md` into this document as Sections 4-6 (Flight Mode Selection, per-mode technical detail, Failsafe Interactions) and Section 9 (Open Items), per Julian's repo restructure - the two documents covered overlapping ground (pilot quick-reference vs. PX4 configuration detail for the same flight modes) and are now one. `flight-modes.md`'s own prior revision history (1.0-1.17, 2026-07-17 to 2026-10-11) is preserved in `AI-context/CHANGELOG.md` and git history, not duplicated here. Path references updated for the same restructure (`docs/project/` -> `docs/governance/`, backup folders moved under `docs/operations/backups/`) |

@@ -720,6 +720,9 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - With `RWTO_TKOFF` = 0 (current), PX4 assumes a hand launch and does not control yaw. With it at 1, the heading controller and the pilot's yaw stick both go only to the steering wheel output. The V-tail gets yaw-rate damping alone, about 3% rudder at 10°/s.
 - Julian rejected hand launch as an alternative, since its problems are why the dolly was built.
 - Julian plans landing gear on the custom airframe, ideally retractable. The roadmap now puts automatic takeoff on that airframe and keeps the Believer's dolly takeoff pilot-flown.
-- Manual for the ground roll is Claude's recommendation, accepted by Julian for the manual. It has not been flown.
+- Claude first recommended Manual for the ground roll. Julian questioned that, and a simulation of PX4's Stabilized control law on the run 3 log showed Stabilized is better: it would have added up elevator and right aileron when they were needed. The manual now uses Stabilized throughout.
+- Julian decided on ground speed callouts from the ground station operator, and natural separation without pulling up elevator where the runway allows.
+- The 5° nose up command and the 50 m abort point are Claude's suggestions. The abort point is the 109 m strip less the estimated 57 m stopping distance.
+- Landing gear for the custom airframe is a requirement, per Julian. Retraction is only a preference.
 
 See [open-items.md](open-items.md) for what's still missing.
