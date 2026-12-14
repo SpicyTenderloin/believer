@@ -406,6 +406,7 @@ The flight battery changed on 2026-09-26 (custom 6S4P Li-ion pack, AF-01/AF-02),
 - Measure left and right drive thrust separately at the same command, each with its installed motor, ESC and propeller. The right drive has an unrepaired bearing (PROP-13) and a different propeller model (12x6EP, against 12x6E on the left), so test it before and after the bearing repair if the motor is safe to run.
 - Measure the direction each motor points, left to right and up and down, against the fuselage centreline. The motor mounts are 3D-printed PETG, so check for distortion.
 - If one drive is weaker, swap the motors, ESCs and propellers between sides one at a time to find which part is responsible.
+- Ground check before removing anything, if the airframe is sound enough: hold the aircraft still, run both motors at the same throttle and measure any sideways pull at the nose. With no forward speed, most of it would come from the motors and propellers.
 - Lower priority, because the tendency goes away with little power: lateral balance, aileron neutral positions and wing alignment.
 
 **Acceptance criteria**

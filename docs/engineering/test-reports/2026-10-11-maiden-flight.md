@@ -251,7 +251,7 @@ Sink rate was not constant: shallow initially (0.3-1.2 m/s), steepening through 
 
 ### Lateral Control and Propulsion Effects
 
-*Revised 2026-12-14 after a second analysis of this flight's log. It replaces the earlier conclusion that propeller torque was the likely cause.*
+*Revised 2026-12-14. The left tendency was first seen on this flight and investigated after it returned in the 2026-12-13 crash (`docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`). The full investigation is kept here because nearly all the evidence comes from this flight's log. It replaces the earlier conclusion that propeller torque was the likely cause.*
 
 **Observation.** The pilot reported difficulty rolling right, particularly at higher throttle, and flagged they might have the direction confused. The log confirms it. With the roll stick more than 30% over in Manual or Acro, the aircraft rolled at 32°/s per unit of stick to the right and 75°/s to the left. The comparison is not like for like: the right-stick samples averaged 80% throttle and the left-stick samples 59%.
 
@@ -279,7 +279,23 @@ Left: 2 s averages. The autopilot adds rudder in Stabilized but not in Manual or
 - **Acro:** the autopilot controls roll rate but leaves yaw alone. With the stick centred it held 17% right aileron on average, and the aircraft still rolled left at 5°/s. Its automatic roll trim was at or near its limit for 48% of the time in Acro.
 - **Manual:** no correction of any kind. The pilot used no significant rudder.
 
-**Correlation with throttle.** Throttle position alone is a weak predictor of the aileron needed (correlation 0.15). Power relative to airspeed is better (0.43), because the same thrust has more effect when the aircraft is slow. The tendency is therefore strongest at full throttle and low speed, which is takeoff and climb-out.
+**Correlation with throttle.** Throttle position alone is a weak predictor of the aileron needed (correlation 0.15). Power relative to airspeed is better (0.43). Part of the gap may be because throttle stayed mostly between 70 and 80% in Stabilized, which hides any link with throttle. In Manual and Acro, where nothing corrected the yaw, power relative to airspeed follows sideslip more closely (0.66).
+
+**Why airspeed matters.** The disturbance comes from the motors, but everything resisting it comes from airflow. The yaw grows with thrust and is present even when the aircraft is barely moving. The stabilising effect of the V-tail, and the force from the rudder and ailerons, grow with airspeed squared. At the same throttle they have about 2.8 times less force at 12 m/s than at 20 m/s, so the same yaw disturbance pushes the nose further left and takes more control to correct.
+
+This helps separate the possible causes:
+
+| Possible cause | Expected | Seen in the log |
+|---|---|---|
+| Twisted wing or fixed aileron offset | About the same aileron needed at any speed or power | No |
+| Off-centre CG | More aileron needed when slow, even with little power | No, almost none needed at low power |
+| Motors or propellers | More aileron needed at high power and low speed | Yes |
+
+It also has practical consequences:
+
+- Takeoff and climb-out are the worst case: full throttle at low speed.
+- A fixed rudder trim would not cure it, because the trim needed changes with both speed and throttle. The correction has to be made at the motors.
+- More airspeed before climbing reduces the effect. Stabilized mode also helps, because it adds rudder automatically.
 
 **Differential thrust: never used.** Both motors received exactly the same command at every sample (`MAIN4`/`MAIN6`, 14,871 samples). PX4 is configured with both motors on the centreline (`CA_ROTOR0_PY` = `CA_ROTOR1_PY` = 0), so it cannot use them to yaw or roll in any mode. Roll is controlled by the ailerons alone.
 

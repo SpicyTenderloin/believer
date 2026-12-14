@@ -3,6 +3,7 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-14
+- `docs/engineering/test-reports/2026-10-11-maiden-flight.md`, per Julian: explained why the left roll follows power relative to airspeed rather than throttle alone, and what that rules out. The full investigation stays in this report. `2026-12-13-launch-dolly-test-and-crash.md` now links to it from its summary and its maiden flight comparison. Added a static ground check to CTL-11 in `build-checklist.md`.
 - `docs/engineering/test-reports/2026-10-11-maiden-flight.md`: shortened the labels on the roll tendency plot, per Julian, and moved the definitions into a caption.
 - `docs/engineering/test-reports/2026-10-11-maiden-flight.md`, per Julian: rewrote *Lateral Control and Propulsion Effects* from a second log analysis, with a new plot. The left roll comes mainly from power yawing the nose left, and is strongest at high power and low speed. Differential thrust and differential aileron were never used. This replaces the earlier propeller-torque explanation and corrects a statement that Acro is direct stick-to-surface. The 2026-12-13 crash report, `build-checklist.md` (CTL-11, CTL-07), `open-items.md` and `project-notes.md` updated to match.
 - `docs/engineering/build-checklist.md`: added NAV-09, per Julian, to investigate the waypoint corner cutting seen on the maiden flight. The matching item in `open-items.md` now points to it.
