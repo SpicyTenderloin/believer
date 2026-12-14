@@ -2,6 +2,9 @@
 
 All notable changes to the Believer project repo are logged here, most recent first.
 
+## 2026-12-15
+- `docs/operations/site-imagery/bnemac-runway-headings.png` and `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`, per Julian: shortened the cross strip from 66 to 58 m to clear the fence in front of the clubhouse, and marked the fence on both figures. `project-notes.md` updated to match.
+
 ## 2026-12-14
 - Added `docs/operations/site-imagery/bnemac-runway-headings.png`, per Julian: runway lengths and the three takeoff headings, without the ground runs. Indexed in `docs/engineering/drawings/README.md`. In `2026-12-13-launch-dolly-test-and-crash.md`, the cross strip is now measured along its takeoff direction (66 m on 252°), replacing an 84 m diagonal, and the figure is updated.
 - `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`, per Julian: measured the runway from the aerial image (109 m straight run on the main strip) and added a figure. Full throttle leaves room to reach 12 m/s and stop; 80% does not. `open-items.md` and `project-notes.md` updated to match.

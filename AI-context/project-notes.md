@@ -713,6 +713,6 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - The last second of run 3 was left out of the fit. Acceleration dropped there while the dolly was turning right under rudder.
 - Julian suspects unequal thrust, not misaligned motors, as the cause of the left yaw. Claude's lever-arm estimate supports this; it is not measured.
 - Runway measured from `docs/operations/site-imagery/`, per Julian. The image is in Web Mercator, so its 0.15 m pixels are 0.133 m on the ground at this latitude. Measuring at 0.15 m overstates lengths by about 13%. The mown edge was traced by eye, to about 1 m.
-- Julian confirmed the takeoff directions: either way on the strip parallel to the clubhouse, and only away from the clubhouse on the cross strip. Headings were measured from the image. Magnetic headings use the 11.2° east declination stored in `EKF2_MAG_DECL`.
+- Julian confirmed the takeoff directions: either way on the strip parallel to the clubhouse, and only away from the clubhouse on the cross strip. Julian also pointed out the fence in front of the clubhouse, so the cross strip starts 5 m clear of it (58 m, not 66 m). Headings were measured from the image. Magnetic headings use the 11.2° east declination stored in `EKF2_MAG_DECL`.
 
 See [open-items.md](open-items.md) for what's still missing.

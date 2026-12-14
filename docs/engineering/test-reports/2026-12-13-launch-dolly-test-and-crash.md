@@ -126,7 +126,7 @@ Nearmap image, 2026-06-22. The dashed line is the mown edge, traced by eye. Arro
 |---|---|
 | Main strip, straight run | 109 m, on about 351° or 171° |
 | Main strip width | About 34 m at the northern end and 25 to 29 m at the southern end |
-| Cross strip, straight run | 66 m, on about 252°, away from the clubhouse only |
+| Cross strip, straight run | 58 m, on about 252°, away from the clubhouse only. Starts 5 m in front of the fence |
 | Mown grass ahead of run 3 at its start | 55 m |
 
 The test for a safe takeoff is room to reach flying speed and still stop if something goes wrong. Stopping from 12 m/s takes up to an estimated 57 m with the throttle closed, since the dolly has no brakes. The model overestimates the stop on run 2, so the real distance may be shorter.
@@ -137,9 +137,9 @@ The test for a safe takeoff is room to reach flying speed and still stop if some
 | 90% throttle | 43 m | 100 m | Barely |
 | 80% throttle | 70 m | 127 m | No |
 
-The 66 m cross strip has room to reach 12 m/s at full throttle, but not to stop from that speed afterwards.
+The 58 m cross strip has room to reach 12 m/s at full throttle, but not to stop from that speed afterwards.
 
-Run 3 started partway along the strip and crossed it diagonally. It had room to reach 12 m/s, but not to stop from that speed before the mown edge. Start the next run near one end of the main strip and point along it, if the wind allows. The dolly must also track straight, because it drifted up to 2.7 m sideways under power on these runs.
+Run 3 started partway along the strip and crossed it diagonally. It had room to reach 12 m/s, but not to stop from that speed before the mown edge. Start the next run near one end of the main strip and point along it, if the wind allows. The dolly must also track straight, because it drifted up to 2.7 m sideways under power on these runs, and run 2 stopped about 5 m from the fence in front of the clubhouse.
 
 ### Separation
 
