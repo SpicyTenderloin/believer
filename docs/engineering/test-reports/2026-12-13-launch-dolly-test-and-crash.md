@@ -183,7 +183,7 @@ The height lost was only about 0.2 m. The aircraft left the dolly too slowly, pr
 
 **For the next launch:**
 
-- Stay on the dolly to a higher speed. The design target is 11 to 13 m/s airspeed. A lower tray angle would do this without relying on the pilot: the dolly design data gives lift-off at 14.5 m/s for 3°, against 12.4 m/s for 5°. The real aircraft left earlier than that data predicts, so confirm it with a ground run.
+- Keep the 5° trays. Changing the angle means reprinting them, and a lower angle needs more runway: an estimated 50 m to lift off at 3°, against 33 m at 5°. That is right at the 50 m abort point.
 - Let the aircraft leave the dolly on its own, rather than pulling it off.
 - Use Stabilized, holding about 5° nose up from the start of the roll (see below). In Manual, a natural separation would still need the pilot to add up elevator at the right moment.
 
@@ -311,7 +311,7 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 - Measure the thrust of the left and right drives separately, each with its own motor, ESC and propeller.
 - Repair or replace the right motor's bad bearing. It was due before this flight and was not done.
 - Check lateral balance, aileron neutral positions and wing alignment, including for damage that predates the crash.
-- Check the dolly's ramp lip and the wing for contact marks. Decide whether to lower the tray angle so the aircraft leaves at a higher speed.
+- Check the dolly's ramp lip and the wing for contact marks.
 - Test the avionics, battery and propulsion electronics before reuse.
 - Check the pitot-static system against a reference airspeed.
 - Load and verify a horizontal geofence, or set `GF_MAX_HOR_DIST`.

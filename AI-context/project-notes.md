@@ -723,6 +723,7 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - Claude first recommended Manual for the ground roll. Julian questioned that, and a simulation of PX4's Stabilized control law on the run 3 log showed Stabilized is better: it would have added up elevator and right aileron when they were needed. The manual now uses Stabilized throughout.
 - Julian decided on ground speed callouts from the ground station operator, and natural separation without pulling up elevator where the runway allows.
 - The 5° nose up command and the 50 m abort point are Claude's suggestions. The abort point is the 109 m strip less the estimated 57 m stopping distance.
+- Julian decided to keep the 5° trays, to avoid reprinting them. Claude's estimate supports this: lift-off at 3° needs about 50 m, against 33 m at 5°. If more release speed is needed, holding slightly less back stick (about 4° nose up) may let the tail rise and delay lift-off without new parts. Untested.
 - Landing gear for the custom airframe is a requirement, per Julian. Retraction is only a preference.
 
 See [open-items.md](open-items.md) for what's still missing.
