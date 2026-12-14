@@ -700,7 +700,7 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - Correction to the first version of the report: it treated Acro as direct stick-to-surface. Acro is rate-controlled in roll, and only Manual is direct. PX4 made no yaw correction in either mode.
 - Not resolved: the fits cannot tell unequal thrust from misaligned thrust lines, since both yaw the aircraft in proportion to thrust.
 
-**Dip after leaving the dolly (2026-12-14).** Julian asked whether the dip came from his elevator, his throttle or the dolly. The log points to low release speed and neutral elevator, with throttle already full.
+**Dip after leaving the dolly (2026-12-14).** Julian asked whether the dip came from elevator use, throttle or the dolly. The log points to low release speed and neutral elevator, with throttle already full. Julian then pointed out that they were already holding back elevator at release. The log agrees: it went on about 0.15 s before release and probably triggered it, which the first version of the report missed.
 
 - The first version of the report put separation at t = 10.7 s. It is now 10.4 s, when forward acceleration doubled in one step as the aircraft stopped pushing the dolly. The release speed, distance and heading figures and the ground-run plot were corrected to match.
 - Airspeed is logged once a second, so the 8 m/s at release is interpolated between 7.3 m/s at t = 10.0 s and 8.7 m/s at t = 11.0 s.

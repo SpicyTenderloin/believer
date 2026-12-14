@@ -18,7 +18,7 @@ The log shows the roll was to the left and worst at full throttle. The pilot hel
 
 The log is consistent with repeated stalls during hard pull-ups, as the pilot suspected, but does not prove them.
 
-The dip after release came from leaving the dolly at about stalling speed and then letting the elevator go to neutral. Throttle was already full, and the log shows no sign of the dolly catching the aircraft.
+The dip after release came from leaving the dolly at about stalling speed and then letting the elevator go to neutral. Up elevator applied just before release probably triggered the early departure. Throttle was already full, and the log shows no sign of the dolly catching the aircraft.
 
 The dolly can launch the aircraft. Clean release and repeatability are not demonstrated. The aircraft must not fly again until the damage is assessed and the left roll is explained - see *Outstanding*.
 
@@ -66,7 +66,7 @@ The pilot suspected uneven grass. That may have contributed, but runs 1 and 2 st
 |---|---|
 | 7.2 | Dolly starts to roll |
 | 8.0 | Full throttle, held until the start of the flight's climb |
-| 10.3 to 10.6 | 15 to 18% up elevator. Nose rises from 5° to 6° |
+| 10.25 to 10.6 | Elevator goes from neutral to 15 to 18% up. Nose rises from 5° to 6° |
 | 10.4 | Leaves the dolly at 8.9 m/s ground speed and about 8 m/s indicated. Forward acceleration jumps from 0.33 to 0.65 g and wheel vibration fades |
 | 10.5 | Nose starts to fall at about 12°/s |
 | 10.7 to 10.8 | Elevator back to neutral. The nose falls faster, reaching 33°/s |
@@ -82,14 +82,17 @@ The pilot suspected uneven grass. That may have contributed, but runs 1 and 2 st
 
 Forward acceleration and load are smoothed over about 0.1 s, so the 11 g contact peak appears lower here.
 
-The height lost was only about 0.2 m. The main causes were low release speed and too little up elevator just after release.
+The height lost was only about 0.2 m. The aircraft left the dolly too slowly, probably because up elevator was applied early, and the elevator then went to neutral when it was still needed.
 
 | Possible cause | Finding |
 |---|---|
 | Throttle | Not a cause. It was full from t = 8.0 s, 2.4 s before release, and motor current was steady at 32 A. The pilot recalled climbing after increasing throttle, but the recovery came from full up elevator |
-| Elevator | Main cause. The nose fell steadily with 18% up elevator and faster once the elevator went to neutral. On the maiden flight the autopilot held 8 to 15% up elevator on average in level flight at 11 to 14 m/s, and close to neutral only above about 16 m/s |
+| Elevator before release | Probably triggered the early release. The elevator was neutral for the whole roll until about 0.15 s before release, then went to 17% up. The nose rose about 1° and the aircraft left the dolly |
+| Elevator after release | Main cause. The nose fell steadily with 18% up elevator and faster once the elevator went to neutral. On the maiden flight the autopilot held 8 to 15% up elevator on average in level flight at 11 to 14 m/s, and close to neutral only above about 16 m/s |
 | Speed | Main cause. The aircraft left at about 8 m/s indicated, against 8.2 to 10.0 m/s for the maiden flight's power-off stalls and a design target of 11 to 13 m/s. It had just enough lift at 5 to 6° nose up, so losing 10° of pitch removed most of it |
-| Dolly | Contributed by letting the aircraft go early. The aircraft stayed at its resting angle of about 5°, rather than settling at a lower angle as the design assumes, so the wing carried its weight at low speed |
+| Dolly | Probably contributed. The aircraft stayed at its resting angle of about 5°, rather than settling at a lower angle as the design assumes, so it was already close to lifting off before the elevator was applied |
+
+**Without the early elevator** the aircraft would probably have stayed on the dolly only a few tenths of a second longer and left about 1 m/s faster. This is an estimate from the dolly design data: lift at 5° is about 84% of that at 6.4°, so it needs about 9% more airspeed. That would still be near or below the bottom of the 11 to 13 m/s target, so the tray angle matters as well as the elevator. Run 2 does not settle it: the elevator stayed neutral and the aircraft stayed on the dolly at up to 8.3 m/s ground speed, but that is slower than the 8.9 m/s release and throttle was already being reduced.
 
 **Ramp lip.** Club members suggested the lip delayed release. The log does not support that: release was early, and forward acceleration rose smoothly with no sign of the aircraft catching. The nose did start to fall within 0.1 s of release, so a light touch cannot be ruled out. Check the lip and wing for marks before changing it.
 
@@ -100,7 +103,7 @@ The height lost was only about 0.2 m. The main causes were low release speed and
 **For the next launch:**
 
 - Stay on the dolly to a higher speed. The design target is 11 to 13 m/s airspeed. A lower tray angle would do this without relying on the pilot: the dolly design data gives lift-off at 14.5 m/s for 3°, against 12.4 m/s for 5°. The real aircraft left earlier than that data predicts, so confirm it with a ground run.
-- Hold about 15 to 20% up elevator through release, then adjust smoothly. Avoid both neutral and full up.
+- Keep the elevator neutral on the dolly until the target airspeed is reached. Then apply about 15 to 20% up elevator and hold it through release, adjusting smoothly. Avoid pulling early, relaxing to neutral, or going to full up.
 - Stabilized mode would damp the nose drop, but centred stick commands level pitch, so some back stick is still needed.
 
 ### Loss of Control
