@@ -120,13 +120,13 @@ A headwind shortens these: 3 m/s would cut the 31 m to about 18 m.
 
 ![Mown runway area with measured lengths and the three ground runs](../../assets/test-reports/2026-12-13-launch-dolly-test-and-crash/runway-measurement-2026-12-13.png)
 
-Nearmap image, 2026-06-22. The dashed line is the mown edge, traced by eye. Arrows show the longest straight run with 5 m clear on each side. Circles mark where each run started.
+Nearmap image, 2026-06-22. The dashed line is the mown edge, traced by eye. Arrows show the straight run with 5 m clear on each side. Circles mark where each run started. Headings are true. A [copy without the runs, with headings marked](../../operations/site-imagery/bnemac-runway-headings.png), is kept with the site imagery.
 
 | | Value |
 |---|---|
-| Main strip, straight run | 109 m, on about 351°/171° |
+| Main strip, straight run | 109 m, on about 351° or 171° |
 | Main strip width | About 34 m at the northern end and 25 to 29 m at the southern end |
-| South-west arm, straight run | 84 m, on about 40°/220° |
+| Cross strip, straight run | 66 m, on about 252°, away from the clubhouse only |
 | Mown grass ahead of run 3 at its start | 55 m |
 
 The test for a safe takeoff is room to reach flying speed and still stop if something goes wrong. Stopping from 12 m/s takes up to an estimated 57 m with the throttle closed, since the dolly has no brakes. The model overestimates the stop on run 2, so the real distance may be shorter.
@@ -136,6 +136,8 @@ The test for a safe takeoff is room to reach flying speed and still stop if some
 | 100% throttle | 31 m | 88 m | Yes, from near the end |
 | 90% throttle | 43 m | 100 m | Barely |
 | 80% throttle | 70 m | 127 m | No |
+
+The 66 m cross strip has room to reach 12 m/s at full throttle, but not to stop from that speed afterwards.
 
 Run 3 started partway along the strip and crossed it diagonally. It had room to reach 12 m/s, but not to stop from that speed before the mown edge. Start the next run near one end of the main strip and point along it, if the wind allows. The dolly must also track straight, because it drifted up to 2.7 m sideways under power on these runs.
 

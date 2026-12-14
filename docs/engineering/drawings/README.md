@@ -23,3 +23,4 @@ Drawings and measured dimensions to look up or print. Start here when looking fo
 | Component photos | [`component-photos/`](../component-photos/) |
 | Component datasheets | [`component-datasheets/`](../component-datasheets/) |
 | Aerial image of the BNEMAC field, with world file | [`site-imagery/`](../../operations/site-imagery/) |
+| BNEMAC runway lengths and takeoff headings | [Annotated image](../../operations/site-imagery/bnemac-runway-headings.png). Measured from the aerial image, with the mown edge traced by eye |
