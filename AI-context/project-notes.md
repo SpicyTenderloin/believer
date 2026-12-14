@@ -686,9 +686,11 @@ Julian also asked for a fixed test report format. `AI-context/test-report-format
 Julian's reasons for the three parameter changes (2026-12-14):
 
 - `BAT1_V_EMPTY` to 3.0: a safe minimum for Li-ion chemistry, with the earlier figure (he recalled 3.3; the logs show 3.2) too conservative.
-- `MIS_TKO_LAND_REQ` to 0: so a mission without a landing is accepted, since he does not want the aircraft to land itself.
+- `MIS_TKO_LAND_REQ` to 0: so that a mission without a landing is accepted. Julian clarified that it was not meant to stop the aircraft landing.
 - `NAV_ACC_RAD` to 5: the maiden flight cut corners, and he wanted the aircraft closer to each waypoint before moving on. The maiden log shows this parameter was not the limit - see the parameter change log.
 
 Julian's laptop was the ground station, so its two telemetry logs were added to the backups. They also showed that no geofence polygon was loaded on either flight.
+
+Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees were Senior BNEMAC Members, that the right motor bearing had not been fixed before the flight, and that the propellers were a 12x6E on the left and a 12x6EP on the right, counter-rotating inwards. Claude's reading: a dragging right bearing should pull the aircraft right, so it does not by itself explain the left tendency. The thrust of each side still needs measuring.
 
 See [open-items.md](open-items.md) for what's still missing.

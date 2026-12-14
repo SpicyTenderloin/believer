@@ -32,7 +32,7 @@ Future capability work (payload, autonomy) that is not required for current flig
 | Airframe | AF-09: Assess and repair the 2026-12-13 crash damage | Not started |
 | Control | CTL-11: Find the cause of the left roll tendency | Not started |
 | Propulsion | PROP-12: Fit contra-rotating propellers | For review |
-| Propulsion | PROP-13: Rectify right motor bearing fault | Not started (repair not confirmed) |
+| Propulsion | PROP-13: Rectify right motor bearing fault | Not started |
 | Electrical power | PWR-05: Reinforce PDB mount and redo its connector | Not started |
 | Electrical power | PWR-06: Complete the battery capacity test and set `BAT1_CAPACITY` | Not started |
 | Control | CTL-04: Configure tri-rate switch-selectable deflection | In progress |
@@ -108,7 +108,7 @@ Set to For review 2026-09-26 once the stand data existed: the measurement itself
 
 ### PROP-12 - Fit contra-rotating propellers
 
-- [ ] **Status:** For review - counter-rotating propellers were fitted for the 2026-12-13 flight. Types and rotation directions are not recorded, and the left roll tendency remained (CTL-11)
+- [ ] **Status:** For review - 12x6E fitted on the left motor and 12x6EP on the right, counter-rotating inwards, for the 2026-12-13 flight. The left roll tendency remained (CTL-11)
 - **Priority:** CRITICAL
 - **Depends on:** None
 
@@ -137,6 +137,7 @@ Opened 2026-10-11 from the maiden flight debrief and log analysis. The project's
 
 **Scope**
 - A bad bearing was found in the right motor during post-flight inspection after the 2026-10-11 maiden flight. Replace or rectify before the next flight.
+- The aircraft flew again on 2026-12-13 without this repair.
 - Unknown how long the bearing had been degraded, or whether it affected the maiden flight's thrust balance or behaviour - the flight log shows both motors received identical commands throughout, but cannot show actual per-motor thrust output (no current/RPM instrumentation per motor, see `AI-context/open-items.md`).
 
 **Acceptance criteria**
@@ -400,7 +401,7 @@ The flight battery changed on 2026-09-26 (custom 6S4P Li-ion pack, AF-01/AF-02),
 
 **Scope**
 - The aircraft rolled left on both flights, more strongly at high throttle. It remained after counter-rotating propellers were fitted, so propeller torque is unlikely to be the main cause. The launch dolly also turned left under power and straightened once the throttle closed. See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
-- Measure left and right drive thrust separately at the same command, each with its installed motor, ESC and propeller.
+- Measure left and right drive thrust separately at the same command, each with its installed motor, ESC and propeller. The right drive has an unrepaired bearing (PROP-13) and a different propeller model (12x6EP, against 12x6E on the left), so test it before and after the bearing repair if the motor is safe to run.
 - Check lateral balance, aileron neutral positions, wing alignment and motor thrust-line alignment.
 
 **Acceptance criteria**

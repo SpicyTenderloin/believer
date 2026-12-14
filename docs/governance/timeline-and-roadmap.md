@@ -37,7 +37,7 @@ The aircraft crashed on 2026-12-13, on its second flight, and is damaged. It wil
 **Critical (must be resolved and verified before the next flight):**
 - Assess and repair the crash damage (AF-09)
 - Find the cause of the left roll tendency (CTL-11)
-- Record and verify the counter-rotating propellers now fitted (PROP-12)
+- Verify the counter-rotating propellers now fitted (PROP-12)
 - Rectify the right motor bearing fault found during post-flight inspection (PROP-13)
 - Reinforce the PDB mount and redo its connector (PWR-05)
 - Complete the battery capacity test and set `BAT1_CAPACITY` (PWR-06)

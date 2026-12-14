@@ -4,7 +4,7 @@
 |---|---|
 | **Date** | 2026-12-13, 08:17 to 08:28 Brisbane local time (22:17 to 22:28 UTC on 2026-12-12 by the aircraft's own clock) |
 | **Location** | BNEMAC field, Fitzgibbon QLD, grass runway |
-| **Attendees** | Julian Williams; pilot and other attendees TBD |
+| **Attendees** | Julian Williams (pilot); Senior BNEMAC Members |
 | **Purpose** | Ground test of the launch dolly carrying the aircraft over grass. Flight was not part of the plan |
 | **Status** | Dolly launched the aircraft. Unplanned 21 s flight in Manual mode ended in a crash with substantial structural damage. Based on the onboard logs, the pilot's debrief and club members' feedback |
 
@@ -24,7 +24,8 @@ The dolly can launch the aircraft. Clean release and repeatability are not demon
 
 | Item | Detail |
 |---|---|
-| Aircraft | Believer, approximately 4 kg, T-Motor U5 KV400 motors, counter-rotating propellers (type and rotation directions TBD) |
+| Aircraft | Believer, approximately 4 kg, T-Motor U5 KV400 motors, counter-rotating propellers turning inwards: 12x6E on the left motor, 12x6EP on the right |
+| Known defect | The right motor's bad bearing, found after the maiden flight, had not been repaired |
 | Dolly | PVC launch dolly (`docs/engineering/launch-dolly.md`), wheels on bare rims without tyres |
 | Flight mode | Manual for every run |
 | Wind | No site measurement. PX4's in-flight estimate is about 8 m/s from the north-east, but it relies on an airspeed sensor that appears to read low (see *Airspeed*) |
@@ -107,14 +108,19 @@ The maiden flight stalled at 8.2 to 10.0 m/s indicated in level flight. On the s
 
 | | Maiden flight, 2026-10-11 | This flight |
 |---|---|---|
-| Propellers | Same direction | Counter-rotating |
+| Propellers | Same direction | Counter-rotating inwards: 12x6E left, 12x6EP right |
+| Right motor bearing | Found bad in the post-flight inspection | Not repaired |
 | Roll tendency | Left | Left |
 | Roll rate with the stick centred, Manual mode | 18°/s left, at 65 to 85% throttle | 40°/s left at full throttle (1.3 s of data, includes the snaps above); 11°/s left at reduced throttle |
 | Worse with throttle | Yes, per the pilot and partly supported by the log | Yes |
 
 The tendency is in the same direction on both flights. Propeller torque, the suspected cause after the maiden flight, should largely cancel with counter-rotating propellers, so it is unlikely to be the main cause.
 
-Both motors received identical commands on this flight, and no control-mixing, trim or PWM setting changed between the two flights. Any thrust difference would therefore come from the motors, ESCs or propellers. Per-motor current and speed are not logged. Pack current was normal for two motors, at 23 to 34 A at full throttle; a 76 A spike at impact is consistent with the propellers striking the ground.
+Both motors received identical commands on this flight, and no control-mixing, trim or PWM setting changed between the two flights. Any thrust difference would therefore come from the motors, ESCs or propellers.
+
+Two known differences between the sides have not been measured. The right motor flew with its bad bearing, and the two propellers are different models. A dragging bearing would be expected to reduce thrust on the right and pull the aircraft right, so on its own it does not explain a tendency to the left.
+
+Per-motor current and speed are not logged. Pack current was normal for two motors, at 23 to 34 A at full throttle; a 76 A spike at impact is consistent with the propellers striking the ground.
 
 ### Airspeed
 
@@ -165,7 +171,7 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 
 - Photograph the aircraft as recovered (joiner fracture and mounts, wing roots, tail, nose, nacelles), then assess whether it can be repaired. Recovering the existing airframe is preferred.
 - Measure the thrust of the left and right drives separately, each with its own motor, ESC and propeller.
-- Confirm the propeller types and rotation directions, and that the right motor's bearing fault from the maiden flight was fixed.
+- Repair or replace the right motor's bad bearing. It was due before this flight and was not done.
 - Check lateral balance, aileron neutral positions and wing alignment, including for damage that predates the crash.
 - Review the dolly's leading-edge lip and release, and check both dolly and wing for contact marks.
 - Test the avionics, battery and propulsion electronics before reuse.
