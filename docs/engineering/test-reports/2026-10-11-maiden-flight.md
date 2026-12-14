@@ -259,6 +259,8 @@ Sink rate was not constant: shallow initially (0.3-1.2 m/s), steepening through 
 
 ![Sideslip against power, and autopilot aileron against sideslip](../../assets/test-reports/2026-10-11-maiden-flight/roll-tendency-power-and-sideslip-2026-10-11.png)
 
+Left: 2 s averages. The autopilot adds rudder in Stabilized but not in Manual or Acro. Right: 1 s averages in the autopilot-levelled modes. Negative values are nose right and left aileron. Power relative to airspeed is throttle² ÷ (airspeed / 20 m/s)², and sideslip is inferred from sideways acceleration.
+
 - **Power causes the yaw.** A fit of yaw acceleration against the controls, sideslip and throttle explains 77% of its variation. It gives a left yaw at full throttle and 20 m/s that needs about a quarter of full right rudder to cancel. The direction is the same in each half of the flight fitted separately, and in Manual and Acro alone.
 - **Sideslip causes the roll.** In the autopilot-levelled modes, the right aileron needed to hold the wings level follows sideslip closely (correlation 0.88). Once sideslip is accounted for, power has no remaining left-roll effect.
 - **With little power the tendency goes away.** This makes a twisted wing, an off-centre CG or a fixed aileron offset unlikely as the main cause.
