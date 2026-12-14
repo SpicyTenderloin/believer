@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.11 |
-| **Date** | 2026-12-03 |
+| **Revision** | 0.12 |
+| **Date** | 2026-12-14 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -175,6 +175,7 @@ The following are known to matter but aren't specified yet, pending the open ite
 - Sideways stability (REQ-DOL-01) on the 470 mm front and 420 mm rear track, without outriggers - estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`): tipping needs at least 0.83 g sideways, above the grip available on grass, and a wing tip touches the ground first, at 24° of roll. Rests on an estimated aircraft CG height and an assumed wing dihedral (none) and tip chord (220 mm); to confirm with a tilt test on the built dolly.
 - Propeller disc clearance to the trays, ramps and front wheels - with the propeller position scaled from the manufacturer drawing (motor station about 293 mm, propeller plane about 60 mm ahead of the wing leading edge), the ramp lips sit about 44 mm behind the discs and the front tyres are about 60 mm from them, against the 75 mm used for the concept model. Depends on the motor spanwise station and propeller plane position, neither measured.
 - Clearance along the separation path over the ramp lips for the final geometry - TBD.
+- Release speed and tray angle - on the first launch (2026-12-13) the aircraft left at 8.9 m/s ground speed and about 8 m/s indicated, below the 11-13 m/s target, and still at its resting angle of about 5° rather than at a lower AoA after a tail rise. It then dipped and touched the ground. Whether to lower the tray angle, and how much elevator to hold at release, is undecided. See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
 - Quantified unevenness the dolly must tolerate (REQ-DOL-14) - "some level of unevenness" confirmed qualitatively, but no bump height/frequency spec yet. For roll, a drop of about 90 mm under one side (allowing 2x dynamic overshoot) brings a wing tip to the ground.
 - Whether the dolly needs to handle crosswind/directional stability during the roll, or is intended for calm/near-headwind conditions only.
 
@@ -195,3 +196,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.9 | 2026-12-03 | Section 3c configuration brought into line with the Fusion model: rail centres 280 mm, front wheels just outboard of the front corner tees (track 470 mm, no outriggers), rear track 420 mm, 220 mm wheels, wing-support and ramp heights, and a 110 mm V-cradle whose height is set by the tail-post length. Concept-view images replaced by renders of the Fusion model; tail-support heights above ground raised 1 mm for the 220 mm wheels. Section 6: sideways stability without outriggers and the axle mounting added; the rail-spacing and outrigger item removed |
 | 0.10 | 2026-12-03 | Section 6: sideways stability without outriggers estimated adequate (`docs/engineering/analysis/launch-dolly-stability/`), pending a tilt test; the REQ-DOL-14 unevenness item notes the one-side drop that brings a wing tip to the ground. Added the stability analysis to the Section 3 references |
 | 0.11 | 2026-12-03 | Section 3c: wheel axles defined as M8 threaded rods through the cross members, located by printed end caps in the corner tees. Section 6: axle item removed; minimum sideways tipping acceleration updated to 0.83 g with the axle hardware mass |
+| 0.12 | 2026-12-14 | Section 6: release speed and tray angle added as an open item, from the first launch |

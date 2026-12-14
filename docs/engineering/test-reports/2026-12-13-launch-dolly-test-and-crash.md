@@ -12,11 +12,13 @@ Unless stated otherwise, t is seconds since arming in the flight log, `22_27_13.
 
 ## Summary
 
-The dolly carried the approximately 4 kg Believer over uneven grass through two ground runs and a third run that the pilot extended into a takeoff. The aircraft left the dolly after about 19 m, dropped briefly, made hard contact, then climbed away at about t = 11.4 s. It stayed banked to the left for the whole full-throttle climb, reached about 33 m, and hit the ground at t = 32.2 s about 46 m from where it started.
+The dolly carried the approximately 4 kg Believer over uneven grass through two ground runs and a third run that the pilot extended into a takeoff. The aircraft left the dolly after about 16 m, dropped briefly, made hard contact, then climbed away at about t = 11.4 s. It stayed banked to the left for the whole full-throttle climb, reached about 33 m, and hit the ground at t = 32.2 s about 46 m from where it started.
 
 The log shows the roll was to the left and worst at full throttle. The pilot held right stick for most of the climb and could only bring the wings level after reducing throttle. The maiden flight had the same left tendency, so the change to counter-rotating propellers did not cure it. The dolly also turned left under power on each ground run and straightened once the throttle closed. The maiden flight log shows that power yaws the nose left and the sideslip then rolls the aircraft left. Unequal thrust or misaligned motors would explain this, but neither has been measured and the cause remains open. The full investigation is in the [maiden flight report](2026-10-11-maiden-flight.md#lateral-control-and-propulsion-effects).
 
 The log is consistent with repeated stalls during hard pull-ups, as the pilot suspected, but does not prove them.
+
+The dip after release came from leaving the dolly at about stalling speed and then letting the elevator go to neutral. Throttle was already full, and the log shows no sign of the dolly catching the aircraft.
 
 The dolly can launch the aircraft. Clean release and repeatability are not demonstrated. The aircraft must not fly again until the damage is assessed and the left roll is explained - see *Outstanding*.
 
@@ -47,9 +49,9 @@ The pilot reported that the dolly wandered off line but held the aircraft secure
 | | Run 1 | Run 2 | Run 3 (takeoff) |
 |---|---|---|---|
 | Peak throttle | 81% | 100% | 100% |
-| Maximum ground speed on the dolly | 5.3 m/s | 8.4 m/s | 10.6 m/s |
-| Distance under power | 12.1 m | 15.8 m | 19.0 m, to leaving the dolly |
-| Heading change under power | 32° left | 51° left | 6° left, then 34° right with right rudder |
+| Maximum ground speed on the dolly | 5.3 m/s | 8.4 m/s | 8.9 m/s |
+| Distance under power | 12.1 m | 15.8 m | 15.9 m, to leaving the dolly |
+| Heading change under power | 32° left | 51° left | 6° left, then 31° right with right rudder |
 | Heading change after throttle closed | 4° left over 9 m | 18° left over 19 m | - |
 | Sideways deviation from the initial line | 2.4 m left at throttle close, 7.6 m left at stop | 2.7 m left at throttle close, 19.5 m left at stop | 1.0 m left at most |
 | Rudder | None | Small inputs, up to 26% right | Up to 54% right |
@@ -64,15 +66,42 @@ The pilot suspected uneven grass. That may have contributed, but runs 1 and 2 st
 |---|---|
 | 7.2 | Dolly starts to roll |
 | 8.0 | Full throttle, held until the start of the flight's climb |
-| 10.7 | Wheel vibration stops and the load on the aircraft falls: it is leaving the dolly, at 10.6 m/s ground speed |
-| 10.8 to 11.1 | Nose drops from about 5° up to 4° down. Descent reaches 1.2 m/s. Back stick goes to full |
+| 10.3 to 10.6 | 15 to 18% up elevator. Nose rises from 5° to 6° |
+| 10.4 | Leaves the dolly at 8.9 m/s ground speed and about 8 m/s indicated. Forward acceleration jumps from 0.33 to 0.65 g and wheel vibration fades |
+| 10.5 | Nose starts to fall at about 12°/s |
+| 10.7 to 10.8 | Elevator back to neutral. The nose falls faster, reaching 33°/s |
+| 10.9 to 11.0 | Nose 4° down. Wing lift is down to 38% of the aircraft's weight and it is sinking at more than 1 m/s |
+| 11.0 | Full up elevator |
 | 11.1 | Sharp 11 g contact |
 | 11.4 | Lift-off at about 13 m/s ground speed, still with full back stick |
 | 12.0 | 23° nose up, already banked 45° left |
 
-The dip the pilot saw is the nose drop at t = 10.8 to 11.1 s. The height lost was only about 0.2 m. The log shows a contact but cannot show whether the aircraft hit the dolly's retaining lip or the ground. No video was taken, and the pilot could not say whether the wing touched the lip.
+#### Cause of the Dip
 
-The pilot recalled climbing after increasing throttle. Throttle had already been full for 3 s. The recovery came from full back stick.
+![Throttle, elevator, pitch, forward acceleration and load at separation](../../assets/test-reports/2026-12-13-launch-dolly-test-and-crash/separation-2026-12-13.png)
+
+Forward acceleration and load are smoothed over about 0.1 s, so the 11 g contact peak appears lower here.
+
+The height lost was only about 0.2 m. The main causes were low release speed and too little up elevator just after release.
+
+| Possible cause | Finding |
+|---|---|
+| Throttle | Not a cause. It was full from t = 8.0 s, 2.4 s before release, and motor current was steady at 32 A. The pilot recalled climbing after increasing throttle, but the recovery came from full up elevator |
+| Elevator | Main cause. The nose fell steadily with 18% up elevator and faster once the elevator went to neutral. On the maiden flight the autopilot held 8 to 15% up elevator on average in level flight at 11 to 14 m/s, and close to neutral only above about 16 m/s |
+| Speed | Main cause. The aircraft left at about 8 m/s indicated, against 8.2 to 10.0 m/s for the maiden flight's power-off stalls and a design target of 11 to 13 m/s. It had just enough lift at 5 to 6° nose up, so losing 10° of pitch removed most of it |
+| Dolly | Contributed by letting the aircraft go early. The aircraft stayed at its resting angle of about 5°, rather than settling at a lower angle as the design assumes, so the wing carried its weight at low speed |
+
+**Ramp lip.** Club members suggested the lip delayed release. The log does not support that: release was early, and forward acceleration rose smoothly with no sign of the aircraft catching. The nose did start to fall within 0.1 s of release, so a light touch cannot be ruled out. Check the lip and wing for marks before changing it.
+
+**The contact was probably with the ground.** By then the aircraft was more than 1 m ahead of where it left the dolly, so the wing had cleared the ramps. It took two hits 0.1 s apart, which fits a bounce. Motor current did not rise, so there is no sign of the propellers striking hard. No video was taken to confirm this.
+
+**The recovery caused the next problem.** Full up elevator was held for about 0.5 s. The nose reached 25° up at only about 12 m/s indicated, and the aircraft was banked 45° left by t = 12.0 s.
+
+**For the next launch:**
+
+- Stay on the dolly to a higher speed. The design target is 11 to 13 m/s airspeed. A lower tray angle would do this without relying on the pilot: the dolly design data gives lift-off at 14.5 m/s for 3°, against 12.4 m/s for 5°. The real aircraft left earlier than that data predicts, so confirm it with a ground run.
+- Hold about 15 to 20% up elevator through release, then adjust smoothly. Avoid both neutral and full up.
+- Stabilized mode would damp the nose drop, but centred stick commands level pitch, so some back stick is still needed.
 
 ### Loss of Control
 
@@ -152,7 +181,7 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 
 ### Club Feedback on the Dolly
 
-- The tall leading-edge lip may have delayed release. Review it before another launch.
+- The tall leading-edge lip may have delayed release. Review it before another launch. (The log does not support a delay - see *Cause of the Dip*.)
 - Lower priority, to save weight: carbon-fibre frame members and axles, and polystyrene wheels.
 - Club members considered the airframe repairable.
 
@@ -177,7 +206,7 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 - Measure the thrust of the left and right drives separately, each with its own motor, ESC and propeller.
 - Repair or replace the right motor's bad bearing. It was due before this flight and was not done.
 - Check lateral balance, aileron neutral positions and wing alignment, including for damage that predates the crash.
-- Review the dolly's leading-edge lip and release, and check both dolly and wing for contact marks.
+- Check the dolly's ramp lip and the wing for contact marks. Decide whether to lower the tray angle so the aircraft leaves at a higher speed, and agree an elevator technique for release.
 - Test the avionics, battery and propulsion electronics before reuse.
 - Check the pitot-static system against a reference airspeed.
 - Load and verify a horizontal geofence, or set `GF_MAX_HOR_DIST`.
