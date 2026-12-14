@@ -706,4 +706,11 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 - Airspeed is logged once a second, so the 8 m/s at release is interpolated between 7.3 m/s at t = 10.0 s and 8.7 m/s at t = 11.0 s.
 - The tray angle and elevator figures are Claude's suggestions, not decisions by Julian.
 
+**Takeoff performance on the dolly (2026-12-14).** Julian asked for the club members' view (dolly too heavy, 100% throttle should not be needed) to be tested against the log. Julian's own view was that the aircraft was capable and that leaving within 15 m is acceptable. The log supports the first part, but 8.9 m/s at 15.9 m was too slow for a clean departure.
+
+- The dolly mass and rolling resistance were not measured, per Julian. Claude fitted both to acceleration under power and coast-down (about 7.8 kg in total, 0.14), using thrust from the powertrain model with the U5 stand calibration and measured pack current. The total depends on that thrust: if installed thrust is lower than on the stand, the mass is lower in proportion.
+- The model reads about 19% high against the stand at 10 A per motor and 3% high at 14.6 A, so the thrust at first movement is uncertain by about 20%.
+- The last second of run 3 was left out of the fit. Acceleration dropped there while the dolly was turning right under rudder.
+- Julian suspects unequal thrust, not misaligned motors, as the cause of the left yaw. Claude's lever-arm estimate supports this; it is not measured.
+
 See [open-items.md](open-items.md) for what's still missing.

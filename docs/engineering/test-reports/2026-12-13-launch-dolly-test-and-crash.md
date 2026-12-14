@@ -14,11 +14,13 @@ Unless stated otherwise, t is seconds since arming in the flight log, `22_27_13.
 
 The dolly carried the approximately 4 kg Believer over uneven grass through two ground runs and a third run that the pilot extended into a takeoff. The aircraft left the dolly after about 16 m, dropped briefly, made hard contact, then climbed away at about t = 11.4 s. It stayed banked to the left for the whole full-throttle climb, reached about 33 m, and hit the ground at t = 32.2 s about 46 m from where it started.
 
-The log shows the roll was to the left and worst at full throttle. The pilot held right stick for most of the climb and could only bring the wings level after reducing throttle. The maiden flight had the same left tendency, so the change to counter-rotating propellers did not cure it. The dolly also turned left under power on each ground run and straightened once the throttle closed. The maiden flight log shows that power yaws the nose left and the sideslip then rolls the aircraft left. Unequal thrust or misaligned motors would explain this, but neither has been measured and the cause remains open. The full investigation is in the [maiden flight report](2026-10-11-maiden-flight.md#lateral-control-and-propulsion-effects).
+The log shows the roll was to the left and worst at full throttle. The pilot held right stick for most of the climb and could only bring the wings level after reducing throttle. The maiden flight had the same left tendency, so the change to counter-rotating propellers did not cure it. The dolly also turned left under power on each ground run and straightened once the throttle closed. The maiden flight log shows that power yaws the nose left and the sideslip then rolls the aircraft left. Unequal thrust is the more likely cause than misaligned motors, but neither has been measured. The full investigation is in the [maiden flight report](2026-10-11-maiden-flight.md#lateral-control-and-propulsion-effects).
 
 The log is consistent with repeated stalls during hard pull-ups, as the pilot suspected, but does not prove them.
 
 The dip after release came from leaving the dolly at about stalling speed and then letting the elevator go to neutral. Up elevator applied just before release probably triggered the early departure. Throttle was already full, and the log shows no sign of the dolly catching the aircraft.
+
+The aircraft had enough thrust to accelerate itself and the dolly, despite club members' doubts. It started rolling at 60 to 74% throttle and reached 8.9 m/s in 15.9 m. That was too slow to fly away cleanly, and reaching 12 m/s needs an estimated 31 m at full throttle. See *Takeoff Performance on the Dolly*.
 
 The dolly can launch the aircraft. Clean release and repeatability are not demonstrated. The aircraft must not fly again until the damage is assessed and the left roll is explained - see *Outstanding*.
 
@@ -59,6 +61,62 @@ The pilot reported that the dolly wandered off line but held the aircraft secure
 ![Heading change against distance rolled for the three runs](../../assets/test-reports/2026-12-13-launch-dolly-test-and-crash/ground-run-heading-2026-12-13.png)
 
 The pilot suspected uneven grass. That may have contributed, but runs 1 and 2 started in nearly opposite directions (346° and 185°) and both turned left at about 3° per metre under power, falling to 1° per metre or less afterwards. A misaligned wheel or sloping ground would be expected to keep turning the dolly after the throttle closed. This points to something that depends on power, such as unequal thrust. Right rudder was enough to overcome it on run 3.
+
+### Takeoff Performance on the Dolly
+
+Before the runs, club members thought the dolly was too heavy for the aircraft to accelerate. They also advised that a takeoff should not need 100% throttle. The pilot's view is that the aircraft accelerated itself and the dolly well enough, and that leaving within about 15 m is acceptable.
+
+| Claim | What the log shows |
+|---|---|
+| Not enough thrust to accelerate the dolly | Not supported. It rolled from 60 to 74% throttle and reached about 3.3 m/s² at full throttle |
+| Takeoff should not need 100% throttle | Less throttle works but needs much more room: an estimated 70 m to reach 12 m/s at 80% throttle, against 31 m at 100% |
+| The aircraft can reach a sufficient takeoff speed within about 15 m | Partly supported. It left after 15.9 m, but at 8.9 m/s ground speed, which was too slow: it dipped and touched the ground. Reaching 12 m/s needs an estimated 31 m |
+
+![Throttle, acceleration, speed and distance for the three ground runs](../../assets/test-reports/2026-12-13-launch-dolly-test-and-crash/ground-run-acceleration-2026-12-13.png)
+
+Runs 1 and 2 are shown until the throttle was reduced, and run 3 until the aircraft left the dolly. Distances are measured from first movement to those points, so they are shorter than the distances under power in the table above.
+
+| | Run 1 | Run 2 | Run 3 (takeoff) |
+|---|---|---|---|
+| Throttle when it first moved | 60% | 63% | 74% |
+| Estimated thrust when it first moved | 1.7 kgf | 1.7 kgf | 2.5 kgf |
+| Average throttle while rolling | 70% | 92% | 97% |
+| Average acceleration | 1.3 m/s² | 2.5 m/s² | 2.6 m/s² |
+| Peak acceleration | 1.7 m/s² | 3.3 m/s² | 3.4 m/s² |
+| Speed reached | 5.0 m/s | 8.0 m/s | 8.9 m/s |
+| Distance | 8.9 m | 11.2 m | 15.9 m |
+| Time | 3.8 s | 3.1 s | 3.4 s |
+
+**Getting it moving.** Breaking away took about 45% of full static thrust on runs 1 and 2, and about 65% on run 3. Throttle percentage overstates this, because thrust rises faster than throttle: 60% throttle gives only about 40% of full thrust. Why run 3 needed more is not known; the wheels may have been sitting in a dip. Once rolling, about 1.1 kgf was enough to keep it moving, or roughly 50% throttle.
+
+**Mass and rolling resistance are estimates.** Neither was measured directly. They were fitted to the acceleration under power and the slowdown after the throttle closed on runs 1 and 2, using the [U5 thrust stand data](2026-09-30-u5-kv400-thrust-stand-characterisation.md):
+
+| Estimate | Value | Check |
+|---|---|---|
+| Aircraft and dolly together | About 7.8 kg | The parts estimate is 7.1 kg: 4.0 kg aircraft and 3.1 kg dolly without tyres |
+| Dolly, without tyres | 3 to 4 kg | Weigh it to confirm |
+| Rolling resistance on bare rims | 0.14 of the weight on the wheels | The dolly concept analysis assumed 0.20 |
+| Resistance to first movement | 0.2 to 0.3 of the weight | From the thrust when each run first moved |
+
+With these values the model gives 15.2 m for run 3, against 15.9 m measured. It underestimates run 1, giving 7.2 m against 8.9 m, so its reduced-throttle distances are probably too long.
+
+**Estimated ground roll on bare rims, level ground and no wind:**
+
+| Throttle | To 8.9 m/s | To 11 m/s | To 12 m/s |
+|---|---|---|---|
+| 100% | 15 m | 25 m | 31 m |
+| 90% | 20 m | 34 m | 43 m |
+| 80% | 31 m | 54 m | 70 m |
+
+A headwind shortens these: 3 m/s would cut the 31 m to about 18 m.
+
+**Dolly weight.** The members' concern has some basis. The dolly is nearly half the total mass, and removing 1 kg would shorten the roll to 12 m/s from about 31 to 25 m. That is worth having, but it is not needed for the aircraft to take off.
+
+**Throttle.** Full throttle gives the shortest roll, and the motors were within their current rating. It has two costs: there is no thrust in reserve, and the left yaw is strongest at full power and low speed. The yaw is a better reason than the dolly's weight to want less throttle, and the fix is to correct its cause (CTL-11).
+
+**Tyres.** The dolly ran on bare 144 mm rims. The design has 220 mm tyres, which should roll more easily over grass and bumps. They also add about 0.74 kg, so the estimated roll to 12 m/s is about 33 m if they cut rolling resistance by 20%, and 37 m if they do not cut it at all. They would need to cut it by roughly 30% to shorten the roll. The likelier benefits are easier starting and a smoother run. This needs a test.
+
+**Is the distance acceptable?** About 30 m to a safe speed looks reasonable for a grass runway, but the usable length at the field is TBD.
 
 ### Separation
 
@@ -185,12 +243,13 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 ### Club Feedback on the Dolly
 
 - The tall leading-edge lip may have delayed release. Review it before another launch. (The log does not support a delay - see *Cause of the Dip*.)
+- The dolly looked too heavy for the available thrust, and a takeoff should not need 100% throttle. (See *Takeoff Performance on the Dolly*.)
 - Lower priority, to save weight: carbon-fibre frame members and axles, and polystyrene wheels.
 - Club members considered the airframe repairable.
 
 ## Conclusions and Limitations
 
-**Shown:** the dolly carries the aircraft over uneven grass without tipping, and can launch it. The aircraft has a left roll tendency that increases with throttle and is not cured by counter-rotating propellers.
+**Shown:** the dolly carries the aircraft over uneven grass without tipping, and can launch it. The aircraft has enough thrust to accelerate both. The aircraft has a left roll tendency that increases with throttle and is not cured by counter-rotating propellers.
 
 **Not shown:** clean separation from the dolly, repeatability, the cause of the left roll, whether the wing stalled, or whether the repaired airframe would be airworthy.
 
@@ -217,5 +276,7 @@ Initial visual inspection only. Photographs: TBD, to be added here.
 **Investigation, not blocking:**
 
 - The pilot's account of the left stick inputs at t = 26 and 30 s.
+- Weigh the dolly, with and without tyres. Repeat a ground run with the tyres fitted and compare the throttle at first movement, acceleration and slowdown.
+- Record the usable runway length at the field.
 
 Full detail and task tracking: [`docs/engineering/build-checklist.md`](../build-checklist.md). Provenance and decision history: [`AI-context/project-notes.md`](../../../AI-context/project-notes.md).
