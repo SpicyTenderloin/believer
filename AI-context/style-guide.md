@@ -32,7 +32,7 @@ Documents under `docs/` are engineering records - they should read as if written
 
 `docs/governance/purchase-history/purchase-history.md`, `docs/operations/backups/Pixhawk Parameter Backup/parameter-change-log.md`, and `docs/engineering/test-reports/` are transactional logs by nature - dates, order numbers, and notes about what changed and why are expected content there, not violations of the above rules.
 
-Test reports are named `docs/engineering/test-reports/YYYY-MM-DD-<descriptive-slug>.md`, one file per session.
+Test reports are named `docs/engineering/test-reports/YYYY-MM-DD-<descriptive-slug>.md`, one file per session. Their sections and layout are set out in `AI-context/test-report-format.md`.
 
 `docs/engineering/build-checklist.md` is also an exception: each task may carry a collapsed `<details><summary>Background and engineering notes</summary>` block holding provenance (who found/recommended it, and when) that would otherwise be stripped per the rules above. This is deliberate - the checklist is a work-package tracker where that context is load-bearing for whoever picks up the task, and it stays collapsed so the primary document still reads cleanly. The main task body (status, priority, scope, acceptance criteria) still follows the as-built-fact standard.
 

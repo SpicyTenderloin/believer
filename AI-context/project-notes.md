@@ -665,4 +665,22 @@ Julian asked for the layout to be reviewed: the livery folder did not belong at 
 
 Left as they are: `docs/engineering/analysis/Motor Testing/` keeps its name because it mirrors the folder in Julian's MATLAB workspace, and the dolly's requirements, analysis and STL folders stay under their existing headings, linked from `docs/engineering/launch-dolly.md`.
 
+## Launch Dolly Test and Crash - 2026-12-14
+
+Julian supplied the Pixhawk SD card and a Word draft of the test report. The draft came from the pilot's recollection and club feedback, and left the date, roll direction and stall unconfirmed. It was used as a source only and is not in the repo. The report is `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
+
+What the logs added to or changed from the draft:
+
+- **Date:** confirmed as 2026-12-13 local. The log folder is named `2026-12-12` because the card uses UTC.
+- **Roll direction:** left, throughout the full-throttle climb, against right stick.
+- **Dip after release:** the draft said the aircraft climbed after the pilot increased throttle. Throttle was already full; full back stick produced the climb.
+- **Dolly wandering:** the pilot suspected uneven grass. The log shows a left turn on two runs in nearly opposite directions, mostly while under power, which points to the aircraft rather than the ground.
+- **Stall:** consistent with the log (seven left snaps, each at a load peak from back stick) but not proven.
+
+The maiden flight decision that counter-rotating propellers would fix the roll asymmetry did not hold up. CTL-11 replaces it as the open question.
+
+Parameter backup: built from the flight log plus PX4's `parameters_backup.bson`, because the QGroundControl export of 2026-12-12 predates the flight. The two agree apart from calibration values and counters.
+
+Julian also asked for a fixed test report format. `AI-context/test-report-format.md` sets it out, based on the headings the existing reports already share. Earlier reports were left as written.
+
 See [open-items.md](open-items.md) for what's still missing.

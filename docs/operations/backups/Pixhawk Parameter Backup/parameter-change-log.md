@@ -2,7 +2,9 @@
 
 Parameters intentionally set from the PX4 stock build. Auto-calibration values (set by QGroundControl) are listed separately at the end.
 
-Values reflect `believer-parameters.params` (refreshed 2026-10-11, this time reconstructed from the maiden flight's own onboard log - `23_02_07.ulg` on the Pixhawk's SD card, covering the full flight 2026-10-10 23:02-23:27 UTC / 2026-10-11 09:02-09:27 Brisbane local - rather than a live QGroundControl export, since no laptop/GCS connection to the flight controller was available at the time; superseding the 2026-10-02 direct-export refresh above it in history), in this same folder. The log embeds the full parameter set at boot plus every mid-flight change, so the reconstructed file is a genuine post-flight snapshot, not an approximation - the method is: start from the log's initial parameter dump, then apply every entry in its parameter-change record in order. Flight mode assignment (`COM_FLTMODEx`) is documented in `docs/operations/manual.md` and `docs/engineering/ICD.md` rather than here.
+Values reflect `believer-parameters.params` in this folder, refreshed 2026-12-14 from the SD card after the 2026-12-13 launch dolly test. The file is the parameter set embedded in the flight log `2026-12-12/22_27_13.ulg`, plus the five values PX4 updated automatically after it (three magnetometer offsets and two flight counters), taken from `parameters_backup.bson`. It matches a QGroundControl export taken on 2026-12-12, apart from automatic calibration values and flight counters. The previous refresh (2026-10-11) was built from the maiden flight log. Flight mode assignment (`COM_FLTMODEx`) is documented in `docs/operations/manual.md` and `docs/engineering/ICD.md` rather than here.
+
+Four settings changed between the maiden flight and the 2026-12-13 test: `ASPD_FS_T_START`, `BAT1_V_EMPTY`, `MIS_TKO_LAND_REQ` and `NAV_ACC_RAD`. No control-surface, mixing, motor-output or rate-gain parameter changed.
 
 ---
 
@@ -25,7 +27,7 @@ Values reflect `believer-parameters.params` (refreshed 2026-10-11, this time rec
 |---|---|---|
 | `SENS_EN_INA228` | 1 (Enabled) | Enables the INA228 driver for battery voltage and current telemetry via the Holybro PM03D. |
 | `BAT1_N_CELLS` | 6 | Fitted battery is a 6S pack: a custom 6S4P Li-ion pack (24 NCR20700A cells) from 2026-09-26, previously a Turnigy 6S LiPo. `BAT1_CAPACITY` (-1) is still at the LiPo-style default and has not been reviewed for the Li-ion pack - set it from the measured capacity once a capacity test completes, not from the cell datasheet, as cell authenticity is unverified; `BAT1_V_CHARGED` (4.05V/cell) is the PX4 default and also its recommended Li-ion value, confirmed intentionally left unchanged 2026-09-26 after an earlier proposal to raise it was withdrawn. |
-| `BAT1_V_EMPTY` | 3.2 (V/cell) | Changed from the LiPo-style default (3.6V/cell) on 2026-09-26 for the Li-ion pack. PX4's docs give 3.0V (conservative, no load) and 2.7V (under load) as generic Li-ion values; about 3.3V was proposed, deliberately higher given the pack has no BMS and cell group 2 is a resistance outlier, but 3.2V is the value actually applied. |
+| `BAT1_V_EMPTY` | 3.0 (V/cell) | PX4's conservative no-load value for Li-ion. Changed from 3.2 on 2026-12-12, between 09:28 and 10:07 UTC (flight logs); the reason is not recorded (TBD). Previously changed from the LiPo-style default (3.6) to 3.2 on 2026-09-26 for the Li-ion pack, deliberately above 3.0 because the pack has no BMS and cell group 2 is a resistance outlier. While `BAT1_CAPACITY` is unset, lowering this makes PX4 report more charge remaining at the same voltage, so the low-battery actions trigger later. |
 | `BAT_CRIT_THR` | 0.100 (10%) | Critical battery threshold. PX4 default (7%) was raised to reduce risk of in-flight power loss. Now triggers Return via `COM_LOW_BAT_ACT` (below), not just a warning. |
 | `BAT_LOW_THR` | 0.200 (20%) | Low battery warning threshold. PX4 default (15%) was raised to give more margin. Briefly lowered to 12% on 2026-08-19 to silence the warning during bench testing on a partially depleted pack; reset to 20% - the archived backup reflects the intended 20% value. |
 | `COM_LOW_BAT_ACT` | 3 (Return/Land) | Action taken at the low/critical/emergency battery thresholds. Changed 2026-10-02 (PWR-04) from 0 (Warning, PX4's default) to 3 (Return at critical, Land at emergency) - PX4's own documented recommended setting, and more important given the custom Li-ion pack has no BMS. Confirmed applied via a direct QGroundControl parameter export. `COM_ARM_BAT_MIN` remains -1 (no arm-time minimum charge check) - deliberately deferred until the capacity test completes and `BAT1_CAPACITY` can be set from measured data, since a percentage-based minimum is not meaningful against an unset capacity. |
@@ -44,6 +46,8 @@ Values reflect `believer-parameters.params` (refreshed 2026-10-11, this time rec
 | `NAV_RCL_ACT` | 2 (Return) | RC-loss failsafe action. Already PX4's documented recommended setting; unchanged this session. |
 | `NAV_DLL_ACT` | 0 (Disabled) | Data-link-loss (lost GCS telemetry) failsafe action. Changed 2026-10-02 (RF-06) from 0 (Disabled, PX4's default) to 2 (Return), matching `NAV_RCL_ACT`. **Reverted 2026-10-11, before the maiden flight, back to 0 (Disabled)** - the maiden flight's own log (`23_02_07.ulg`) confirms the aircraft launched with this already at 0, and shows why: the GCS link (RFD900x) dropped out at least 15 times over the 24.8-minute flight, three of them longer than `COM_DL_LOSS_T`'s 10-second timeout (39.8s, 27.9s, and 17.0s) - under the 2026-10-02 setting of 2 (Return), each of those three would have triggered an unwanted automatic RTL while the pilot still had full manual RC control throughout, exactly the failure mode Julian disabled this to prevent ("to stop it RTL if the laptop dies"). No RC-link loss occurred during the flight, so `NAV_RCL_ACT` (unchanged, still 2/Return) was never exercised either way. See `docs/engineering/test-reports/2026-10-11-maiden-flight.md`. |
 | `RTL_TYPE` | 0 (Home/rally point return) | Changed 2026-10-02 from 1 (Mission landing/rally point return) to 0. With the maiden mission uploaded (`docs/operations/backups/Pixhawk Mission Backup/maiden-mission.plan`) containing no landing pattern or rally points, `RTL_TYPE` = 1 would likely cause PX4 to reject the mission ("Mission rejected: landing pattern required" - the mission-feasibility check only requires a landing pattern to exist when Return mode might need to use one). `RTL_TYPE` = 0 never relies on a mission landing pattern, resolving that. Behaviourally unchanged for this mission/field either way - with no rally points or mission landing pattern defined, `RTL_TYPE` = 1 would have fallen back to home anyway (per PX4's own documented fallback logic); `RTL_TYPE` = 0 reaches the same destination more directly. **Confirmed, 2026-10-10 (Julian): the mission uploaded successfully with no rejection message.** |
+| `MIS_TKO_LAND_REQ` | 0 (No requirement) | Whether a mission must contain a takeoff or landing item. Changed from 2 (landing required, PX4's fixed-wing default) between 2026-10-11 and 2026-12-12; reason not recorded (TBD). |
+| `NAV_ACC_RAD` | 5 (m) | Waypoint acceptance radius. Changed from 10 (PX4 default) between 2026-10-11 and 2026-12-12; reason not recorded (TBD). |
 | `RTL_LAND_DELAY` | -1 | Aircraft loiters indefinitely at the Return destination rather than landing automatically - auto-land is not yet configured for this airframe (hand-launch/hand-catch operations). Unchanged this session. |
 | `RTL_LOITER_RAD` | 50 (m) | Loiter radius at the Return destination (home). Changed 2026-10-02 (NAV-08) from 80 to 50 - checked against bank-angle/stall-margin limits first: at `FW_AIRSPD_TRIM` (20 m/s) this needs about 39 degrees of bank, within `FW_R_LIM` (50 degrees), with in-turn stall speed (~12.5 m/s) still well under `FW_AIRSPD_MIN` (15 m/s). Confirmed applied via a direct QGroundControl parameter export. |
 | `NAV_LOITER_RAD` | 50 (m) | Loiter radius for Hold/Position-Hold mode (and the default Mission loiter radius). Changed 2026-10-02 (NAV-08) alongside `RTL_LOITER_RAD`, same rationale. Confirmed applied. |
@@ -54,7 +58,7 @@ Values reflect `believer-parameters.params` (refreshed 2026-10-11, this time rec
 | Parameter | Value | Notes |
 |---|---|---|
 | `SENS_EN_MS4525DO` | 1 (Enabled) | Enables the MS4525DO differential pressure airspeed sensor driver. |
-| `ASPD_FS_T_START` | 2 (Decided, not yet applied) | Airspeed-sensor re-enable delay after its validator checks pass again. PX4's default, -1, disables in-flight re-enabling entirely once the sensor is marked invalid. The maiden flight (2026-10-11) tripped this: the raw differential-pressure sensor itself read physically sane airspeeds for the entire flight, but PX4's validator flagged it invalid once at t=49.0s (16.4s after takeoff, during the high-G pull-up recovering from the launch sag - `check_load_factor()` in `AirspeedValidator.cpp` is the likely trigger) and, with `ASPD_FS_T_START` at its -1 default, never re-validated it for the remaining ~1400s of the flight. Changed to 2 (seconds) so a future transient trip can clear itself in flight rather than latching for the whole flight. See `docs/engineering/test-reports/2026-10-11-maiden-flight.md`. |
+| `ASPD_FS_T_START` | 2 (s) | Airspeed-sensor re-enable delay after its validator checks pass again. PX4's default, -1, disables in-flight re-enabling entirely once the sensor is marked invalid. The maiden flight (2026-10-11) tripped this: the raw differential-pressure sensor itself read physically sane airspeeds for the entire flight, but PX4's validator flagged it invalid once at t=49.0s (16.4s after takeoff, during the high-G pull-up recovering from the launch sag - `check_load_factor()` in `AirspeedValidator.cpp` is the likely trigger) and, with `ASPD_FS_T_START` at its -1 default, never re-validated it for the remaining ~1400s of the flight. Changed to 2 (seconds) so a future transient trip can clear itself in flight rather than latching for the whole flight. See `docs/engineering/test-reports/2026-10-11-maiden-flight.md`. **Applied** by 2026-12-12 and exercised on 2026-12-13: the validator rejected the sensor at t=21.3s and accepted it again at t=31.8s. See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`. |
 
 ## GPS
 
@@ -172,36 +176,36 @@ Full roll/pitch/yaw torque and trim per surface documented in `docs/engineering/
 
 ## Calibration values
 
-Set automatically by QGroundControl calibration procedures or PX4's own in-flight bias estimation. Do not edit manually. Julian recalibrated the compass and other sensors between the 2026-09-02 and 2026-10-02 exports (exact date and which sensors beyond the magnetometer not recorded). Values below are from the maiden flight log, 2026-10-11 (see the note at the top of this document) - no deliberate recalibration is recorded for this refresh; the accelerometer, gyroscope, barometer, and magnetometer changes versus the 2026-10-02 export are ordinary in-flight bias drift, not a new calibration pass.
+Set automatically by QGroundControl calibration procedures or PX4's own in-flight bias estimation. Do not edit manually. Values below are from the 2026-12-14 refresh (see the note at the top of this document). The accelerometer, gyroscope, barometer and magnetometer values have all shifted since the maiden flight; whether any sensor was deliberately recalibrated in that time is not recorded.
 
 ### Accelerometers
 
 | Parameter | Value |
 |---|---|
-| `CAL_ACC0_XOFF` | -0.056746 |
+| `CAL_ACC0_XOFF` | 0.030996 |
 | `CAL_ACC0_XSCALE` | 1.000000 |
-| `CAL_ACC0_YOFF` | 0.024873 |
+| `CAL_ACC0_YOFF` | -0.084459 |
 | `CAL_ACC0_YSCALE` | 1.000000 |
-| `CAL_ACC0_ZOFF` | -0.007639 |
+| `CAL_ACC0_ZOFF` | 0.005125 |
 | `CAL_ACC0_ZSCALE` | 1.000000 |
-| `CAL_ACC1_XOFF` | 0.001716 |
+| `CAL_ACC1_XOFF` | 0.030424 |
 | `CAL_ACC1_XSCALE` | 1.006686 |
-| `CAL_ACC1_YOFF` | 0.052749 |
+| `CAL_ACC1_YOFF` | 0.013345 |
 | `CAL_ACC1_YSCALE` | 1.008823 |
-| `CAL_ACC1_ZOFF` | -0.445785 |
+| `CAL_ACC1_ZOFF` | -0.427891 |
 | `CAL_ACC1_ZSCALE` | 1.006260 |
-| `CAL_ACC2_XOFF` | -0.043518 |
+| `CAL_ACC2_XOFF` | 0.006373 |
 | `CAL_ACC2_XSCALE` | 1.000000 |
-| `CAL_ACC2_YOFF` | -0.119938 |
+| `CAL_ACC2_YOFF` | -0.074559 |
 | `CAL_ACC2_YSCALE` | 1.000000 |
-| `CAL_ACC2_ZOFF` | -0.000278 |
+| `CAL_ACC2_ZOFF` | 0.019194 |
 | `CAL_ACC2_ZSCALE` | 1.000000 |
 
 ### Barometer
 
 | Parameter | Value |
 |---|---|
-| `CAL_BARO0_OFF` | 19.664 |
+| `CAL_BARO0_OFF` | 17.570 |
 
 ### Gyroscopes
 
@@ -213,9 +217,9 @@ Set automatically by QGroundControl calibration procedures or PX4's own in-fligh
 | `CAL_GYRO1_XOFF` | 0.001345 |
 | `CAL_GYRO1_YOFF` | -0.003667 |
 | `CAL_GYRO1_ZOFF` | -0.012162 |
-| `CAL_GYRO2_XOFF` | -0.001559 |
-| `CAL_GYRO2_YOFF` | -0.015059 |
-| `CAL_GYRO2_ZOFF` | -0.019061 |
+| `CAL_GYRO2_XOFF` | -0.005545 |
+| `CAL_GYRO2_YOFF` | -0.022783 |
+| `CAL_GYRO2_ZOFF` | -0.021250 |
 
 ### Magnetometers
 
@@ -232,13 +236,13 @@ Full 6-point calibration with soft-iron correction (odiag values non-zero). CAL_
 | `CAL_MAG0_ZOFF` | -0.483485 |
 | `CAL_MAG0_ZSCALE` | 1.053555 |
 | `CAL_MAG0_ZODIAG` | 0.000519 |
-| `CAL_MAG1_XOFF` | 0.038093 |
+| `CAL_MAG1_XOFF` | 0.037841 |
 | `CAL_MAG1_XSCALE` | 0.991834 |
 | `CAL_MAG1_XODIAG` | 0.016254 |
-| `CAL_MAG1_YOFF` | -0.101184 |
+| `CAL_MAG1_YOFF` | -0.100337 |
 | `CAL_MAG1_YSCALE` | 0.967848 |
 | `CAL_MAG1_YODIAG` | 0.001022 |
-| `CAL_MAG1_ZOFF` | -0.041900 |
+| `CAL_MAG1_ZOFF` | -0.039492 |
 | `CAL_MAG1_ZSCALE` | 1.100714 |
 | `CAL_MAG1_ZODIAG` | 0.168101 |
 

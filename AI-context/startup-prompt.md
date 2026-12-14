@@ -26,7 +26,7 @@ Read them in order - each one builds on the last.
 
 3. **[`AI-context/directives.md`](directives.md)** - standing working conventions: how files are organized, what gets extracted vs. kept, when to commit/push, how to handle unknowns.
 
-4. **[`AI-context/style-guide.md`](style-guide.md)** - how documents under `docs/` must be written. Read before creating or editing any `docs/` file.
+4. **[`AI-context/style-guide.md`](style-guide.md)** - how documents under `docs/` must be written. Read before creating or editing any `docs/` file. Before writing a test report, also read [`AI-context/test-report-format.md`](test-report-format.md).
 
 5. **[`AI-context/open-items.md`](open-items.md)** - known information gaps (TBDs). Check before asserting facts that might still be unconfirmed.
 

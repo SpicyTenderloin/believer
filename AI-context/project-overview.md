@@ -77,6 +77,7 @@ believer/
 │   ├── project-notes.md             ← Confirmed facts + decision/provenance history
 │   ├── directives.md                ← Working conventions for AI
 │   ├── style-guide.md               ← Document writing standards
+│   ├── test-report-format.md        ← Structure and rules for test reports
 │   ├── open-items.md                ← TBDs and information gaps
 │   ├── authorities.md               ← Standing permissions granted to Claude
 │   ├── academic-integrity.md        ← QUT conduct and AI use policy
@@ -136,7 +137,7 @@ believer/
 
 ## Current open items (summary)
 
-See `AI-context/open-items.md` for the full list. The aircraft has flown once (maiden flight, 2026-10-11, no crash or structural incident). The current Critical items for the next flight's clearance, tracked as a dashboard in `docs/engineering/build-checklist.md`, are: PROP-12 (contra-rotating propellers, not started - fixes the maiden flight's roll-authority asymmetry), PROP-13 (right motor bearing fault, not started), PWR-05 (PDB mount/connector, not started), PWR-06 (battery capacity test, not started), CTL-04 (tri-rate switch-selectable deflection, in progress), and CTL-08 (Manual-mode stick-to-surface scaling, for review). Remaining information gaps:
+See `AI-context/open-items.md` for the full list. The aircraft has flown twice: the maiden flight (2026-10-11, no incident) and an unplanned takeoff during a launch dolly test (2026-12-13), which ended in a crash with substantial structural damage (`docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`). The Critical items for flight clearance, tracked in `docs/engineering/build-checklist.md`, are: AF-09 (crash damage), CTL-11 (left roll tendency), PROP-12 (counter-rotating propellers, fitted, for review), PROP-13 (right motor bearing, repair not confirmed), PWR-05 (PDB mount/connector, not started), PWR-06 (battery capacity test, not started), CTL-04 (tri-rate deflection, in progress), and CTL-08 (Manual-mode stick-to-surface scaling, for review). Remaining information gaps:
 
 - Custom Li-ion battery (no BMS): capacity test not yet done, pack mass not recorded (all-up weight is 4.0 kg with the reinstalled U5 KV400 motors), cell group 2 has a higher internal resistance than the rest, and the PX4 battery-estimation parameters are still at LiPo-style defaults
 - Propeller ground clearance: a 12x6" prop has more radius than the 150mm reference clearance measured with an 11" prop - still unchecked

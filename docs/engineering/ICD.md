@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | ICD-BELIEVER-001 |
-| **Revision** | 2.14 |
-| **Date** | 2026-12-10 |
+| **Revision** | 2.15 |
+| **Date** | 2026-12-14 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -161,7 +161,7 @@ The originally-fitted T-Motor U5 v2.0 KV400 motors, reinstalled 2026-09-30 (PROP
 | Max continuous current | 30A |
 | ESC | T-Motor AIR 40A (one per motor), retained from the MN3110 installation |
 | Propeller | 12x6E (as marked; see `docs/engineering/analysis/powertrain-performance-model.md` on its likely Gemfan-copy origin) |
-| Propeller rotation | Both propellers rotate clockwise (viewed from the body reference plane) - same handedness, not contra-rotating. **Confirmed a problem in the 2026-10-11 maiden flight**: roll-right authority was less than half of roll-left for the same stick deflection, consistent with the additive motor reaction torque from two same-direction propellers (`docs/engineering/test-reports/2026-10-11-maiden-flight.md`). Contra-rotating propellers are a decided Critical fix, not yet fitted - `docs/engineering/build-checklist.md` PROP-12. |
+| Propeller rotation | Counter-rotating, one propeller turning each way. Which side turns which way, and the fitted propeller types: TBD. A left roll tendency remains with this configuration - see `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md` |
 | Mount | 3D-printed PETG motor mounting boards |
 | Cooling | Airflow over the motors in flight (prop wash and freestream) |
 
@@ -399,3 +399,4 @@ Tracked in [AI-context/open-items.md](../../AI-context/open-items.md).
 | 2.12 | 2026-10-12 | Cross-referenced the ground-side RFD900x modem's own parameter backup (INT-04) - moved from the repo root into the new `docs/operations/backups/GCS RFD900 Modem Backup/` folder, alongside the project's other dated hardware backups |
 | 2.13 | 2026-10-12 | Corrected INT-02d/f, the actuator connected-devices table, and the motor spec block, which had never been updated after the MN3110 KV700 failed (2026-09-26) and was replaced by the reinstalled T-Motor U5 KV400 (PROP-11, 2026-09-30) - all still described the removed MN3110. Updated to the U5 KV400: KV/current rating, the 12x6E propeller (was still showing the 11x7" Hobbyrama), and the PWM Max endpoints (1800 was the MN3110-era ceiling; the live value, confirmed from the maiden flight's own embedded parameters, is 2000). Corrected the propeller-rotation row, which incorrectly stated contra-rotation was "confirmed not required" - the maiden flight found the opposite (roll-authority asymmetry, contra-rotating propellers now a decided Critical fix, PROP-12) |
 | 2.14 | 2026-12-10 | Added the approximate, hand-measured ruddervator side-view drawing under INT-02, documenting the fixed tip, control surface, hinge line, linkage position and key dimensions |
+| 2.15 | 2026-12-14 | Propeller rotation row updated: counter-rotating propellers fitted before the 2026-12-13 launch dolly test; types and rotation directions TBD |

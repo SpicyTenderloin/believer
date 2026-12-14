@@ -15,7 +15,7 @@ Standing conventions for working in this repo. Update this file when the user gi
     - `docs/engineering/component-datasheets/` - manufacturer datasheets, named `<component>-datasheet.pdf` / `<component>-manual.pdf`
     - `docs/engineering/requirements/` - system requirements documents, one file per subsystem
     - `docs/engineering/test-plans/` - dated test plans, one file per planned test session
-    - `docs/engineering/test-reports/` - dated test/session reports, one file per session
+    - `docs/engineering/test-reports/` - dated test/session reports, one file per session, in the format set by `AI-context/test-report-format.md`
     - `docs/engineering/analysis/` - performance modelling and analysis write-ups, with their scripts/raw data alongside
     - `docs/engineering/references/` - external reference material (papers, standards) cited in the engineering record
   - `docs/operations/` - how the aircraft is flown, and the backups that support that

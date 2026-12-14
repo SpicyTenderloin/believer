@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Model** | Fusion design "Dolly" (wheels: Fusion design "Rear Wheel") |
-| **Date** | 2026-12-03 |
-| **Status** | Draft - frame, wheels and axles ready to build |
+| **Date** | 2026-12-14 |
+| **Status** | Built. First used 2026-12-13 with bare wheel rims (no tyres): it launched the aircraft, but clean release is not demonstrated and the leading-edge lip needs review - see [the test report](test-reports/2026-12-13-launch-dolly-test-and-crash.md) |
 
 The launch dolly carries the Believer through a powered ground roll on a grass runway and is left behind at lift-off. Requirements and the launch concept are in [`requirements/launch-dolly-requirements.md`](requirements/launch-dolly-requirements.md) (SRD-BELIEVER-DOLLY-001). This page records the design as modelled in Fusion: renders, key dimensions, the PVC cut list, the printed fittings and the wheels.
 

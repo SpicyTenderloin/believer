@@ -25,12 +25,14 @@ Future capability work (payload, autonomy) that is not required for current flig
 
 > **Release state: NOT CLEARED FOR FLIGHT**
 >
-> The aircraft has flown once (maiden flight, 2026-10-11, no crash or structural incident - see `docs/engineering/test-reports/2026-10-11-maiden-flight.md`). Flight clearance for the next flight requires all Critical items below to be completed and verified.
+> **The aircraft crashed on 2026-12-13** during an unplanned takeoff in a launch dolly test and has substantial structural damage - see `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`. It must not fly until the damage is assessed and repaired and the left roll tendency is explained. Flight clearance requires all Critical items below to be completed and verified.
 
 | Area | Critical blocker | Status |
 |---|---|---|
-| Propulsion | PROP-12: Fit contra-rotating propellers | Not started |
-| Propulsion | PROP-13: Rectify right motor bearing fault | Not started |
+| Airframe | AF-09: Assess and repair the 2026-12-13 crash damage | Not started |
+| Control | CTL-11: Find the cause of the left roll tendency | Not started |
+| Propulsion | PROP-12: Fit contra-rotating propellers | For review |
+| Propulsion | PROP-13: Rectify right motor bearing fault | Not started (repair not confirmed) |
 | Electrical power | PWR-05: Reinforce PDB mount and redo its connector | Not started |
 | Electrical power | PWR-06: Complete the battery capacity test and set `BAT1_CAPACITY` | Not started |
 | Control | CTL-04: Configure tri-rate switch-selectable deflection | In progress |
@@ -39,6 +41,24 @@ Future capability work (payload, autonomy) that is not required for current flig
 ---
 
 ## A. Airframe, CG and Mechanical Retention
+
+### AF-09 - Assess and repair the 2026-12-13 crash damage
+
+- [ ] **Status:** Not started
+- **Priority:** CRITICAL
+- **Depends on:** None
+
+**Scope**
+- Photograph the aircraft as recovered before anything is moved or removed: joiner fracture and mounts, wing roots, tail separation, nose and nacelles.
+- Assess structural integrity and decide whether to repair or replace the airframe. Recovering the existing airframe is preferred.
+- Inspect and test the avionics, battery, motors, ESCs and propellers. They appear intact but are untested.
+
+**Acceptance criteria**
+- Damage recorded with photographs, and a repair decision made.
+- Repairs complete and inspected, with CG, lateral balance, wing alignment and control throws rechecked.
+- Every reused electronic, battery and propulsion component tested.
+
+See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
 
 ### AF-04 - Wiring tidy and routing
 
@@ -88,7 +108,7 @@ Set to For review 2026-09-26 once the stand data existed: the measurement itself
 
 ### PROP-12 - Fit contra-rotating propellers
 
-- [ ] **Status:** Not started
+- [ ] **Status:** For review - counter-rotating propellers were fitted for the 2026-12-13 flight. Types and rotation directions are not recorded, and the left roll tendency remained (CTL-11)
 - **Priority:** CRITICAL
 - **Depends on:** None
 
@@ -372,6 +392,21 @@ The flight battery changed on 2026-09-26 (custom 6S4P Li-ion pack, AF-01/AF-02),
 
 ---
 
+### CTL-11 - Find the cause of the left roll tendency
+
+- [ ] **Status:** Not started
+- **Priority:** CRITICAL
+- **Depends on:** AF-09, PROP-12, PROP-13
+
+**Scope**
+- The aircraft rolled left on both flights, more strongly at high throttle. It remained after counter-rotating propellers were fitted, so propeller torque is unlikely to be the main cause. The launch dolly also turned left under power and straightened once the throttle closed. See `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`.
+- Measure left and right drive thrust separately at the same command, each with its installed motor, ESC and propeller.
+- Check lateral balance, aileron neutral positions, wing alignment and motor thrust-line alignment.
+
+**Acceptance criteria**
+- Cause identified and corrected, or each candidate measured and ruled out.
+- Straight tracking under power confirmed in a ground run before any flight.
+
 ## E. Navigation and Air-Data Sensors
 
 ### NAV-01 - Pitot tube permanent mount
@@ -476,7 +511,7 @@ These are physical checks, not one-time tasks - they must be re-verified on the 
 - [x] Actuate control surfaces while disarmed - COM_PREARM_MODE set to 2 (Always), 2026-08-19
 - [x] Clean-install procedure - maintained as an ongoing repository practice (parameter change log, CHANGELOG, dated parameter/radio backups) rather than a one-off task (CTL-05)
 - [x] Restore and verify control-surface actuator configuration - V-tail yaw effectiveness restored from ±0.85 to the PX4 type-default ±0.50; PWM min/max endpoints for MAIN 1/2/3/5 independently remeasured as actual safe mechanical limits, superseding the previous endpoint-based approximation of aileron differential; aileron trims rechecked and updated (0.05/-0.05); no software aileron differential in the baseline (CTL-06), 2026-09-02
-- [x] Update airspeed envelope parameters against measured data - `FW_AIRSPD_STALL`/`MIN`/`TRIM`/`MAX` updated to 11/15/20/28 m/s, informed by Weishäupl et al. 2024's measured stall speed, cruise speed, and VNE for what is very likely the same commercial airframe (CTL-10), 2026-09-02
+- [x] Update airspeed envelope parameters against measured data - `FW_AIRSPD_STALL`/`MIN`/`TRIM`/`MAX` updated to 11/15/20/28 m/s, informed by Weishäupl et al. 2024's measured stall speed, cruise speed, and VNE for what is very likely the same commercial airframe (CTL-11), 2026-09-02
 
 ### Navigation and air-data sensors
 - [x] Loiter radii and minimum loiter altitude (NAV-08) - closed 2026-10-02. `NAV_LOITER_RAD`/`RTL_LOITER_RAD` tightened from 80 m to 50 m (checked against bank-angle/stall-margin limits: about 39 degrees of bank at `FW_AIRSPD_TRIM`, within `FW_R_LIM` = 50 degrees, in-turn stall speed about 12.5 m/s against `FW_AIRSPD_MIN` = 15 m/s); `NAV_MIN_LTR_ALT` set from -1 (disabled) to 40 m provisional, measured above the home position (confirmed against PX4's own source parameter description, not AMSL or terrain-following AGL). All three confirmed applied via a direct QGroundControl parameter export. The accompanying site-survey requirement (confirm no obstacle at the BNEMAC field exceeds 40 m) is now a permanent pre-flight checklist step (`docs/operations/manual.md` step 5), not a one-off deliverable

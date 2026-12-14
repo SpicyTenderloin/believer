@@ -26,15 +26,18 @@
 | 2026-09-26 | Custom 6S4P Li-ion flight battery fitted, correcting CG without nose ballast. Left MN3110 motor failed during bench testing (suspected motor or ESC fault) |
 | 2026-09-30 | T-Motor U5 KV400 motors (the originally-fitted pair) reinstalled in place of the failed MN3110s, on the strength of thrust-stand and sustained-run bench testing |
 | 2026-10-11 | **Maiden flight completed** - 24m47s, no crash or structural incident. Key findings: roll-authority asymmetry from same-direction propellers, a right motor bearing fault, a PDB connector issue, and an airspeed-validator configuration issue (not a sensor fault) - see `docs/engineering/test-reports/2026-10-11-maiden-flight.md` |
+| 2026-12-13 | **Launch dolly test and crash** - the dolly carried and launched the aircraft, but a planned ground test became an unplanned 21 s flight that ended in a crash with substantial structural damage. The left roll tendency remained with counter-rotating propellers - see `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md` |
 
 ---
 
 ## Current Status
 
-The aircraft has flown once (maiden flight, 2026-10-11) and is now working through the Critical items the flight itself raised before the next flight is cleared. Full task detail, dependencies, and acceptance criteria are tracked in [`build-checklist.md`](../engineering/build-checklist.md); this section summarises it.
+The aircraft crashed on 2026-12-13, on its second flight, and is damaged. It will not fly again until the damage is repaired and the left roll tendency is explained. Full task detail, dependencies, and acceptance criteria are tracked in [`build-checklist.md`](../engineering/build-checklist.md); this section summarises it.
 
 **Critical (must be resolved and verified before the next flight):**
-- Fit contra-rotating propellers, addressing the maiden flight's roll-authority asymmetry (PROP-12)
+- Assess and repair the crash damage (AF-09)
+- Find the cause of the left roll tendency (CTL-11)
+- Record and verify the counter-rotating propellers now fitted (PROP-12)
 - Rectify the right motor bearing fault found during post-flight inspection (PROP-13)
 - Reinforce the PDB mount and redo its connector (PWR-05)
 - Complete the battery capacity test and set `BAT1_CAPACITY` (PWR-06)
@@ -63,7 +66,7 @@ Key activities:
 - Wiring tidy and cable management
 - Autonomous mode testing: Position Hold exercised in the maiden flight; Mission mode exercised; Return to Launch not yet deliberately tested
 - Geofence and failsafe behaviour verified in flight (maiden flight exercised the geofence and data-link-loss failsafe)
-- Launch dolly designed and built, replacing assisted hand launch
+- Launch dolly designed and built, replacing assisted hand launch. First used 2026-12-13; clean release and repeatability still to be demonstrated
 - Characterise the final propulsion system (motor/ESC/propeller/airframe) in MotoCalc
 
 ### Phase 3 - Companion Computer and Camera Integration (Target: TBD)
