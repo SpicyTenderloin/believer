@@ -10,6 +10,7 @@ Standing conventions for working in this repo. Update this file when the user gi
     - `docs/engineering/build-checklist.md` - current flight-readiness dashboard and work-package task tracking
     - `docs/engineering/launch-dolly.md` - launch dolly design and build record (Fusion model renders, dimensions, PVC cut list, fittings, wheels)
     - `docs/engineering/drawings/` - drawings and measured dimensions to look up or print; its `README.md` is the index
+    - `docs/engineering/stl/` - print files, one folder per assembly or design (`launch-dolly/`, `power-distribution-mount/`, `motor-mount/` ...), indexed in `stl/README.md`, each with a `README.md` or index row listing the parts, quantity, orientation and source Fusion design and version
     - `docs/engineering/livery/` - final decal set only: mockup, artwork, print files and a `README.md` with sizes and status (no option boards or scripts)
     - `docs/engineering/component-photos/` - photos of components
     - `docs/engineering/component-datasheets/` - manufacturer datasheets, named `<component>-datasheet.pdf` / `<component>-manual.pdf`

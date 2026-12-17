@@ -19,7 +19,7 @@ Parametric CAD model, checks and drawing set for a wing-saddle launch dolly for 
 | `tail_cradle.py` | Concept tail cradle (sheet BLV-DOL-007) |
 | `rear-support-fit/` | Aircraft side view fitted 1:1 on the dolly, to estimate the tail-support height |
 
-The drawing sheets and the concept's printable parts are not kept: they no longer match the built dolly, whose parts are in `docs/engineering/launch-dolly-stl/`. Running the scripts writes them to `out/`.
+The drawing sheets and the concept's printable parts are not kept: they no longer match the built dolly, whose parts are in `docs/engineering/stl/launch-dolly/`. Running the scripts writes them to `out/`.
 
 To regenerate: `pip install cadquery scipy matplotlib`, then `python dolly_drawings.py` (sheet 1 only). With the environment variable `ALL_SHEETS=1` set, the script also generates the GA, three-view, launch-geometry and cut-list sheets (BLV-DOL-002 to 005) and `out/dolly-results.json`; these are not current at Rev B.
 

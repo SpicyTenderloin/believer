@@ -18,7 +18,9 @@ Drawings and measured dimensions to look up or print. Start here when looking fo
 | RFD900x pinout | [`ICD.md`](../ICD.md), [image](../../assets/avionics/rfd900-pinout-diagram.png) |
 | GX12 switch functions | [`manual.md`](../../operations/manual.md), [front](../../assets/avionics/gx12-front-switches.png), [top](../../assets/avionics/gx12-top-switches.png) |
 | Launch dolly dimensions and views | [`launch-dolly.md`](../launch-dolly.md) |
-| Launch dolly STL files | [`launch-dolly-stl/`](../launch-dolly-stl/README.md) |
+| STL print files, all assemblies (index) | [`stl/`](../stl/README.md) |
+| Launch dolly STL files | [`stl/launch-dolly/`](../stl/launch-dolly/README.md) |
+| Power distribution mount STL files (PM03D + RPi 4) | [`stl/power-distribution-mount/`](../stl/power-distribution-mount/README.md) |
 | Decal sizes and positions | [`livery/`](../livery/README.md) |
 | Component photos | [`component-photos/`](../component-photos/) |
 | Component datasheets | [`component-datasheets/`](../component-datasheets/) |

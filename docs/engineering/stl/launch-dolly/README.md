@@ -1,6 +1,6 @@
 # Launch dolly print files
 
-STL files for every printed part of the launch dolly (`../launch-dolly.md`), one part per file, in millimetres. They were exported on 2026-12-07 from the Fusion design "Dolly" (v20) and its linked part designs, each at its latest version, which is also the version the Dolly uses. The PVC pipes, the axle rods and the nuts, washers and bearings are not printed and are not included; see the cut list and the Axles section of the dolly page.
+STL files for every printed part of the launch dolly (`../../launch-dolly.md`), one part per file, in millimetres. They were exported on 2026-12-07 from the Fusion design "Dolly" (v20) and its linked part designs, each at its latest version, which is also the version the Dolly uses. The PVC pipes, the axle rods and the nuts, washers and bearings are not printed and are not included; see the cut list and the Axles section of the dolly page.
 
 Each part is laid on the bed on its largest flat face, which for the two-piece clamps is the split face. Three orientations were chosen that way without a better rule and should be checked in the slicer: the wing-support tray, the ramp head and the tail cradle.
 
