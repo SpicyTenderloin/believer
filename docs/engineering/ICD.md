@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | ICD-BELIEVER-001 |
-| **Revision** | 2.17 |
+| **Revision** | 2.18 |
 | **Date** | 2026-12-18 |
 | **Status** | Draft |
 
@@ -90,8 +90,6 @@ All flight control surface and motor servos connect to the FC's PWM outputs.
 Endpoints independently remeasured as actual safe mechanical limits per servo and reconfirmed 2026-09-02 (`docs/engineering/build-checklist.md` CTL-06) - superseding the previous asymmetric values, which had conflated PWM endpoint selection with an attempt at aerodynamic aileron differential (see Control Surface Mixing below and CTL-06's background notes). Disarmed/trim values reset to 1500 across all four control surfaces now that they are no longer being used to approximate differential.
 
 Motor max lowered from 2000 to 1800 on 2026-09-02 (PROP-08), as a throttle ceiling for the then-fitted MN3110 KV700's 21A continuous rating, based on a thrust-test log correlation showing ~42A total current draw (~21A/motor) at ~1800-1809us. Raised back to 2000 on 2026-10-02, following the MN3110's failure and replacement by the T-Motor U5 KV400 (PROP-11, see below) - the U5's higher 30A continuous rating gives ample margin at full throttle, confirmed by the 2026-10-02 ground test (29.4-30.9A total, about 15.5A/motor) and the 2026-09-30 thrust-stand sustained run. PROP-08 remains For review pending a dedicated sustained in-aircraft run - see `docs/engineering/build-checklist.md` PROP-08.
-
-![PX4 Actuator Output Configuration](../assets/avionics/actuator-output-config.png)
 
 #### Control Surface Mixing
 
@@ -243,8 +241,6 @@ SA (Loiter/CH8), SC (Return/CH10), SB (aileron rate/CH9), and SE (elevator rate/
 | SE (elevator rate) | **100%** (confirmed) | 70% (confirmed) | **50%** (confirmed) |
 
 The channel-value logic for SA and SD was also confirmed directly, 2026-10-10: Loiter is active when the SA channel reads 100%, and SD reads 100% when armed and -100% when disarmed - consistent with the Up/Down table above and with the extrapolated pattern (100% = the "down" position, per SD/SF). SC (Return) remains unconfirmed - extrapolation still suggests SC up likely engages Return, but this hasn't been checked on the physical radio yet.
-
-![PX4 Flight Modes / Switch Settings Configuration](../assets/avionics/flight-modes-config.png)
 
 #### GX12 Physical Switch Locations
 
@@ -402,3 +398,4 @@ Tracked in [AI-context/open-items.md](../../AI-context/open-items.md).
 | 2.15 | 2026-12-14 | Propeller rotation row updated: counter-rotating propellers fitted before the 2026-12-13 launch dolly test; types and rotation directions TBD |
 | 2.16 | 2026-12-14 | Propeller and propeller rotation rows updated: 12x6E on the left motor and 12x6EP on the right, counter-rotating inwards |
 | 2.17 | 2026-12-18 | Replaced the block diagram with a redrawn version supplied by Julian (`icd-block-diagram.png`, replacing the hand-built SVG): adds the 6S4P pack, ZTW 10 A UBEC servo-rail supply, INT-08 transmitter link, port/baud details per link, and the 6S battery feed to both ESCs |
+| 2.18 | 2026-12-18 | Removed the QGroundControl Actuators and Flight Modes screenshots, which showed superseded servo limits, trims, V-tail yaw values, flight-mode slots and switch channels. The tables in INT-02 and the RC channel map are the reference |

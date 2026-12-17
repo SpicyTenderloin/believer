@@ -154,6 +154,3 @@ for i, t in enumerate(legend):
 os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
 fig.savefig(os.path.join(HERE, "out", "BLV-DOL-006-concept-views.pdf"))
 fig.savefig(os.path.join(HERE, "out", "BLV-DOL-006.png"), dpi=170)
-assets = os.path.join(HERE, "..", "..", "..", "assets", "launch-dolly")
-if os.path.isdir(assets):
-    fig.savefig(os.path.join(assets, "launch-dolly-BLV-DOL-006.png"), dpi=170)

@@ -3,6 +3,7 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-18
+- Removed outdated images, per Julian. `docs/assets/avionics/actuator-output-config.png` and `flight-modes-config.png` showed superseded servo limits, aileron trims, V-tail yaw values (0.85, now 0.50), flight-mode slots and flaps/offboard channels; removed from `docs/engineering/ICD.md` (rev 2.18) and `docs/operations/manual.md` (rev 1.4), where pre-flight step 36 now checks against the GR1 table. Removed the superseded dolly concept sheets BLV-DOL-001, -006 and -007 from `docs/assets/launch-dolly/` and `launch-dolly.md`, and the concept model's `out/` folder (sheets, STEP models and printable parts that no longer match the built dolly). The concept scripts no longer write into `docs/assets/`, their `out/` folder is now in `.gitignore`, and the concept README is marked superseded. The side-view fit is kept, labelled as drawn on an earlier dolly geometry, in `launch-dolly.md` and `launch-dolly-requirements.md` (rev 0.18). Open items added for re-exporting the dolly renders and for fresh QGroundControl screenshots.
 - Replaced the ICD block diagram with the redrawn version supplied by Julian: added `docs/assets/avionics/icd-block-diagram.png` (2000x1523) and removed the old `icd-block-diagram.svg`. Updated the links in `docs/engineering/ICD.md` (advanced to revision 2.17) and `docs/engineering/drawings/README.md`.
 
 ## 2026-12-15

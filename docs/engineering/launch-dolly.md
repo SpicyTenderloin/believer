@@ -204,21 +204,15 @@ Estimated in [`analysis/launch-dolly-stability/`](analysis/launch-dolly-stabilit
 
 Confirm with a tilt test on the built dolly: with the aircraft seated and unpowered, raise one side until the dolly is rolled about 15°, and check that the aircraft stays seated on the trays and the lower wing tip is clear of the ground.
 
-## Concept Drawings
+## Tail-Support Fit
 
-Sheets from the concept model in [`analysis/launch-dolly-concept/`](analysis/launch-dolly-concept/README.md). They show concept geometry. The dimensions and cut lengths on this page are from the Fusion model.
+The tail-support height was estimated by resting the manufacturer's side view at 1:1 on an earlier Fusion side view of the dolly, with a 570 mm wheelbase and smaller wheels, so the heights above ground on this figure are about 12 mm lower than on the built dolly. The current heights are in SRD Section 3c, and the cradle height is set on the aircraft by trimming the tail post.
 
-![BLV-DOL-001 wing-saddle concept isometric](../assets/launch-dolly/launch-dolly-BLV-DOL-001.png)
-
-![BLV-DOL-006 concept views](../assets/launch-dolly/launch-dolly-BLV-DOL-006.png)
-
-![BLV-DOL-007 tail support cradle](../assets/launch-dolly/launch-dolly-BLV-DOL-007.png)
-
-![Believer side view at 1:1 on the dolly, with the estimated tail support](../assets/launch-dolly/launch-dolly-side-fit.png)
+![Believer side view at 1:1 on an earlier version of the dolly, with the estimated tail support](../assets/launch-dolly/launch-dolly-side-fit.png)
 
 ## Related Documents
 
 - [`requirements/launch-dolly-requirements.md`](requirements/launch-dolly-requirements.md) - requirements, launch concept and launch sequence (Section 3c), open items (Section 6)
 - [`analysis/launch-dolly-stability/`](analysis/launch-dolly-stability/README.md) - sideways stability estimate (REQ-DOL-01)
-- [`analysis/launch-dolly-concept/`](analysis/launch-dolly-concept/README.md) - concept model, launch calculations and the tail-support fit
+- [`analysis/launch-dolly-concept/`](analysis/launch-dolly-concept/README.md) - superseded concept model, launch calculations and the tail-support fit
 - `AI-context/open-items.md` - open dolly items

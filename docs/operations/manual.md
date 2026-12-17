@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | MAN-BELIEVER-001 |
-| **Revision** | 1.3 |
-| **Date** | 2026-12-15 |
+| **Revision** | 1.4 |
+| **Date** | 2026-12-18 |
 | **Status** | Draft |
 
 Operating manual for the Believer fixed-wing UAV, covering both the pilot-facing quick reference and the full PX4 flight-mode configuration detail. For wiring/pinout/parameter detail, see [ICD.md](../engineering/ICD.md) and `docs/operations/backups/Pixhawk Parameter Backup/parameter-change-log.md`.
@@ -58,8 +58,6 @@ GR1 is a six-button switch group on the GX12 (only one of SW1-SW6 active at a ti
 CH8 (Loiter/Hold) is a separate switch that overrides whatever mode GR1 has selected and commands Hold directly. CH10 (Return) similarly overrides GR1 and commands the aircraft to climb and fly back to the home position. Offboard mode (hands control to a companion computer) is no longer reachable via any switch as of 2026-09-02 - `RC_MAP_OFFB_SW` was cleared, since SE now serves as the elevator rate switch (CTL-04); Offboard was not in operational use anyway, since the companion computer that would drive it is a future project phase.
 
 For full technical detail on each mode's behaviour and the PX4 parameters that configure it, see Section 5 below.
-
-![QGroundControl Flight Modes configuration](../assets/avionics/flight-modes-config.png)
 
 ## 4. Flight Mode Selection and Configuration
 
@@ -281,7 +279,7 @@ Intended safe startup condition, to be verified before every flight:
 33. Confirm all flight control surfaces are correctly trimmed and respond appropriately to control inputs in **Manual mode**: verify correct direction of movement, and that each surface reaches its intended safe travel limit at or near full stick, without binding.
 34. Switch to Stabilized mode and confirm all flight control surfaces move in the correct direction in response to changes in aircraft attitude. Full, independent surface travel is not expected here; V-tail surfaces may show safe saturation under large combined pitch+yaw attitude changes without indicating a fault.
 35. Confirm the motors rotate in the correct direction.
-36. Confirm the aircraft can be switched into all flight modes via the GR1 selector (see [assets/gx12-front-switches.png](../assets/avionics/gx12-front-switches.png) and [assets/gx12-top-switches.png](../assets/avionics/gx12-top-switches.png)), and that each mode change is mirrored correctly in QGroundControl (see [assets/flight-modes-config.png](../assets/avionics/flight-modes-config.png)).
+36. Confirm the aircraft can be switched into all flight modes via the GR1 selector (see [assets/gx12-front-switches.png](../assets/avionics/gx12-front-switches.png) and [assets/gx12-top-switches.png](../assets/avionics/gx12-top-switches.png)), and that each mode change is mirrored correctly in QGroundControl, matching the GR1 table in Section 3.
 37. Confirm QGroundControl reacts appropriately to changes in aircraft attitude.
 38. Blow gently on the pitot tube inlet and confirm QGroundControl shows a non-zero airspeed reading. Release and confirm the reading returns to zero.
 39. Disarm the vehicle before proceeding.
@@ -355,6 +353,7 @@ See also [build-checklist.md](../engineering/build-checklist.md) for the build, 
 
 | Rev | Date | Description |
 |---|---|---|
+| 1.4 | 2026-12-18 | Removed the QGroundControl Flight Modes screenshot, which showed superseded mode slots and switch channels. Pre-flight step 36 now checks against the GR1 table in Section 3 |
 | 1.3 | 2026-12-15 | Section 8: every test must be filmed, including ground tests |
 | 1.2 | 2026-12-15 | Launch dolly takeoff changed from Manual to Stabilized for the whole launch, with natural separation, ground speed callouts and a 50 m abort point |
 | 1.1 | 2026-12-15 | Added the launch dolly takeoff procedure (Section 8) as the normal launch, in Manual for the ground roll. Hand launch kept as a fallback. Launch modes updated in Sections 3, 5.1, 5.3 and 7 |

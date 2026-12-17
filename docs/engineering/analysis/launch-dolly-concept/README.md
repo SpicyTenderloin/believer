@@ -4,7 +4,7 @@
 |---|---|
 | **Drawings** | BLV-DOL-001, Rev B (concept) |
 | **Date** | 2026-11-04 |
-| **Status** | Concept - airframe dimensions marked ASSUMED are not yet measured |
+| **Status** | Superseded by the Fusion design in `docs/engineering/launch-dolly.md`. Kept for the launch calculations and the tail-support fit |
 
 Parametric CAD model, checks and drawing set for a wing-saddle launch dolly for the Believer, against `docs/engineering/requirements/launch-dolly-requirements.md`. Every view, dimension, cut length and clearance in the drawing set is generated from the parameters in `dolly_model.py`; change a parameter and re-run to regenerate the set.
 
@@ -15,14 +15,13 @@ Parametric CAD model, checks and drawing set for a wing-saddle launch dolly for 
 | `dolly_model.py` | Parameters, Believer envelope, dolly frame (nodes and members), printed parts, cut list |
 | `dolly_analysis.py` | Clearance checks, separation sweep, launch and ramp calculations |
 | `dolly_drawings.py` | Hidden-line projections, A3 drawing sheets, STEP/STL and JSON export |
-| `out/BLV-DOL-001-launch-dolly-concept.pdf`, `out/BLV-DOL-001.png` | Concept isometric sheet (A3) |
-| `out/believer-dolly-assembly.step` | Dolly assembly solid model |
-| `out/believer-envelope-at-rest.step` | Simplified aircraft envelope in the rest position on the dolly |
-| `out/printed-*.step`, `out/printed-*.stl` | Ramp head, saddle pad and tail cradle |
+| `dolly_v2_model.py`, `dolly_v2_sheet.py` | Outrigger version of the concept (sheet BLV-DOL-006) |
+| `tail_cradle.py` | Concept tail cradle (sheet BLV-DOL-007) |
+| `rear-support-fit/` | Aircraft side view fitted 1:1 on the dolly, to estimate the tail-support height |
+
+The drawing sheets and the concept's printable parts are not kept: they no longer match the built dolly, whose parts are in `docs/engineering/launch-dolly-stl/`. Running the scripts writes them to `out/`.
 
 To regenerate: `pip install cadquery scipy matplotlib`, then `python dolly_drawings.py` (sheet 1 only). With the environment variable `ALL_SHEETS=1` set, the script also generates the GA, three-view, launch-geometry and cut-list sheets (BLV-DOL-002 to 005) and `out/dolly-results.json`; these are not current at Rev B.
-
-![Concept isometric](../../../assets/launch-dolly/launch-dolly-BLV-DOL-001.png)
 
 ## Concept
 

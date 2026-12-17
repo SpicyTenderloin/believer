@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.17 |
-| **Date** | 2026-12-15 |
+| **Revision** | 0.18 |
+| **Date** | 2026-12-18 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -94,7 +94,9 @@ Further renders, key dimensions and the concept drawings are in `docs/engineerin
 
 Estimated by resting the manufacturer's side view at 1:1 on the wing supports, with the wing underside parallel to the fuselage datum (the side-view fit in `docs/engineering/analysis/launch-dolly-concept/rear-support-fit/`):
 
-![Believer side view at 1:1 on the dolly, with the estimated tail support](../../assets/launch-dolly/launch-dolly-side-fit.png)
+![Believer side view at 1:1 on an earlier version of the dolly, with the estimated tail support](../../assets/launch-dolly/launch-dolly-side-fit.png)
+
+The figure uses an earlier dolly side view (570 mm wheelbase, smaller wheels), so its 257 mm to ground reads about 12 mm low. The heights in the table below are for the built dolly.
 
 
 | Tail-support station, aft of wing LE | Belly above rail top | Belly above ground | Belly slope (higher at rear) |
@@ -202,3 +204,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.15 | 2026-12-15 | Section 6: tray angle kept at 5°; the release speed with natural separation is still to be measured |
 | 0.16 | 2026-12-15 | Section 6: the jolt after release on the first launch is no longer described as a ground touch; its cause is not confirmed |
 | 0.17 | 2026-12-15 | Section 6: the jolt is now described as a possible brief touch on the ground |
+| 0.18 | 2026-12-18 | Section 3c: noted that the side-view fit figure was drawn on an earlier dolly geometry |

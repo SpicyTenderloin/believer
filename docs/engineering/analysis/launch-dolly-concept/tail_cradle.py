@@ -195,9 +195,6 @@ def sheet():
     dd.table(ax, 232, 104, ["KEY DATA", "VALUE"], [list(r) for r in kd], [52, 126], fs=5.8, rh=4.2)
     fig.savefig(os.path.join(OUT, "BLV-DOL-007-tail-cradle.pdf"))
     fig.savefig(os.path.join(OUT, "BLV-DOL-007.png"), dpi=170)
-    assets = os.path.join(HERE, "..", "..", "..", "assets", "launch-dolly")
-    if os.path.isdir(assets):
-        fig.savefig(os.path.join(assets, "launch-dolly-BLV-DOL-007.png"), dpi=170)
     print("apex above axle", round(APEX_Z - AXLE_Z, 1), "gap", round(APEX_Z and APEX_GAP, 1), "contact y", round(CONTACT_Y, 1))
 
 if __name__ == "__main__":

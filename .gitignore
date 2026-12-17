@@ -7,3 +7,4 @@ tmp/
 docs/assets/presentations/
 .claude/settings.local.json
 .Codex/settings.local.json
+docs/engineering/analysis/launch-dolly-concept/out/
