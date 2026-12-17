@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | ICD-BELIEVER-001 |
-| **Revision** | 2.16 |
-| **Date** | 2026-12-14 |
+| **Revision** | 2.17 |
+| **Date** | 2026-12-18 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -27,7 +27,7 @@ The servo rail is electrically isolated from the main flight controller power su
 
 ## 4. System Block Diagram
 
-![Believer ICD Block Diagram](../assets/avionics/icd-block-diagram.svg)
+![Believer ICD Block Diagram](../assets/avionics/icd-block-diagram.png)
 
 ## 5. Interface Summary
 
@@ -401,3 +401,4 @@ Tracked in [AI-context/open-items.md](../../AI-context/open-items.md).
 | 2.14 | 2026-12-10 | Added the approximate, hand-measured ruddervator side-view drawing under INT-02, documenting the fixed tip, control surface, hinge line, linkage position and key dimensions |
 | 2.15 | 2026-12-14 | Propeller rotation row updated: counter-rotating propellers fitted before the 2026-12-13 launch dolly test; types and rotation directions TBD |
 | 2.16 | 2026-12-14 | Propeller and propeller rotation rows updated: 12x6E on the left motor and 12x6EP on the right, counter-rotating inwards |
+| 2.17 | 2026-12-18 | Replaced the block diagram with a redrawn version supplied by Julian (`icd-block-diagram.png`, replacing the hand-built SVG): adds the 6S4P pack, ZTW 10 A UBEC servo-rail supply, INT-08 transmitter link, port/baud details per link, and the 6S battery feed to both ESCs |

@@ -2,6 +2,9 @@
 
 All notable changes to the Believer project repo are logged here, most recent first.
 
+## 2026-12-18
+- Replaced the ICD block diagram with the redrawn version supplied by Julian: added `docs/assets/avionics/icd-block-diagram.png` (2000x1523) and removed the old `icd-block-diagram.svg`. Updated the links in `docs/engineering/ICD.md` (advanced to revision 2.17) and `docs/engineering/drawings/README.md`.
+
 ## 2026-12-15
 - `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md`: closed the question about the two left stick inputs late in the flight. Julian does not remember them, so the reasons are recorded as not known.
 - `docs/operations/manual.md` (rev 1.3), per Julian: every test must now be filmed, including ground tests, because the lack of video left the jolt below unresolved. `test-report-format.md` now asks for the video link.

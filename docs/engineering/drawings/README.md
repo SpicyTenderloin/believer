@@ -14,7 +14,7 @@ Drawings and measured dimensions to look up or print. Start here when looking fo
 
 | Looking for | Location |
 |---|---|
-| Avionics block diagram | [`ICD.md`](../ICD.md), [image](../../assets/avionics/icd-block-diagram.svg) |
+| Avionics block diagram | [`ICD.md`](../ICD.md), [image](../../assets/avionics/icd-block-diagram.png) |
 | RFD900x pinout | [`ICD.md`](../ICD.md), [image](../../assets/avionics/rfd900-pinout-diagram.png) |
 | GX12 switch functions | [`manual.md`](../../operations/manual.md), [front](../../assets/avionics/gx12-front-switches.png), [top](../../assets/avionics/gx12-top-switches.png) |
 | Launch dolly dimensions and views | [`launch-dolly.md`](../launch-dolly.md) |
