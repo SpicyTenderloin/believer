@@ -44,6 +44,8 @@ Standing conventions for working in this repo. Update this file when the user gi
 
 - **Document writing standards are in `AI-context/style-guide.md`** - read before creating or editing any file under `docs/`.
 
+- **Requirements and test reports have Claude Code skills** in `.claude/skills/`: `system-requirements` (SRDs, per `AI-context/requirements-format.md`) and `test-report` (per `AI-context/test-report-format.md`). The format files are the house rules and win over the skills if they disagree; the skills add the workflow, checklists and examples. Requirement IDs are the link between the two: each requirement carries a pass criterion, and each test report gives verdicts against those IDs and updates the SRD's Verification Status table.
+
 ## Session behaviour
 
 - **Log changes to any repo document in `AI-context/CHANGELOG.md` before committing.** Each entry must state which file was changed, what changed, and briefly why. Scale the entry to the change's substance: a real content, finding, or decision change gets its own entry; pure wording/phrasing polish (rewording a sentence, aligning wording between two files, a lead-in sentence) doesn't need one of its own - group a run of such edits into a single brief entry (e.g. "reviewed and reworded X's opening section with Julian") rather than logging each tweak separately. Date entries as `## YYYY-MM-DD` with the most recent date at the top. The CHANGELOG update must be included in the same commit as the change it describes.

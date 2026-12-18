@@ -45,5 +45,5 @@ Test reports are named `docs/engineering/test-reports/YYYY-MM-DD-<descriptive-sl
 - Top-level sections use `##`, subsections use `###`.
 - Tables are preferred over prose for structured data.
 - No trailing changelog blocks at the bottom of individual documents - all changes go in `AI-context/CHANGELOG.md`.
-- System requirements documents are named `docs/engineering/requirements/<subsystem>-requirements.md`, one file per subsystem, following the same Document/Revision/Date/Status header and Revision History table convention as `docs/engineering/ICD.md`.
+- System requirements documents are named `docs/engineering/requirements/<subsystem>-requirements.md`, one file per subsystem, following the same Document/Revision/Date/Status header and Revision History table convention as `docs/engineering/ICD.md`. Their sections, requirement tables and Verification Status table are set out in `AI-context/requirements-format.md`. The Verification Status table is a structured record, not the per-section status commentary ruled out above.
 - **Do not use em-dashes (—) anywhere in project documents.** Use a regular hyphen with surrounding spaces ( - ) instead. This applies to all files under `docs/`, `AI-context/`, and the repo root.
