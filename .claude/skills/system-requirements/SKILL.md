@@ -31,7 +31,7 @@ Older SRDs (written before `requirements-format.md`) use two-column tables. When
 
 ## Write each requirement
 
-1. **Find the need.** What goes wrong without it? Who or what imposes it: a parent requirement, a hazard, a regulation, the project lead (a stakeholder constraint), or a design decision (derived)? If nothing does, it is probably not a requirement.
+1. **Find the need.** What goes wrong without it? Who or what imposes it: a parent requirement, a hazard, a regulation, the project lead (a project decision), or a design decision (derived)? If nothing does, it is probably not a requirement.
 2. **Choose the sentence pattern** (EARS). Put conditions first, then one subject, "shall", one response:
 
    | Pattern | Form | Example |
@@ -96,6 +96,7 @@ In the same commit (commit and push are standing authorities in this repo):
 - Keep *Deleted.* placeholder rows, or renumber for any reason other than closing a gap left by a deletion.
 - Leave a reference to a moved ID pointing at its old number.
 - Narrate provenance in the SRD ("per user confirmation", "was previously X"); the Revision History and `AI-context/` carry it.
+- Label requirements in the Requirement column (for example "Stakeholder constraint."). A design choice the team has made shows in the rationale as `Source: project decision`.
 - Use em-dashes. Use " - ".
 
 ## References

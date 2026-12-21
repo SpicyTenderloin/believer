@@ -12,12 +12,12 @@ Sources: NASA Systems Engineering Handbook SP-2016-6105 Rev 2 (Appendix C), ECSS
 | 4 | Every number has units and a tolerance or limit direction | "at least", "no more than", "± x", "within x s of <event>" |
 | 5 | Ambiguous quantities carry their conditions | Mass with or without battery; IAS or ground speed; at what throttle, surface, temperature, mass |
 | 6 | No flag words (list below), or the word is defined in the requirement | Replace with a number or a named condition |
-| 7 | States what, not how | Move the design to a Reference Only concept section, or mark the row **Stakeholder constraint.** with the reason |
+| 7 | States what, not how | Move the design to a Reference Only concept section, or, if the team has decided the design, keep it and give the reason in the rationale with `Source: project decision` |
 | 8 | Positive wording; "shall not" only for a real prohibition | Rephrase as what must happen |
 | 9 | No purpose clause ("in order to", "so that") | Move the purpose to the rationale |
 | 10 | Reads correctly on its own, out of its section | Repeat the noun; give the referenced section or ID |
 | 11 | Rationale answers "why?" and "what happens if it is left out?" | Add the consequence and the basis of the number |
-| 12 | Rationale ends with a source | `Source: REQ-AF-nn` / hazard / regulation / stakeholder constraint / `Derived` from a named analysis or decision |
+| 12 | Rationale ends with a source | `Source: REQ-AF-nn` / hazard / regulation / project decision / `Derived` from a named analysis or decision |
 | 13 | Verification method chosen and a pass criterion written | See method selection in `examples.md`. No criterion means the requirement is not ready |
 | 14 | Safety-critical requirements (failure could injure someone or lose the aircraft) are verified by test | Analysis alone needs a stated reason in the rationale |
 | 15 | Unknown values are a best estimate with `(TBD)`, or `TBD`, and have an Open Items line | Add the line, with what will close it |

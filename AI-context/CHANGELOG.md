@@ -3,6 +3,7 @@
 All notable changes to the Believer project repo are logged here, most recent first.
 
 ## 2026-12-21
+- *Stakeholder constraint* label dropped, per Julian: removed from REQ-AF-12, 13, 17, 42 and 52 in `custom-airframe-requirements.md` (rev 1.12), whose rationales now end `Source: project decision`. `requirements-format.md`, the `system-requirements` skill and its checklist now use `Source: project decision` instead, and the skill says not to label requirements. Noted in `project-notes.md`.
 - `docs/engineering/requirements/custom-airframe-requirements.md` (rev 1.11), per Julian: deleted REQ-AF-12 (reserved mass and volume for future equipment) as too vague, and renumbered group 4.2: REQ-AF-13 to 19 are now REQ-AF-12 to 18 (avionics suite now REQ-AF-17, replaceable structural modules REQ-AF-18). `open-items.md` updated.
 - `docs/engineering/requirements/custom-airframe-requirements.md` (rev 1.10), per Julian: added REQ-AF-19, requiring the primary structure to be made of separable modules that can each be replaced by a newly made one within a TBD fitting time, so the repair-cost driver in Section 2 has a testable requirement. `open-items.md` updated.
 - `docs/engineering/requirements/custom-airframe-requirements.md` (rev 1.9), per Julian: Section 2 now gives the drivers for a custom airframe - demonstrating that QUTAS can design, build and fly its own airframe, and cutting repair cost through a modular design the society makes itself - alongside the existing fit-to-project limitations.

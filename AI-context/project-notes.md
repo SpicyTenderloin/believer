@@ -738,6 +738,7 @@ Julian decided that deleted requirement IDs are not reserved: when a requirement
 
 - BNEMAC, the primary test site, accepts aircraft up to 4 kg (Julian). This, not the regulations, is why the custom airframe's ready-to-fly mass is capped at 4.0 kg (REQ-AF-01).
 - Julian reduced the custom airframe's wingspan limit from 3.0 m to 2.0 m (REQ-AF-02), and it is no longer a stakeholder constraint.
+- Julian dropped the *Stakeholder constraint* label from requirements: a design choice the team has made is shown only by `Source: project decision` in the rationale.
 - Julian asked for SRD reference sections to be kept succinct. The custom airframe SRD's Section 3 was condensed in rev 1.8, and the rule added to `requirements-format.md`.
 
 See [open-items.md](open-items.md) for what's still missing.
