@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-AIRFRAME-001 |
-| **Revision** | 1.10 |
+| **Revision** | 1.11 |
 | **Date** | 2026-12-21 |
 | **Status** | Draft |
 
@@ -23,7 +23,7 @@ The custom airframe has three drivers:
 
 The new airframe is intended as an endurance-focused observation platform for remote sensing applications (`README.md`) - a specific mission has not yet been selected. **Design priority:** safe, controllable flight, endurance, stability and aerodynamic efficiency take priority over manoeuvrability; aerobatic capability is not required.
 
-**Design philosophy**: requirements in this document are derived primarily from the mission need, not from the current Believer airframe's specifications. The current Believer is referenced only as engineering context - lessons learned (above), a structurally comparable reference point where no mission-derived alternative exists, or an order-of-magnitude sanity check - and is called out explicitly wherever it is used that way, rather than treated as a design target in its own right. The exception is the avionics suite, which is to be carried over (Section 3a, REQ-AF-18).
+**Design philosophy**: requirements in this document are derived primarily from the mission need, not from the current Believer airframe's specifications. The current Believer is referenced only as engineering context - lessons learned (above), a structurally comparable reference point where no mission-derived alternative exists, or an order-of-magnitude sanity check - and is called out explicitly wherever it is used that way, rather than treated as a design target in its own right. The exception is the avionics suite, which is to be carried over (Section 3a, REQ-AF-17).
 
 Requirements state the capability, performance, operating envelope, or interface the aircraft must provide. A particular mechanism, component, material, or layout is not mandatory unless the requirement explicitly identifies it as a stakeholder constraint. Examples and candidate components are design guidance only.
 
@@ -49,7 +49,7 @@ Requirements state the capability, performance, operating envelope, or interface
 
 ## 3a. Current Avionics Suite (Reference Only)
 
-To be carried over where possible (REQ-AF-18). An item is replaced only if the new airframe cannot accommodate it, with the reason recorded.
+To be carried over where possible (REQ-AF-17). An item is replaced only if the new airframe cannot accommodate it, with the reason recorded.
 
 | Component | Role | ICD |
 |---|---|---|
@@ -114,14 +114,13 @@ The **reference mission configuration** used throughout is the aircraft with its
 |---|---|---|---|
 | REQ-AF-10 | Each motor, ESC, servo and the wing wiring shall be accessible for inspection, adjustment and replacement within TBD min per component, without dismantling primary load-bearing structure or removing unrelated equipment. | Difficult access to internals is a recurring limitation of the current airframe (Section 2). Source: Derived from the ConOps. | D - each component accessed and replaced, timed against its target |
 | REQ-AF-11 | Each replaceable electrical or electronic component shall be removable and refittable without damage to the component or the airframe. | Components must survive repeated maintenance and carry over between builds. Source: Derived from the ConOps. | D - each component removed and refitted, then inspected |
-| REQ-AF-12 | The airframe shall reserve at least TBD g of mass capacity and TBD cm³ of volume, with mounting points, for future equipment. | There is no standardised way to add hardware to the current airframe (Section 2), and onboard object detection is planned for a later phase. Source: Derived from the ConOps. | I - reserved volume and mounts measured; A - CG with the reserve filled to its mass stays within the REQ-AF-43 envelope |
-| REQ-AF-13 | **Stakeholder constraint.** Each wing shall be removable and refittable without tools, within the assembly time of REQ-AF-91. | Quick wing removal for transport and maintenance (Section 2). Source: stakeholder constraint. | D - within the REQ-AF-91 timing |
-| REQ-AF-14 | **Stakeholder constraint.** Each removable wing shall connect all of its electrical services through one connector at its wing root that cannot be mated incorrectly or reversed. | One connector keeps assembly within REQ-AF-91 and prevents field miswiring. Source: stakeholder constraint. | I - one connector per wing root; D - an incorrect or reversed mating is physically prevented |
-| REQ-AF-15 | The avionics, battery and payload bays shall be accessible without tools and without removing unrelated equipment. | The battery and payload are handled every flight. Source: Derived from the ConOps. | D |
-| REQ-AF-16 | At the reference mission mass and speeds up to the REQ-AF-73 top speed, the structure shall carry limit loads at load factors of +TBD g and -TBD g without permanent deformation. | The structural concept is a 3D-printed structure with carbon reinforcement (Section 7), whose margins must be shown against defined loads. Source: Derived; load factors to be set from the flight envelope and gusts. | A, then T - wing static load test to limit load, no permanent set measured |
-| REQ-AF-17 | The structure shall carry 1.5 (TBD) times the REQ-AF-16 limit loads without failure. | 1.5 is the conventional aircraft factor of safety; printed parts have wider material scatter, which may justify a higher factor. Source: Derived (standard aircraft practice). | A; T on a test article where printed-material allowables are not established |
-| REQ-AF-18 | **Stakeholder constraint.** The airframe shall accommodate each item of the current avionics suite in Section 3a - its mass, envelope, mounting and ICD interfaces - without modification to the item. | Carrying over the suite keeps equipment that is already configured, tested and documented in the ICD, and avoids buying and integrating it again. Source: stakeholder constraint. | I - each Section 3a item fitted in its allocated position with its ICD interfaces connected, unmodified |
-| REQ-AF-19 | The primary structure shall be made of separable modules, each of which can be replaced by a newly made module, built with the team's own equipment from the airframe's design files, within TBD h of fitting time and without modifying any adjacent module. | Repairing or replacing a damaged off-the-shelf airframe is costly; a modular structure the team makes itself is repaired by remaking only the damaged module (Section 2). Source: Derived from the ConOps. | D - one module of each type made from the design files and fitted in place of the original, timed, with the adjacent modules inspected for modification |
+| REQ-AF-12 | **Stakeholder constraint.** Each wing shall be removable and refittable without tools, within the assembly time of REQ-AF-91. | Quick wing removal for transport and maintenance (Section 2). Source: stakeholder constraint. | D - within the REQ-AF-91 timing |
+| REQ-AF-13 | **Stakeholder constraint.** Each removable wing shall connect all of its electrical services through one connector at its wing root that cannot be mated incorrectly or reversed. | One connector keeps assembly within REQ-AF-91 and prevents field miswiring. Source: stakeholder constraint. | I - one connector per wing root; D - an incorrect or reversed mating is physically prevented |
+| REQ-AF-14 | The avionics, battery and payload bays shall be accessible without tools and without removing unrelated equipment. | The battery and payload are handled every flight. Source: Derived from the ConOps. | D |
+| REQ-AF-15 | At the reference mission mass and speeds up to the REQ-AF-73 top speed, the structure shall carry limit loads at load factors of +TBD g and -TBD g without permanent deformation. | The structural concept is a 3D-printed structure with carbon reinforcement (Section 7), whose margins must be shown against defined loads. Source: Derived; load factors to be set from the flight envelope and gusts. | A, then T - wing static load test to limit load, no permanent set measured |
+| REQ-AF-16 | The structure shall carry 1.5 (TBD) times the REQ-AF-15 limit loads without failure. | 1.5 is the conventional aircraft factor of safety; printed parts have wider material scatter, which may justify a higher factor. Source: Derived (standard aircraft practice). | A; T on a test article where printed-material allowables are not established |
+| REQ-AF-17 | **Stakeholder constraint.** The airframe shall accommodate each item of the current avionics suite in Section 3a - its mass, envelope, mounting and ICD interfaces - without modification to the item. | Carrying over the suite keeps equipment that is already configured, tested and documented in the ICD, and avoids buying and integrating it again. Source: stakeholder constraint. | I - each Section 3a item fitted in its allocated position with its ICD interfaces connected, unmodified |
+| REQ-AF-18 | The primary structure shall be made of separable modules, each of which can be replaced by a newly made module, built with the team's own equipment from the airframe's design files, within TBD h of fitting time and without modifying any adjacent module. | Repairing or replacing a damaged off-the-shelf airframe is costly; a modular structure the team makes itself is repaired by remaking only the damaged module (Section 2). Source: Derived from the ConOps. | D - one module of each type made from the design files and fitted in place of the original, timed, with the adjacent modules inspected for modification |
 
 ### 4.3 Avionics Integration and RF/EMI
 
@@ -211,14 +210,13 @@ The **reference mission configuration** used throughout is the aircraft with its
 | REQ-AF-02 | I | Open | - |
 | REQ-AF-10 | D | Open | - |
 | REQ-AF-11 | D | Open | - |
-| REQ-AF-12 | I, A | Open | - |
-| REQ-AF-13 | D | Open | - |
-| REQ-AF-14 | I, D | Open | - |
-| REQ-AF-15 | D | Open | - |
+| REQ-AF-12 | D | Open | - |
+| REQ-AF-13 | I, D | Open | - |
+| REQ-AF-14 | D | Open | - |
+| REQ-AF-15 | A, T | Open | - |
 | REQ-AF-16 | A, T | Open | - |
-| REQ-AF-17 | A, T | Open | - |
-| REQ-AF-18 | I | Open | - |
-| REQ-AF-19 | D | Open | - |
+| REQ-AF-17 | I | Open | - |
+| REQ-AF-18 | D | Open | - |
 | REQ-AF-20 | I | Open | - |
 | REQ-AF-21 | T | Open | - |
 | REQ-AF-22 | T | Open | - |
@@ -270,9 +268,9 @@ The **reference mission configuration** used throughout is the aircraft with its
 ## 7. Open Items
 
 - **Reference mission configuration and energy budget (REQ-AF-01, REQ-AF-70, REQ-AF-71, REQ-AF-72, REQ-AF-73)**: define the battery, payload mass, mission profile, atmospheric conditions and landing reserve used for performance verification, and the cruise power that follows from the 30-minute budget. The current Believer's manufacturer-quoted payload capacity is context only.
-- **Serviceability (REQ-AF-10, REQ-AF-12, REQ-AF-19)**: set the access time per component, the reserved mass and volume for future equipment, and the fitting time for a replacement structural module.
+- **Serviceability (REQ-AF-10, REQ-AF-18)**: set the access time per component and the fitting time for a replacement structural module.
 - **Avionics and RF thresholds (REQ-AF-22, REQ-AF-23, REQ-AF-27 to REQ-AF-29)**: set the RC range, bank angle and RSSI, telemetry packet loss, GNSS satellite count and HDOP, IMU vibration and heading-error limits.
-- **Structural loads and concept (REQ-AF-16, REQ-AF-17, REQ-AF-55)**: set the limit load factors, confirm the factor of safety for printed parts, and set the hard-landing sink rate. A 3D-printed structure reinforced by carbon rods or tubes is the current baseline concept, not a mandatory solution: validate the print material, carbon load paths, joints, thermal and creep behaviour, structural allowables, repairability and achievable mass before PDR.
+- **Structural loads and concept (REQ-AF-15, REQ-AF-16, REQ-AF-55)**: set the limit load factors, confirm the factor of safety for printed parts, and set the hard-landing sink rate. A 3D-printed structure reinforced by carbon rods or tubes is the current baseline concept, not a mandatory solution: validate the print material, carbon load paths, joints, thermal and creep behaviour, structural allowables, repairability and achievable mass before PDR.
 - **Fabrication path**: confirm printer access, build-volume constraints, quality control, and whether any specialist fabrication or outsourced work is required.
 - **Tail and aerodynamic configuration**: intentionally left to the team's design judgement. The current Believer's V-tail is reference only.
 - **Propeller clearances (REQ-AF-30, REQ-AF-32)**: set the minimum ground and airframe clearances.
@@ -313,3 +311,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 1.8 | 2026-12-21 | Section 3 condensed: Reference Documents as a table; 3a to 3c cut to the figures the requirements use, with their sources; the airspeed reference data and cruise-speed trade study merged into Section 3d (Airspeed Basis), and the REQ-AF-72 and REQ-AF-73 rationales now point to it. REQ-AF-01: rationale now cites the 4 kg limit at BNEMAC, the primary test site. REQ-AF-02: wingspan limit reduced from 3.0 m to 2.0 m and no longer a stakeholder constraint |
 | 1.9 | 2026-12-21 | Section 2: the drivers for a custom airframe now include demonstrating that the society can design, build and fly its own airframe, and lower repair cost from a modular design the society makes itself |
 | 1.10 | 2026-12-21 | Added REQ-AF-19: the primary structure is made of separable modules, each replaceable by a newly made one within a TBD fitting time, backing the repair-cost driver in Section 2. Serviceability open item extended |
+| 1.11 | 2026-12-21 | Deleted REQ-AF-12 (reserved mass and volume for future equipment): too vague to design or verify against. Renumbered: REQ-AF-13 -> 12, 14 -> 13, 15 -> 14, 16 -> 15, 17 -> 16, 18 -> 17, 19 -> 18 |
