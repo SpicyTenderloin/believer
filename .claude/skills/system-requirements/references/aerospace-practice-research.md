@@ -1,5 +1,7 @@
 # Borrow aerospace's documentation core, not its ceremony
 
+> **QUTAS tailoring note.** This is the research record behind the `system-requirements` and `test-report` skills. Where it recommends something the team has decided against, `AI-context/requirements-format.md` and `AI-context/test-report-format.md` win. Decided so far: requirement IDs are renumbered when a requirement is deleted, not reserved; verification status lives in each SRD's Verification Status table, not a separate generated matrix.
+
 NASA, ESA/ECSS, the US DoD, ISO/IEC/IEEE 29148, INCOSE and the flight-test and accident-investigation communities lay their documents out differently, but they share one core. **A requirement is a uniquely numbered, singular "shall" statement with a measurable value and tolerance. It carries a rationale, a trace to its parent, and a verification method chosen when the requirement is written.** **A test report is evidence that points back to those IDs.** It records exactly what was tested, in what configuration and with which calibrated instruments. It states pass/fail criteria that were fixed before the test, logs deviations from the plan (or says "none"), keeps anomalies separate from failures, and gives a verdict for each requirement that updates a verification matrix. Flight testing and investigation add three things:
 
 - incremental build-up, with a hazard analysis and termination criteria;
@@ -279,14 +281,14 @@ Recommended Markdown form: one `#### REQ-XXX-nn – short title` block per requi
 
 | Field | Required? | Allowed values / format | Basis |
 |---|---|---|---|
-| ID | Required | `REQ-<SUB>-nn`; never reused or renumbered; retired IDs stay with status Deleted | P (SSS §3; ECSS 8.2.6; NASA C.4) |
+| ID | Required | `REQ-<SUB>-nn`; never reused or renumbered; retired IDs stay with status Deleted. **Not adopted by QUTAS:** deleting a requirement renumbers the rest of its group (`AI-context/requirements-format.md`) | P (SSS §3; ECSS 8.2.6; NASA C.4) |
 | Statement | Required | One "shall", EARS pattern, value + units + tolerance or limit direction + conditions | P (EARS; NASA C.2; ECSS 8.2.10) |
 | Type | Required | Functional / Performance / Interface / Environmental / Physical / Safety / Operational / Regulatory / Design constraint | P (ECSS §6; INCOSE R29, S) |
 | Rationale | Required | Why; source or derivation; assumptions (ASM-nn); ConOps link; why any prescribed design. Never contains "shall" | P (NASA 4.2; FAA REMH TOC) |
 | Parent / Source | Required | Parent REQ ID, stakeholder need, regulation, hazard ID, or `Derived: <design decision>` | P (NASA 6.2); S (ARP4754A derived) |
 | Verification method | Required | I / A / D / T (primary), optional secondary | P (NASA 5.3; SSS §4) |
 | Success criterion | Required | Pass/fail condition written now; if none can be written, the requirement is not verifiable yet | P (NASA App. C, App. D) |
-| Status | Required | Draft / Baselined / Deleted (verification status lives in VCRM) | I (from NASA matrix separation) |
+| Status | Required | Draft / Baselined / Deleted (verification status lives in VCRM). **Not adopted by QUTAS:** status is per document, and verification status is the SRD's Verification Status table | I (from NASA matrix separation) |
 | Owner | Optional (default: SRD author) | Name or subteam | P (NASA Table 4.2-2; ECSS 8.2.2) |
 | Verification level | Optional | Component / Subsystem / Aircraft | P (NASA Table 4.2-2) |
 | Life-profile tag | Optional | LP-xx IDs from §2 | P (ECSS <5>) |
@@ -440,7 +442,7 @@ NASA's own tailoring guidance licenses this cut. Small projects can describe pla
 
 | Keep (cheap, high value) | Tailor down | Drop |
 |---|---|---|
-| Unique, never-reused IDs; retired IDs marked Deleted | ECSS 12-type taxonomy → about 8 type values in one column | DAL/IDAL assignment, FHA/PSSA formalism |
+| Unique IDs (**QUTAS tailoring:** renumbered on deletion rather than never reused) | ECSS 12-type taxonomy → about 8 type values in one column | DAL/IDAL assignment, FHA/PSSA formalism |
 | Per-requirement rationale, parent, method and success criterion | TSPE + TPRO → one test card (ECSS permits this for simple tests) | Separate Requirement Justification File; separate validation matrix |
 | Tolerance on every number; measurement conditions | TRR/PTR/TRB boards → 5-minute pre-test checklist (config recorded, instruments checked, criteria and abort limits agreed) and a post-test debrief section | Formal CCB → reviewer approval in a pull request; git history as change log |
 | TBR with owner and due date; open-items register | NCR/NRB → anomaly table in the report plus a repo-level anomaly log | Contract, CDRL, CLIN, CAGE, distribution and security markings |

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-AIRFRAME-001 |
-| **Revision** | 1.7 |
+| **Revision** | 1.8 |
 | **Date** | 2026-12-21 |
 | **Status** | Draft |
 
@@ -31,113 +31,67 @@ Requirements state the capability, performance, operating envelope, or interface
 
 ## 3. Reference Documents
 
-- `README.md` - project purpose and mission
-- `AI-context/project-notes.md` - current Believer airframe manufacturer specs (baseline reference only)
-- `docs/engineering/ICD.md` - current avionics interfaces, for the avionics suite carried over (Section 3a)
-- `docs/engineering/requirements/power-distribution-board-requirements.md` - custom PDB, expected to carry over onto the new airframe
-- `docs/engineering/requirements/launch-dolly-requirements.md` - existing ground-roll launch cart for the current Believer airframe. The new airframe takes off and lands under its own power without it (REQ-AF-50); the dolly remains specific to the current Believer
-- `docs/engineering/requirements/underslung-camera-mount-requirements.md` - existing modular camera-interface philosophy (fixed female base, swappable male carrier), retained as design guidance rather than a prescribed airframe solution
-- `docs/engineering/test-reports/2026-10-11-maiden-flight.md` - current Believer stall speeds and power-on roll behaviour (Section 3d, REQ-AF-74, REQ-AF-75)
-- `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md` - roll stick needed at full throttle (REQ-AF-75)
-- `docs/engineering/test-reports/2026-09-26-bench-simulated-flight-motor-failure.md` - motor failure and melted printed mount (REQ-AF-31, REQ-AF-81)
-- `AI-context/open-items.md`
+| Document | Used for |
+|---|---|
+| `README.md` | Project purpose and mission |
+| `docs/engineering/ICD.md` | Interfaces of the current avionics suite (Section 3a) |
+| `docs/engineering/requirements/power-distribution-board-requirements.md` | Custom PDB (REQ-AF-42) |
+| `docs/engineering/requirements/launch-dolly-requirements.md` | Launch dolly for the current Believer only; not used by this airframe (REQ-AF-50) |
+| `docs/engineering/requirements/underslung-camera-mount-requirements.md` | Modular camera interface (fixed base, swappable carrier), as design guidance (REQ-AF-64) |
+| `docs/engineering/test-reports/2026-10-11-maiden-flight.md` | Current Believer stall speed and power-on roll (Section 3d, REQ-AF-74, REQ-AF-75) |
+| `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md` | Roll stick needed at full throttle (REQ-AF-75) |
+| `docs/engineering/test-reports/2026-09-26-bench-simulated-flight-motor-failure.md` | Motor failure and melted printed mount (REQ-AF-31, REQ-AF-81) |
+| `AI-context/project-notes.md` | Current Believer manufacturer specs, context only |
 
 ## 3a. Current Avionics Suite (Reference Only)
 
-These items are the aircraft's current avionics suite. They are configured, tested and documented in `docs/engineering/ICD.md`, and the project intends to carry them over to the new airframe where possible. REQ-AF-18 requires the airframe to accommodate them. An item is replaced only if the new airframe's sizing or layout cannot accommodate it, and the reason is recorded.
+To be carried over where possible (REQ-AF-18). An item is replaced only if the new airframe cannot accommodate it, with the reason recorded.
 
 | Component | Role | ICD |
 |---|---|---|
 | Holybro Pixhawk 6X | Flight controller | - |
 | SparkFun GPS-RTK-SMA Breakout (u-blox ZED-F9P) | Primary GPS, RTK-capable | INT-05 |
 | u-blox M8N GPS module | Secondary GPS | INT-06 |
-| Radiomaster DBR4 | RC receiver (ExpressLRS dual-band, from the ground-side Radiomaster GX12) | INT-03, INT-08 |
+| Radiomaster DBR4 | RC receiver (ExpressLRS, from the ground-side GX12) | INT-03, INT-08 |
 | RFD900x | Long-range telemetry modem | INT-04 |
 | MS4525DO | Airspeed sensor | INT-07 |
 
-Power distribution is not part of the carried-over suite: the current Holybro PM03D power module and ZTW 10A UBEC (INT-01) are to be replaced by the custom PDB (REQ-AF-42).
+Not carried over: the PM03D power module and ZTW 10A UBEC (INT-01), which the custom PDB replaces (REQ-AF-42). The current propulsion (T-Motor U5 KV400 with AIR 40A ESCs) and servos (Hitec HS-5125MG, Emax ES3054) are candidates only, depending on the propulsion layout and tail configuration.
 
-Other current components, recorded as candidates only and not covered by REQ-AF-18:
+## 3b. RF/EMI Separation (Reference Only)
 
-| Component | Current role |
+- PX4 and ArduPilot give no numeric minimum separation between the GPS or compass and ESCs, power wiring or motors - only "as far as practical" ([PX4 compass mounting](https://docs.px4.io/main/en/assembly/mount_gps_compass), [ArduPilot magnetic interference](https://ardupilot.org/copter/docs/common-magnetic-interference.html), [ArduPilot cabling](https://ardupilot.org/plane/docs/common-cabling-guide.html)). Magnetic field strength falls with the cube of distance, so modest extra separation helps a lot.
+- Same-band antennas should be at least one wavelength apart, about 12 cm at 2.4 GHz (general RF practice).
+
+The requirements therefore set measured outcomes (REQ-AF-21 to REQ-AF-23, REQ-AF-28, REQ-AF-29) rather than separation distances.
+
+## 3c. Operating Altitude (Reference Only)
+
+The ceiling is 120 m AGL under CASR Part 101 standard operating conditions, which matches the current geofence (`GF_MAX_VER_DIST`). Candidate missions sit at or below it, which gives the 60-100 m operating basis in Section 2:
+
+| Candidate mission | Typical altitude |
 |---|---|
-| T-Motor U5 KV400 + T-Motor AIR 40A ESC | Propulsion (x2) |
-| Hitec HS-5125MG / Emax ES3054 | Control surface servos - contingent on tail configuration (Section 7) |
+| Shark spotting (Westpac Little Ripper) | About 60 m |
+| Vegetation and soil discrimination | 60 m gives the clearest separation; LAI-NDVI correlation peaks at 80-100 m |
+| Row-crop agricultural survey | 80-120 m (3-10 cm ground sample distance) |
 
-## 3b. RF/EMI Separation - Research Findings (Reference Only)
+Sources: [CASA Part 101 guide](https://www.casa.gov.au/sites/default/files/2021-08/part-101-micro-excluded-rpa-operations-plain-english-guide.pdf); [CASA flight approvals](https://www.casa.gov.au/drones/flight-authorisations/flight-approvals-and-permissions); [UTS shark spotting](https://www.uts.edu.au/case-studies/life-saving-technology-australian-beaches); [Agronomy 2025](https://doi.org/10.3390/agronomy15092137); [MDPI Remote Sensing](https://www.mdpi.com/2072-4292/7/10/12793); [Skyebrowse agriculture guide](https://www.skyebrowse.com/news/posts/agriculture-field-analytics).
 
-Recorded here as reference data against PX4 and ArduPilot's official documentation - none of it is itself a requirement. It informs REQ-AF-21 to REQ-AF-23, REQ-AF-28 and REQ-AF-29.
+## 3d. Airspeed Basis (Reference Only)
 
-- **No fixed numeric minimum separation distance exists in official PX4 or ArduPilot documentation.** Both projects' guidance for GPS/compass placement relative to ESCs, power wiring, motors, and other RF/EMI sources is qualitative only - "mount as far away from motor/ESC power lines and other sources of EMI as possible" (PX4, [Mounting a Compass (or GNSS/Compass)](https://docs.px4.io/main/en/assembly/mount_gps_compass)) and "use a mast up and away from magnetic sources" / "keep wires between the PDB, ESCs and battery as short as possible" (ArduPilot, [Magnetic Interference](https://ardupilot.org/copter/docs/common-magnetic-interference.html)). Neither document gives a target distance in mm/cm/inches. ArduPilot's [Cable Design Guidelines](https://ardupilot.org/plane/docs/common-cabling-guide.html) similarly say to "separate UART cables from high-power wires and sensitive sensors" without a number.
-- **Physical basis for "as far as possible"**: ArduPilot's documentation notes magnetic field strength falls off with the cube of distance from the source - so even a modest increase in separation gives a disproportionately large reduction in interference. This is the underlying reason the official guidance is "maximise practical separation" rather than a fixed minimum: past a certain point the returns diminish sharply, but there's no single distance at which interference becomes "safe."
-- **Antenna-to-antenna separation** is a different, better-quantified problem, governed by general RF antenna design practice rather than UAV-specific documentation: same-band antennas benefit from at least one wavelength of separation for good diversity/pattern independence - roughly 12cm at 2.4GHz. This is a general RF engineering principle, not a PX4/ArduPilot-specific figure.
-- A third-party FPV build guide (not an official PX4/ArduPilot source) cites 15mm of physical separation between signal and power wiring as reducing coupled noise by roughly 90% - included here for context, but treated as a lower-confidence, non-authoritative figure rather than a design target.
+The cruise and top-speed targets come from comparable survey UAS, not from the current Believer.
 
-**Practical implication for this airframe**: design to the qualitative principle (maximum practical separation between the FC/compass/GPS and every RF/EMI-emitting component), rather than trying to hit a specific number - there isn't an authoritative one to hit. The one place a real number applies is antenna-to-antenna spacing on the same band (~12cm at 2.4GHz). The requirements therefore state the outcomes to be measured (resets, link quality, GNSS fix, heading error) rather than separation distances.
-
-Sources:
-- [Mounting a Compass (or GNSS/Compass) - PX4 Guide](https://docs.px4.io/main/en/assembly/mount_gps_compass)
-- [Magnetic Interference - ArduPilot Copter documentation](https://ardupilot.org/copter/docs/common-magnetic-interference.html)
-- [Cable Design Guidelines - ArduPilot Plane documentation](https://ardupilot.org/plane/docs/common-cabling-guide.html)
-
-## 3c. Operating Altitude - Research Findings (Reference Only)
-
-Recorded here as reference data supporting the operating design basis in Section 2. A specific mission has not yet been selected for this project; the three mission types below are candidate remote-sensing applications used to bound a sensible altitude range, not a confirmed mission set.
-
-**Regulatory maximum:**
-- Under CASR Part 101 standard operating conditions, RPA must not be flown higher than 120m (400ft) AGL; exceeding this requires a specific CASA approval, which is out of scope for this airframe's baseline design. This matches the project's current PX4 geofence configuration (`GF_MAX_VER_DIST`, `docs/operations/backups/Pixhawk Parameter Backup/parameter-change-log.md`).
-
-**Typical altitude for candidate remote-sensing mission types:**
-- **Shark spotting**: the Westpac Little Ripper/SharkSpotter program (developed with UTS, operated by Surf Life Saving NSW) flies its detection drones at approximately 60m above sea level, sufficient to visually detect sharks to around 2m water depth.
-- **Ecosystem/vegetation monitoring**: published UAV remote-sensing research found the clearest spectral separation between vegetation and bare soil at 60m AGL (M-statistic 2.74), degrading noticeably by 80m and 100m AGL (1.86 and 1.55 respectively); Leaf Area Index correlation with NDVI peaked in the 80-100m AGL range in a separate study.
-- **Agricultural observation**: typical precision-agriculture UAV surveys for row crops fly at 80-120m AGL (3-10cm ground sample distance); orchard/vineyard surveys fly higher, 120-150m AGL, to clear canopy height. A mid-altitude band of roughly 120-160m AGL is cited as a general accuracy/coverage balance point for broader-area agricultural surveys, though this exceeds the CASA ceiling above.
-
-**Synthesis**: these three candidate mission types don't share one ideal altitude. Shark spotting and fine vegetation/soil discrimination favour the lower end (~60m AGL); broader agricultural or ecosystem-area coverage favours the upper end (~100m AGL, and would prefer more if the regulatory ceiling didn't cap it). All of this sits comfortably at or below the 120m regulatory limit, so the mission itself, not the regulation, sets the more restrictive altitude in most cases.
-
-Sources:
-- [Flight approvals and permissions - Civil Aviation Safety Authority](https://www.casa.gov.au/drones/flight-authorisations/flight-approvals-and-permissions)
-- [Part 101 - Micro and Excluded RPA Operations, Plain English Guide - CASA](https://www.casa.gov.au/sites/default/files/2021-08/part-101-micro-excluded-rpa-operations-plain-english-guide.pdf)
-- [Westpac Little Ripper takes shark patrol to the skies - Particle (Scitech)](https://particle.scitech.org.au/science-society/westpac-little-ripper-takes-shark-patrol-to-the-skies/)
-- [Life-saving technology for Australian beaches - University of Technology Sydney](https://www.uts.edu.au/case-studies/life-saving-technology-australian-beaches)
-- Quantifying the Effects of UAV Flight Altitude on the Multispectral Monitoring Accuracy of Soil Moisture and Maize Phenotypic Parameters, *Agronomy* (2025), [doi.org/10.3390/agronomy15092137](https://doi.org/10.3390/agronomy15092137)
-- [Assessing Optimal Flight Parameters for Generating Accurate Multispectral Orthomosaicks by UAV to Support Site-Specific Crop Management - MDPI Remote Sensing](https://www.mdpi.com/2072-4292/7/10/12793)
-- [Agriculture Drone Mapping & Field Analytics Guide - Skyebrowse](https://www.skyebrowse.com/news/posts/agriculture-field-analytics)
-
-## 3d. Airspeed - Reference Data Only (Not a Design Basis)
-
-The current Believer's airspeed figures are recorded below purely for order-of-magnitude context. **They are not used to derive REQ-AF-72, REQ-AF-73 or REQ-AF-74.** The Believer is a different, smaller commercial airframe not designed around this project's mission, and its configured parameters reflect that airframe's own wing loading and drag - not this project's mission needs. Cruise and top speed for the new airframe come from the mission-based trade study in Section 3e.
-
-| Source | Speed | Notes |
-|---|---|---|
-| Current Believer `FW_AIRSPD_TRIM` (as configured) | 20 m/s | Context only |
-| Current Believer `FW_AIRSPD_MAX` | 28 m/s | Context only |
-| Original airframe manufacturer's recommended cruise speed | 20 m/s | Published spec (en.makeflyeasy.com, `AI-context/project-notes.md`) - context only |
-| Current Believer measured stall speed | 8.15 to 9.95 m/s indicated | Three stall breaks at 4.0 kg on the maiden flight (`docs/engineering/test-reports/2026-10-11-maiden-flight.md`) - context only |
-
-## 3e. Design Cruise Speed - Trade Study
-
-This trade study sets the provisional values in REQ-AF-72 and REQ-AF-73. It does not use the current Believer as a reference (Section 3d); instead it benchmarks against comparable mission-class aircraft and cross-checks against sensor physics.
-
-**Mission-class benchmarking.** Rather than an area-coverage-rate target or wind dataset that this project doesn't yet have, the most defensible near-term basis is published performance data from existing small fixed-wing survey/mapping UAS - aircraft actually built for this mission type, which is the right reference class per the design philosophy in Section 2 (unlike the Believer, an unrelated general-purpose hobby platform):
-
-| Aircraft | MTOW | Wingspan | Cruise speed | Notes |
+| Aircraft | MTOW | Span | Speeds | Notes |
 |---|---|---|---|---|
-| Quantum Systems Trinity F90+ | 5.0 kg | 2.394 m | 17 m/s (optimal) | Closest match to this project's mass/wingspan targets (REQ-AF-01/02); wind tolerance in cruise flight rated to 12 m/s |
-| WingtraOne | ~4.5 kg (VTOL, larger class) | - | 16 m/s (operational cruise) | VTOL hybrid, less directly comparable, but converges on the same speed |
-| senseFly eBee X | 1.6 kg | 1.16 m | 11-30 m/s (wide range, smaller/lighter airframe) | Smaller aircraft, cruises toward the low end of its range for survey work |
+| Quantum Systems Trinity F90+ | 5.0 kg | 2.39 m | 17 m/s optimal cruise | Closest class match; rated for 12 m/s wind in cruise |
+| WingtraOne | About 4.5 kg | - | 16 m/s cruise | VTOL hybrid, less comparable |
+| senseFly eBee X | 1.6 kg | 1.16 m | 11-30 m/s | Smaller class |
+| Current Believer (context only) | 5.5 kg, flown at 4.0 kg | 1.96 m | `FW_AIRSPD_TRIM` 20 m/s, `FW_AIRSPD_MAX` 28 m/s | Measured stall 8.15 to 9.95 m/s indicated at 4.0 kg |
 
-The Trinity F90+ is the strongest comparison - it sits almost exactly in this project's target mass/wingspan class (REQ-AF-01: ≤4kg vs. its 5.0kg; REQ-AF-02: ≤3m vs. its 2.394m) and is a purpose-built mapping UAS, not a repurposed hobby airframe. Its 17 m/s optimal cruise, corroborated by WingtraOne's 16 m/s operational cruise on a different design, gives a **design cruise speed target of approximately 16 m/s** with reasonable confidence for this aircraft class.
+- **Cruise, 16 m/s (REQ-AF-72):** the Trinity F90+ and WingtraOne converge on 16-17 m/s. Motion blur does not limit it: with the IMX335 as a stand-in sensor, 16 m/s at a 1/500 s exposure gives 3.2 cm of blur, under one pixel at 60 m AGL (3.3 cm ground sample distance).
+- **Top speed, 25 m/s (REQ-AF-73):** about 9 m/s above cruise, a margin similar to the Trinity's 12 m/s wind rating at 17 m/s. Not yet checked against wind data for the flying sites (Section 7).
 
-**Motion-blur cross-check.** Using the IMX335 (the one candidate camera already on file, `AI-context/project-notes.md` - illustrative only, since the camera payload is not yet selected, Section 7) as a stand-in sensor: pixel pitch ≈2.0µm, focal length 3.65mm. Ground sample distance (GSD) at altitude *h* is approximately `GSD = (pixel_pitch / focal_length) x h`, giving ≈3.3cm/pixel at 60m AGL and ≈5.5cm/pixel at 100m AGL (the Section 2 operating design basis). Motion blur distance is `groundspeed x exposure_time`; at 16 m/s cruise and a 1/500s exposure (a normal daylight shutter speed for outdoor UAV imaging), blur is ≈3.2cm - under one pixel of GSD at 60m AGL, and a fraction of a pixel at 100m AGL. Even at a slower 1/250s exposure, blur stays around 2 pixels, generally acceptable for visual detection tasks (though tighter for precision mapping/orthomosaic stitching). **Conclusion: 16 m/s is not motion-blur-limited** for any reasonable daylight shutter speed at the target altitude band - the mission-class benchmark and the sensor physics agree.
-
-**Wind penetration.** The Trinity F90+ is independently rated for 12 m/s of wind tolerance in cruise flight at its 17 m/s cruise speed - i.e. it can make useful headway even when the wind is more than two-thirds of its cruise speed. Applying a similar margin to this project's ~16 m/s cruise target suggests a top speed on the order of 25 m/s (giving roughly 9 m/s of margin above cruise, comparable to Trinity's demonstrated performance with some added safety margin). This is a reasonable provisional target, but - unlike the cruise speed benchmark above - it has not been validated against actual wind conditions at this project's specific operating/flying sites, which remains a genuine gap (Section 7).
-
-Sources:
-- [senseFly eBee X - Drone Nerds Enterprise](https://enterprise.dronenerds.com/commercial-drone-platforms/sensefly-ebee-x/)
-- [eBee X mapping drone - AgEagle Aerial Systems](https://www.sensefly.com/drones/ebee-x/)
-- [WingtraOne Technical Specifications - Wingtra](https://wingtra.com/wp-content/uploads/Wingtra-Technical-Specifications.pdf)
-- [Trinity F90+ eVTOL Fixed-Wing Mapping UAS - Quantum Systems technical datasheet](https://bdc.geospatial.d3e.fr/uploads/Fiche_technique_Quantum_Systems_Trinity_F90_52a4b763ad.pdf)
-- [Quantum Systems Trinity F90+ - Synergy Positioning](https://www.synergypositioning.co.nz/products/gnss-equipment/led/quantum-systems-trinity-f90-plus)
+Sources: [Trinity F90+ datasheet](https://bdc.geospatial.d3e.fr/uploads/Fiche_technique_Quantum_Systems_Trinity_F90_52a4b763ad.pdf); [Trinity F90+, Synergy Positioning](https://www.synergypositioning.co.nz/products/gnss-equipment/led/quantum-systems-trinity-f90-plus); [WingtraOne specifications](https://wingtra.com/wp-content/uploads/Wingtra-Technical-Specifications.pdf); [eBee X](https://www.sensefly.com/drones/ebee-x/).
 
 ## 4. Requirements
 
@@ -147,8 +101,8 @@ The **reference mission configuration** used throughout is the aircraft with its
 
 | ID | Requirement | Rationale | Verification |
 |---|---|---|---|
-| REQ-AF-01 | In the reference mission configuration, the fully assembled, ready-to-fly aircraft shall weigh no more than 4.0 kg. | Mass sets wing loading, stall speed, field length and endurance. 4 kg leaves a wide margin below 7 kg, above which the MAAA heavy-model permit applies. Source: project mass target. | I - weighed in the reference mission configuration |
-| REQ-AF-02 | **Stakeholder constraint.** The assembled wingspan shall not exceed 3.0 m. | Bounds transport, storage and handling. Source: stakeholder constraint. | I - measured tip to tip, assembled |
+| REQ-AF-01 | In the reference mission configuration, the fully assembled, ready-to-fly aircraft shall weigh no more than 4.0 kg. | BNEMAC, the primary test site, accepts aircraft up to 4 kg, so a heavier aircraft could not be flown there. Mass also sets wing loading, stall speed, field length and endurance. The 7 kg MAAA heavy-model threshold is further above. Source: flying-site limit (BNEMAC). | I - weighed in the reference mission configuration |
+| REQ-AF-02 | The assembled wingspan shall not exceed 2.0 m. | Sets the size class for transport (REQ-AF-90), storage and handling. Source: project size target. | I - measured tip to tip, assembled |
 
 ### 4.2 Structure, Accessibility and Modularity
 
@@ -224,8 +178,8 @@ The **reference mission configuration** used throughout is the aircraft with its
 |---|---|---|---|
 | REQ-AF-70 | In steady level flight at 16 m/s (TBD) at the reference mission mass, the electrical power drawn by the propulsion shall not exceed TBD W. | Cruise power is the efficiency target that the 30-minute endurance (REQ-AF-71) depends on. The value comes from the mission energy budget (Section 7). Source: Derived from REQ-AF-71. | T - logged power over a level cruise leg flown in both directions |
 | REQ-AF-71 | On the reference mission profile, in the reference mission configuration, the aircraft shall stay airborne for at least 30 minutes and land with at least TBD% of battery capacity remaining. | Endurance is the mission priority (Section 2). Source: project endurance target. | T - timed flight on the reference profile |
-| REQ-AF-72 | At the reference mission mass, the aircraft shall sustain steady level flight at 16 m/s (TBD). | Design cruise speed from the trade study in Section 3e. Source: Derived (Section 3e). | T - level cruise leg |
-| REQ-AF-73 | At the reference mission mass, in level flight at full throttle, the aircraft shall reach at least 25 m/s (TBD). | Wind penetration margin above cruise (Section 3e). Source: Derived (Section 3e). | T - level run at full throttle, flown in both directions |
+| REQ-AF-72 | At the reference mission mass, the aircraft shall sustain steady level flight at 16 m/s (TBD). | Design cruise speed from comparable survey UAS (Section 3d). Source: Derived (Section 3d). | T - level cruise leg |
+| REQ-AF-73 | At the reference mission mass, in level flight at full throttle, the aircraft shall reach at least 25 m/s (TBD). | Wind penetration margin above cruise (Section 3d). Source: Derived (Section 3d). | T - level run at full throttle, flown in both directions |
 | REQ-AF-74 | At the reference mission mass, the stall speed shall not exceed TBD m/s. | The stall speed sets the take-off and landing distances (REQ-AF-53, REQ-AF-54) and the margin at lift-off. Source: Derived from REQ-AF-53 and REQ-AF-54. | A, then T - three stall breaks, wings level, throttle at idle |
 | REQ-AF-75 | At full throttle, at any airspeed from 1.3 times the REQ-AF-74 stall speed to the REQ-AF-73 top speed, the aircraft shall hold wings level with no more than TBD% roll stick. | The current Believer rolls left with power: in the full-throttle climb on 2026-12-13 it needed 42% right stick on average before the aircraft crashed. Source: Derived (test experience). | T - ULog roll stick and attitude in a full-throttle climb and level run |
 
@@ -350,3 +304,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 1.5 | 2026-12-15 | Added REQ-AF-53 per Julian: the aircraft shall have landing gear, ideally retractable but not as a strict requirement. Reworded REQ-AF-50 to refer to it. Added a landing gear open item, including wheel steering for automatic takeoff. REQ-AF-52 is not reused, as it was the catapult interface removed in Rev 1.4 |
 | 1.6 | 2026-12-19 | Converted to the house format (`AI-context/requirements-format.md`): each requirement now has a rationale, a verification method and a pass criterion; added Verification Status (Section 5) and Requirements Not Yet Written (Section 6); Open Items and Revision History are now Sections 7 and 8. Section 3a renamed Current Avionics Suite, updated to the fitted equipment (ZED-F9P primary GPS, M8N secondary), with propulsion (now the U5 KV400) and servos listed separately as candidates; added REQ-AF-18, the airframe accommodates the current avionics suite. Section 3d updated to the current parameters (20 and 28 m/s) and the measured stall speed. REQ-AF-01 deleted (now the design priority in Section 2); REQ-AF-44 merged into REQ-AF-40; deleted IDs REQ-AF-30, 31, 52, 72 and 74 shown as rows. Split REQ-AF-21, 22, 32, 50, 60 and 62, adding REQ-AF-28, 29, 34, 54, 55, 63 and 64. Rewrote REQ-AF-10, 12, 20, 23 to 27, 40, 41, 43, 51, 53, 70, 71, 73 and 75 with measurable values, many still TBD. Added structural loads (REQ-AF-16, 17), one-motor-out handling (REQ-AF-33), the hard-landing case (REQ-AF-56), crosswind (REQ-AF-57), stall speed (REQ-AF-76), roll trim at full throttle (REQ-AF-77) and the Environmental group (REQ-AF-80 to 82). Closed the regulatory weight-class open item: REQ-AF-02's 4 kg is well below the 7 kg heavy-model threshold |
 | 1.7 | 2026-12-21 | Deleted requirements no longer keep placeholder rows: the rows for the IDs deleted in earlier revisions (REQ-AF-01, 30, 31, 44, 52, 72 and 74) are removed and each group renumbered to close the gaps. Mapping: REQ-AF-02 -> 01, 03 -> 02, 32 -> 30, 33 -> 31, 34 -> 32, 53 -> 52, 54 -> 53, 55 -> 54, 56 -> 55, 57 -> 56, 73 -> 72, 75 -> 73, 76 -> 74, 77 -> 75. Cross-references updated throughout. Earlier Revision History rows keep the numbers they were written with |
+| 1.8 | 2026-12-21 | Section 3 condensed: Reference Documents as a table; 3a to 3c cut to the figures the requirements use, with their sources; the airspeed reference data and cruise-speed trade study merged into Section 3d (Airspeed Basis), and the REQ-AF-72 and REQ-AF-73 rationales now point to it. REQ-AF-01: rationale now cites the 4 kg limit at BNEMAC, the primary test site. REQ-AF-02: wingspan limit reduced from 3.0 m to 2.0 m and no longer a stakeholder constraint |

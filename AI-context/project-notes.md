@@ -730,4 +730,14 @@ Julian confirmed on 2026-12-14 that he was the pilot, that the other attendees w
 **Film every test (2026-12-15).** Julian decided that all future tests, big or small, need to be filmed, because the lack of video left the jolt unresolved. Added to the flight manual, Section 8.
 - Landing gear for the custom airframe is a requirement, per Julian. Retraction is only a preference.
 
+## Requirement IDs Renumbered on Deletion - 2026-12-21
+
+Julian decided that deleted requirement IDs are not reserved: when a requirement is deleted, the rest of its group moves up to close the gap, and every reference is updated in the same commit. Large programmes (NASA, ECSS, DoD) never reuse an ID because many documents, contracts and tools cite requirements, so a reused number can silently point at the wrong thing. This project is small enough that finding and updating every reference is cheap, and gap-free tables are easier to read. The risk that remains is in commit messages and older CHANGELOG entries, which keep the old numbers; each SRD's Revision History row records the old-to-new mapping. First applied to the custom airframe SRD, rev 1.7.
+
+## Custom Airframe Mass and Span Limits - 2026-12-21
+
+- BNEMAC, the primary test site, accepts aircraft up to 4 kg (Julian). This, not the regulations, is why the custom airframe's ready-to-fly mass is capped at 4.0 kg (REQ-AF-01).
+- Julian reduced the custom airframe's wingspan limit from 3.0 m to 2.0 m (REQ-AF-02), and it is no longer a stakeholder constraint.
+- Julian asked for SRD reference sections to be kept succinct. The custom airframe SRD's Section 3 was condensed in rev 1.8, and the rule added to `requirements-format.md`.
+
 See [open-items.md](open-items.md) for what's still missing.

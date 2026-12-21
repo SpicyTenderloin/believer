@@ -25,6 +25,7 @@ The job is a requirement set that a test or analysis can close. Every requiremen
 | Add or change a few requirements | Edit | Change only those rows. Bump the revision and name the IDs in the Revision History |
 | "Review", "check", "tighten" an SRD | Review | Report findings first (table below). Edit only when asked |
 | Bring an older SRD to the current format | Upgrade | Convert the whole document in one revision: four-column tables, Verification Status, renumbered sections with fixed cross-references |
+| Remove a requirement | Delete | Remove the row and renumber the rest of its group, per *Requirement IDs* below |
 
 Older SRDs (written before `requirements-format.md`) use two-column tables. When an edit lands in one of those, ask once whether to upgrade the whole document in this revision. If not, keep its format for now but still apply the wording rules.
 
@@ -48,6 +49,21 @@ Older SRDs (written before `requirements-format.md`) use two-column tables. When
 
 Show the user each new or changed requirement as its full table row, so the rationale and criterion get reviewed together with the wording.
 
+## Requirement IDs
+
+IDs are numbered in blocks of ten per group (4.1 uses 01-09, 4.2 uses 10-19 ...). A new requirement takes the next free number at the end of its group.
+
+**Deleting renumbers.** QUTAS does not reserve deleted IDs. The research behind this skill (`aerospace-practice-research.md`) recommends never reusing an ID, which is standard on large programmes where many documents, contracts and tools cite requirements. This project is small enough that updating every reference is cheap, so the team chose gap-free numbering instead. Do not reintroduce *Deleted.* placeholder rows or a retired-ID list.
+
+To delete a requirement:
+
+1. Remove its row from the requirement table and from Verification Status.
+2. Move every later requirement in the same group up one number. Other groups keep their numbers.
+3. Write the old-to-new mapping down before editing, for example `REQ-AF-53 -> 52, 54 -> 53`. Apply it in a single pass (a script that looks each ID up in the mapping), not as a chain of find-and-replace edits: replacing 53 with 52 and then 54 with 53 one at a time turns some references into the wrong number.
+4. Update every reference to a moved ID across the repo: `grep -rn "REQ-<SUB>-" --include=*.md` over `docs/`, `AI-context/` and `.claude/`. That covers the SRD's own text, other SRDs, test reports and their verdict tables, test plans, the build checklist, open items and project notes. Leave earlier Revision History rows and CHANGELOG entries as written: they describe the document as it was then.
+5. Add a Revision History row naming the deleted ID, the reason, and the full mapping.
+6. Bump the revision of every other SRD whose text changed, with its own Revision History row.
+
 ## Check the set
 
 After the individual rows, check the whole document (set checks in `references/checklist.md`): every phase in the ConOps is covered, no two requirements conflict or duplicate, each parent requirement allocated to this subsystem has a child here, mass-affecting items respect the 7 kg MAAA heavy-model limit, and every `TBD` has an Open Items line.
@@ -66,7 +82,7 @@ Order the problems: cannot be verified, compound, missing value or tolerance, mi
 In the same commit (commit and push are standing authorities in this repo):
 
 - Header Revision and Date bumped; Revision History row naming the IDs added, changed or deleted.
-- After a deletion, the rest of that group renumbered to close the gap, the old-to-new mapping in the Revision History row, and every reference to a moved ID updated across the repo (`grep -rn "REQ-<SUB>-" --include=*.md`), except earlier Revision History rows and CHANGELOG entries.
+- After a deletion, the steps in *Requirement IDs* done in full: group renumbered, mapping recorded, every reference updated.
 - Verification Status: a row for each new requirement (`Open`); a changed requirement that had passed goes back to `Open` unless the evidence still covers its new wording.
 - Section 7 Open Items and `AI-context/open-items.md` updated for every new or closed `TBD`.
 - `AI-context/project-notes.md` for why a number or decision was chosen (provenance stays out of `docs/`).
@@ -75,8 +91,10 @@ In the same commit (commit and push are standing authorities in this repo):
 ## Do not
 
 - Put "shall" in Reference Only sections, the ConOps or a rationale.
+- Let Reference Only sections grow into research write-ups. Keep the figures the requirements use, in a table, with one or two lines of conclusion and the sources; move anything longer to `docs/engineering/analysis/` and link it.
 - Write operator actions as requirements ("the pilot shall ..."): they go in `docs/operations/manual.md`.
-- Renumber anything except to close a gap left by a deletion, or leave a moved ID's old references behind.
+- Keep *Deleted.* placeholder rows, or renumber for any reason other than closing a gap left by a deletion.
+- Leave a reference to a moved ID pointing at its old number.
 - Narrate provenance in the SRD ("per user confirmation", "was previously X"); the Revision History and `AI-context/` carry it.
 - Use em-dashes. Use " - ".
 

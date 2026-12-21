@@ -57,7 +57,7 @@ How to write a system requirements document (SRD) under `docs/engineering/requir
 | 1. Scope | Yes | What the item is, what is excluded, and where it sits among the other SRDs and the ICD |
 | 2. Purpose and Concept of Operations | Yes | The need, how the item is used, and the phases it must survive (storage, transport, field assembly, ground roll or launch, flight, landing, maintenance) as relevant. Operator actions belong here or in `docs/operations/manual.md`, not in requirements |
 | 3. Reference Documents | Yes | Repo paths of the documents the SRD depends on |
-| 3a, 3b ... (Reference Only) | When needed | Data, measurements, trade studies and decided concepts the requirements draw on. Nothing in these sections is a requirement and none contains "shall" |
+| 3a, 3b ... (Reference Only) | When needed | Data, measurements, trade studies and decided concepts the requirements draw on. Nothing in these sections is a requirement and none contains "shall". Keep them short: a table of the figures the requirements use, a line or two on what follows from them, and the sources. A longer study goes in `docs/engineering/analysis/` and is linked |
 | 4. Requirements | Yes | Grouped by type, one table per group. Usual order: Functional, Performance, Physical and Structural, Electrical, Environmental, Interface, Safety, Maintainability and Operations, Regulatory. Use the groups the item needs. A group kept for completeness with nothing in it says "None." |
 | 5. Verification Status | Yes, once any requirement has been verified | One row per requirement: how far it has been shown to be met, and the evidence. See below |
 | 6. Requirements Not Yet Written | When needed | Requirements known to be needed but not yet specifiable, with what blocks them |
