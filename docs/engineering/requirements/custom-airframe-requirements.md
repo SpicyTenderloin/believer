@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-AIRFRAME-001 |
-| **Revision** | 1.8 |
+| **Revision** | 1.9 |
 | **Date** | 2026-12-21 |
 | **Status** | Draft |
 
@@ -15,7 +15,11 @@ It does not cover the flight controller software or parameter configuration (`do
 
 ## 2. Purpose and Concept of Operations
 
-The current Believer airframe is a commercial hobby platform not designed around this project's specific avionics fit, mission payload, or maintainability needs. A custom airframe is intended to address several limitations that recur through the project's build history: difficult access to internals for inspection and repair, no standardised way to add future hardware, no quick way to remove the wings for transport or maintenance, avionics packed close enough together to raise RF/EMI risk, dependence on an external launch method and belly landing, and no dedicated, swappable payload camera provision.
+The custom airframe has three drivers:
+
+- **Society capability.** Designing, building and flying its own airframe demonstrates that QUTAS can take an aircraft from concept to flight, rather than integrating avionics into a commercial kit.
+- **Repair cost.** A damaged off-the-shelf airframe is costly to repair or has to be replaced, as the structural damage from the 2026-12-13 launch dolly crash shows (tail separated, nose split, wing roots and nacelles damaged). A modular airframe the society designs and makes itself can be repaired by remaking and replacing only the damaged module, more cheaply and quickly.
+- **Fit to the project.** The current Believer airframe is a commercial hobby platform not designed around this project's avionics fit, mission payload or maintainability needs. Limitations that recur through the build history are difficult access to internals for inspection and repair, no standardised way to add future hardware, no quick way to remove the wings for transport or maintenance, avionics packed close enough together to raise RF/EMI risk, dependence on an external launch method and belly landing, and no dedicated, swappable payload camera provision.
 
 The new airframe is intended as an endurance-focused observation platform for remote sensing applications (`README.md`) - a specific mission has not yet been selected. **Design priority:** safe, controllable flight, endurance, stability and aerodynamic efficiency take priority over manoeuvrability; aerobatic capability is not required.
 
@@ -305,3 +309,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 1.6 | 2026-12-19 | Converted to the house format (`AI-context/requirements-format.md`): each requirement now has a rationale, a verification method and a pass criterion; added Verification Status (Section 5) and Requirements Not Yet Written (Section 6); Open Items and Revision History are now Sections 7 and 8. Section 3a renamed Current Avionics Suite, updated to the fitted equipment (ZED-F9P primary GPS, M8N secondary), with propulsion (now the U5 KV400) and servos listed separately as candidates; added REQ-AF-18, the airframe accommodates the current avionics suite. Section 3d updated to the current parameters (20 and 28 m/s) and the measured stall speed. REQ-AF-01 deleted (now the design priority in Section 2); REQ-AF-44 merged into REQ-AF-40; deleted IDs REQ-AF-30, 31, 52, 72 and 74 shown as rows. Split REQ-AF-21, 22, 32, 50, 60 and 62, adding REQ-AF-28, 29, 34, 54, 55, 63 and 64. Rewrote REQ-AF-10, 12, 20, 23 to 27, 40, 41, 43, 51, 53, 70, 71, 73 and 75 with measurable values, many still TBD. Added structural loads (REQ-AF-16, 17), one-motor-out handling (REQ-AF-33), the hard-landing case (REQ-AF-56), crosswind (REQ-AF-57), stall speed (REQ-AF-76), roll trim at full throttle (REQ-AF-77) and the Environmental group (REQ-AF-80 to 82). Closed the regulatory weight-class open item: REQ-AF-02's 4 kg is well below the 7 kg heavy-model threshold |
 | 1.7 | 2026-12-21 | Deleted requirements no longer keep placeholder rows: the rows for the IDs deleted in earlier revisions (REQ-AF-01, 30, 31, 44, 52, 72 and 74) are removed and each group renumbered to close the gaps. Mapping: REQ-AF-02 -> 01, 03 -> 02, 32 -> 30, 33 -> 31, 34 -> 32, 53 -> 52, 54 -> 53, 55 -> 54, 56 -> 55, 57 -> 56, 73 -> 72, 75 -> 73, 76 -> 74, 77 -> 75. Cross-references updated throughout. Earlier Revision History rows keep the numbers they were written with |
 | 1.8 | 2026-12-21 | Section 3 condensed: Reference Documents as a table; 3a to 3c cut to the figures the requirements use, with their sources; the airspeed reference data and cruise-speed trade study merged into Section 3d (Airspeed Basis), and the REQ-AF-72 and REQ-AF-73 rationales now point to it. REQ-AF-01: rationale now cites the 4 kg limit at BNEMAC, the primary test site. REQ-AF-02: wingspan limit reduced from 3.0 m to 2.0 m and no longer a stakeholder constraint |
+| 1.9 | 2026-12-21 | Section 2: the drivers for a custom airframe now include demonstrating that the society can design, build and fly its own airframe, and lower repair cost from a modular design the society makes itself |
