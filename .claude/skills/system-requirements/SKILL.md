@@ -66,6 +66,7 @@ Order the problems: cannot be verified, compound, missing value or tolerance, mi
 In the same commit (commit and push are standing authorities in this repo):
 
 - Header Revision and Date bumped; Revision History row naming the IDs added, changed or deleted.
+- After a deletion, the rest of that group renumbered to close the gap, the old-to-new mapping in the Revision History row, and every reference to a moved ID updated across the repo (`grep -rn "REQ-<SUB>-" --include=*.md`), except earlier Revision History rows and CHANGELOG entries.
 - Verification Status: a row for each new requirement (`Open`); a changed requirement that had passed goes back to `Open` unless the evidence still covers its new wording.
 - Section 7 Open Items and `AI-context/open-items.md` updated for every new or closed `TBD`.
 - `AI-context/project-notes.md` for why a number or decision was chosen (provenance stays out of `docs/`).
@@ -75,7 +76,7 @@ In the same commit (commit and push are standing authorities in this repo):
 
 - Put "shall" in Reference Only sections, the ConOps or a rationale.
 - Write operator actions as requirements ("the pilot shall ..."): they go in `docs/operations/manual.md`.
-- Renumber or reuse IDs.
+- Renumber anything except to close a gap left by a deletion, or leave a moved ID's old references behind.
 - Narrate provenance in the SRD ("per user confirmation", "was previously X"); the Revision History and `AI-context/` carry it.
 - Use em-dashes. Use " - ".
 

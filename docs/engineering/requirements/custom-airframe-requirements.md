@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-AIRFRAME-001 |
-| **Revision** | 1.6 |
-| **Date** | 2026-12-19 |
+| **Revision** | 1.7 |
+| **Date** | 2026-12-21 |
 | **Status** | Draft |
 
 ## 1. Scope
@@ -37,9 +37,9 @@ Requirements state the capability, performance, operating envelope, or interface
 - `docs/engineering/requirements/power-distribution-board-requirements.md` - custom PDB, expected to carry over onto the new airframe
 - `docs/engineering/requirements/launch-dolly-requirements.md` - existing ground-roll launch cart for the current Believer airframe. The new airframe takes off and lands under its own power without it (REQ-AF-50); the dolly remains specific to the current Believer
 - `docs/engineering/requirements/underslung-camera-mount-requirements.md` - existing modular camera-interface philosophy (fixed female base, swappable male carrier), retained as design guidance rather than a prescribed airframe solution
-- `docs/engineering/test-reports/2026-10-11-maiden-flight.md` - current Believer stall speeds and power-on roll behaviour (Section 3d, REQ-AF-76, REQ-AF-77)
-- `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md` - roll stick needed at full throttle (REQ-AF-77)
-- `docs/engineering/test-reports/2026-09-26-bench-simulated-flight-motor-failure.md` - motor failure and melted printed mount (REQ-AF-33, REQ-AF-81)
+- `docs/engineering/test-reports/2026-10-11-maiden-flight.md` - current Believer stall speeds and power-on roll behaviour (Section 3d, REQ-AF-74, REQ-AF-75)
+- `docs/engineering/test-reports/2026-12-13-launch-dolly-test-and-crash.md` - roll stick needed at full throttle (REQ-AF-75)
+- `docs/engineering/test-reports/2026-09-26-bench-simulated-flight-motor-failure.md` - motor failure and melted printed mount (REQ-AF-31, REQ-AF-81)
 - `AI-context/open-items.md`
 
 ## 3a. Current Avionics Suite (Reference Only)
@@ -105,7 +105,7 @@ Sources:
 
 ## 3d. Airspeed - Reference Data Only (Not a Design Basis)
 
-The current Believer's airspeed figures are recorded below purely for order-of-magnitude context. **They are not used to derive REQ-AF-73, REQ-AF-75 or REQ-AF-76.** The Believer is a different, smaller commercial airframe not designed around this project's mission, and its configured parameters reflect that airframe's own wing loading and drag - not this project's mission needs. Cruise and top speed for the new airframe come from the mission-based trade study in Section 3e.
+The current Believer's airspeed figures are recorded below purely for order-of-magnitude context. **They are not used to derive REQ-AF-72, REQ-AF-73 or REQ-AF-74.** The Believer is a different, smaller commercial airframe not designed around this project's mission, and its configured parameters reflect that airframe's own wing loading and drag - not this project's mission needs. Cruise and top speed for the new airframe come from the mission-based trade study in Section 3e.
 
 | Source | Speed | Notes |
 |---|---|---|
@@ -116,17 +116,17 @@ The current Believer's airspeed figures are recorded below purely for order-of-m
 
 ## 3e. Design Cruise Speed - Trade Study
 
-This trade study sets the provisional values in REQ-AF-73 and REQ-AF-75. It does not use the current Believer as a reference (Section 3d); instead it benchmarks against comparable mission-class aircraft and cross-checks against sensor physics.
+This trade study sets the provisional values in REQ-AF-72 and REQ-AF-73. It does not use the current Believer as a reference (Section 3d); instead it benchmarks against comparable mission-class aircraft and cross-checks against sensor physics.
 
 **Mission-class benchmarking.** Rather than an area-coverage-rate target or wind dataset that this project doesn't yet have, the most defensible near-term basis is published performance data from existing small fixed-wing survey/mapping UAS - aircraft actually built for this mission type, which is the right reference class per the design philosophy in Section 2 (unlike the Believer, an unrelated general-purpose hobby platform):
 
 | Aircraft | MTOW | Wingspan | Cruise speed | Notes |
 |---|---|---|---|---|
-| Quantum Systems Trinity F90+ | 5.0 kg | 2.394 m | 17 m/s (optimal) | Closest match to this project's mass/wingspan targets (REQ-AF-02/03); wind tolerance in cruise flight rated to 12 m/s |
+| Quantum Systems Trinity F90+ | 5.0 kg | 2.394 m | 17 m/s (optimal) | Closest match to this project's mass/wingspan targets (REQ-AF-01/02); wind tolerance in cruise flight rated to 12 m/s |
 | WingtraOne | ~4.5 kg (VTOL, larger class) | - | 16 m/s (operational cruise) | VTOL hybrid, less directly comparable, but converges on the same speed |
 | senseFly eBee X | 1.6 kg | 1.16 m | 11-30 m/s (wide range, smaller/lighter airframe) | Smaller aircraft, cruises toward the low end of its range for survey work |
 
-The Trinity F90+ is the strongest comparison - it sits almost exactly in this project's target mass/wingspan class (REQ-AF-02: ≤4kg vs. its 5.0kg; REQ-AF-03: ≤3m vs. its 2.394m) and is a purpose-built mapping UAS, not a repurposed hobby airframe. Its 17 m/s optimal cruise, corroborated by WingtraOne's 16 m/s operational cruise on a different design, gives a **design cruise speed target of approximately 16 m/s** with reasonable confidence for this aircraft class.
+The Trinity F90+ is the strongest comparison - it sits almost exactly in this project's target mass/wingspan class (REQ-AF-01: ≤4kg vs. its 5.0kg; REQ-AF-02: ≤3m vs. its 2.394m) and is a purpose-built mapping UAS, not a repurposed hobby airframe. Its 17 m/s optimal cruise, corroborated by WingtraOne's 16 m/s operational cruise on a different design, gives a **design cruise speed target of approximately 16 m/s** with reasonable confidence for this aircraft class.
 
 **Motion-blur cross-check.** Using the IMX335 (the one candidate camera already on file, `AI-context/project-notes.md` - illustrative only, since the camera payload is not yet selected, Section 7) as a stand-in sensor: pixel pitch ≈2.0µm, focal length 3.65mm. Ground sample distance (GSD) at altitude *h* is approximately `GSD = (pixel_pitch / focal_length) x h`, giving ≈3.3cm/pixel at 60m AGL and ≈5.5cm/pixel at 100m AGL (the Section 2 operating design basis). Motion blur distance is `groundspeed x exposure_time`; at 16 m/s cruise and a 1/500s exposure (a normal daylight shutter speed for outdoor UAV imaging), blur is ≈3.2cm - under one pixel of GSD at 60m AGL, and a fraction of a pixel at 100m AGL. Even at a slower 1/250s exposure, blur stays around 2 pixels, generally acceptable for visual detection tasks (though tighter for precision mapping/orthomosaic stitching). **Conclusion: 16 m/s is not motion-blur-limited** for any reasonable daylight shutter speed at the target altitude band - the mission-class benchmark and the sensor physics agree.
 
@@ -147,9 +147,8 @@ The **reference mission configuration** used throughout is the aircraft with its
 
 | ID | Requirement | Rationale | Verification |
 |---|---|---|---|
-| REQ-AF-01 | *Deleted.* | - | - |
-| REQ-AF-02 | In the reference mission configuration, the fully assembled, ready-to-fly aircraft shall weigh no more than 4.0 kg. | Mass sets wing loading, stall speed, field length and endurance. 4 kg leaves a wide margin below 7 kg, above which the MAAA heavy-model permit applies. Source: project mass target. | I - weighed in the reference mission configuration |
-| REQ-AF-03 | **Stakeholder constraint.** The assembled wingspan shall not exceed 3.0 m. | Bounds transport, storage and handling. Source: stakeholder constraint. | I - measured tip to tip, assembled |
+| REQ-AF-01 | In the reference mission configuration, the fully assembled, ready-to-fly aircraft shall weigh no more than 4.0 kg. | Mass sets wing loading, stall speed, field length and endurance. 4 kg leaves a wide margin below 7 kg, above which the MAAA heavy-model permit applies. Source: project mass target. | I - weighed in the reference mission configuration |
+| REQ-AF-02 | **Stakeholder constraint.** The assembled wingspan shall not exceed 3.0 m. | Bounds transport, storage and handling. Source: stakeholder constraint. | I - measured tip to tip, assembled |
 
 ### 4.2 Structure, Accessibility and Modularity
 
@@ -161,7 +160,7 @@ The **reference mission configuration** used throughout is the aircraft with its
 | REQ-AF-13 | **Stakeholder constraint.** Each wing shall be removable and refittable without tools, within the assembly time of REQ-AF-91. | Quick wing removal for transport and maintenance (Section 2). Source: stakeholder constraint. | D - within the REQ-AF-91 timing |
 | REQ-AF-14 | **Stakeholder constraint.** Each removable wing shall connect all of its electrical services through one connector at its wing root that cannot be mated incorrectly or reversed. | One connector keeps assembly within REQ-AF-91 and prevents field miswiring. Source: stakeholder constraint. | I - one connector per wing root; D - an incorrect or reversed mating is physically prevented |
 | REQ-AF-15 | The avionics, battery and payload bays shall be accessible without tools and without removing unrelated equipment. | The battery and payload are handled every flight. Source: Derived from the ConOps. | D |
-| REQ-AF-16 | At the reference mission mass and speeds up to the REQ-AF-75 top speed, the structure shall carry limit loads at load factors of +TBD g and -TBD g without permanent deformation. | The structural concept is a 3D-printed structure with carbon reinforcement (Section 7), whose margins must be shown against defined loads. Source: Derived; load factors to be set from the flight envelope and gusts. | A, then T - wing static load test to limit load, no permanent set measured |
+| REQ-AF-16 | At the reference mission mass and speeds up to the REQ-AF-73 top speed, the structure shall carry limit loads at load factors of +TBD g and -TBD g without permanent deformation. | The structural concept is a 3D-printed structure with carbon reinforcement (Section 7), whose margins must be shown against defined loads. Source: Derived; load factors to be set from the flight envelope and gusts. | A, then T - wing static load test to limit load, no permanent set measured |
 | REQ-AF-17 | The structure shall carry 1.5 (TBD) times the REQ-AF-16 limit loads without failure. | 1.5 is the conventional aircraft factor of safety; printed parts have wider material scatter, which may justify a higher factor. Source: Derived (standard aircraft practice). | A; T on a test article where printed-material allowables are not established |
 | REQ-AF-18 | **Stakeholder constraint.** The airframe shall accommodate each item of the current avionics suite in Section 3a - its mass, envelope, mounting and ICD interfaces - without modification to the item. | Carrying over the suite keeps equipment that is already configured, tested and documented in the ICD, and avoids buying and integrating it again. Source: stakeholder constraint. | I - each Section 3a item fitted in its allocated position with its ICD interfaces connected, unmodified |
 
@@ -184,21 +183,18 @@ The **reference mission configuration** used throughout is the aircraft with its
 
 | ID | Requirement | Rationale | Verification |
 |---|---|---|---|
-| REQ-AF-30 | *Deleted.* | - | - |
-| REQ-AF-31 | *Deleted.* | - | - |
-| REQ-AF-32 | With the landing gear at maximum compression and the aircraft at its maximum ground pitch attitude, each propeller tip shall clear the ground by at least TBD mm. | A propeller strike on grass damages the propeller and can cause loss of control on take-off or landing. Source: Derived (hazard). | I - measured on the aircraft at both conditions |
-| REQ-AF-33 | Where more than one motor is fitted, the aircraft shall remain controllable and able to descend to a landing after any one motor stops, at any airspeed from 1.3 times the REQ-AF-76 stall speed upward. | The propulsion layout is open. A multi-motor layout adds an asymmetric-thrust failure case, and one of the current Believer's motors failed on the bench on 2026-09-26. Source: Derived (hazard). | A, then T - simulated motor stop at a safe height |
-| REQ-AF-34 | Under full structural deflection, each propeller shall clear the airframe by at least TBD mm. | Propeller contact with the airframe destroys the propeller and damages structure. Source: Derived (hazard). | A - clearance under deflection; I - static clearance |
+| REQ-AF-30 | With the landing gear at maximum compression and the aircraft at its maximum ground pitch attitude, each propeller tip shall clear the ground by at least TBD mm. | A propeller strike on grass damages the propeller and can cause loss of control on take-off or landing. Source: Derived (hazard). | I - measured on the aircraft at both conditions |
+| REQ-AF-31 | Where more than one motor is fitted, the aircraft shall remain controllable and able to descend to a landing after any one motor stops, at any airspeed from 1.3 times the REQ-AF-74 stall speed upward. | The propulsion layout is open. A multi-motor layout adds an asymmetric-thrust failure case, and one of the current Believer's motors failed on the bench on 2026-09-26. Source: Derived (hazard). | A, then T - simulated motor stop at a safe height |
+| REQ-AF-32 | Under full structural deflection, each propeller shall clear the airframe by at least TBD mm. | Propeller contact with the airframe destroys the propeller and damages structure. Source: Derived (hazard). | A - clearance under deflection; I - static clearance |
 
 ### 4.5 Power, Battery and Centre of Gravity
 
 | ID | Requirement | Rationale | Verification |
 |---|---|---|---|
 | REQ-AF-40 | For every approved battery and payload configuration, adjusting the battery position alone shall place the CG within the REQ-AF-43 envelope, without ballast, in steps of no more than TBD mm. | The current airframe needs supplementary ballast to reach its CG. Source: Derived from the ConOps. | I - CG measured at the extremes of the approved configurations |
-| REQ-AF-41 | The battery shall stay in position under TBD g forward and TBD g vertical acceleration. | A battery that shifts moves the CG out of the envelope and can damage wiring. The values come from the hard-landing case (REQ-AF-56) and ground handling. Source: Derived. | T - retention loaded to the specified accelerations, no movement |
+| REQ-AF-41 | The battery shall stay in position under TBD g forward and TBD g vertical acceleration. | A battery that shifts moves the CG out of the envelope and can damage wiring. The values come from the hard-landing case (REQ-AF-55) and ground handling. Source: Derived. | T - retention loaded to the specified accelerations, no movement |
 | REQ-AF-42 | **Stakeholder constraint.** The airframe shall provide the space, mounting points, cooling airflow and wiring access required by the custom PDB, as set out in `power-distribution-board-requirements.md`. | The custom PDB replaces the current power module. Source: stakeholder constraint. | I - against the PDB envelope once that document fixes it |
 | REQ-AF-43 | The aircraft shall be statically stable in pitch and controllable at every CG position from TBD to TBD % MAC. | The range depends on the aerodynamic configuration: a conventional tail typically allows about 25-30% MAC, a flying wing much less. Source: Derived from the aerodynamic configuration. | A - stability analysis; then T - flights at the forward and aft limits |
-| REQ-AF-44 | *Deleted.* | - | - |
 
 ### 4.6 Takeoff, Landing and Ground Operations
 
@@ -206,12 +202,11 @@ The **reference mission configuration** used throughout is the aircraft with its
 |---|---|---|---|
 | REQ-AF-50 | The aircraft shall take off and land without hand launch, a launch dolly, a catapult or any other external launch or recovery device. | Dependence on an external launch method and belly landing is a limitation of the current airframe (Section 2). Source: Derived from the ConOps. | D |
 | REQ-AF-51 | During take-off and landing on the representative grass surface, the aircraft shall stay within TBD m of the runway centreline. | Grass strips are narrow and directional control on the ground is a known problem on the current aircraft. Source: Derived from the ConOps. | T - ULog track over 3 take-offs and 3 landings |
-| REQ-AF-52 | *Deleted.* | - | - |
-| REQ-AF-53 | **Stakeholder constraint.** The aircraft shall take off and land on wheeled landing gear. | Wheeled gear enables REQ-AF-50 and removes the belly landing. Retraction is preferred but not required (Section 2). Source: stakeholder constraint. | I |
-| REQ-AF-54 | At the reference mission mass, in nil wind, on the representative grass surface, the take-off distance to a height of 15 m (TBD) shall not exceed 100 m. | Typical club strips are about 100 m; the BNEMAC main strip is 109 m. Source: project field-length target. | T - distance from ULog over 3 take-offs, corrected to nil wind |
-| REQ-AF-55 | At the reference mission mass, in nil wind, on the representative grass surface, the landing distance from a height of 15 m (TBD) to a stop shall not exceed 100 m. | As REQ-AF-54. Source: project field-length target. | T - distance from ULog over 3 landings, corrected to nil wind |
-| REQ-AF-56 | At the reference mission mass, the aircraft shall withstand a landing at a sink rate of TBD m/s without damage. | Defines the hard-landing case for the gear, structure, battery retention and payload. Source: Derived. | A, then T - gear drop test at the specified sink rate |
-| REQ-AF-57 | The aircraft shall take off and land with a crosswind component of up to TBD m/s. | Grass strips offer one or two directions, so the wind is rarely straight down the strip. Source: Derived from the ConOps. | T - take-offs and landings in measured crosswind |
+| REQ-AF-52 | **Stakeholder constraint.** The aircraft shall take off and land on wheeled landing gear. | Wheeled gear enables REQ-AF-50 and removes the belly landing. Retraction is preferred but not required (Section 2). Source: stakeholder constraint. | I |
+| REQ-AF-53 | At the reference mission mass, in nil wind, on the representative grass surface, the take-off distance to a height of 15 m (TBD) shall not exceed 100 m. | Typical club strips are about 100 m; the BNEMAC main strip is 109 m. Source: project field-length target. | T - distance from ULog over 3 take-offs, corrected to nil wind |
+| REQ-AF-54 | At the reference mission mass, in nil wind, on the representative grass surface, the landing distance from a height of 15 m (TBD) to a stop shall not exceed 100 m. | As REQ-AF-53. Source: project field-length target. | T - distance from ULog over 3 landings, corrected to nil wind |
+| REQ-AF-55 | At the reference mission mass, the aircraft shall withstand a landing at a sink rate of TBD m/s without damage. | Defines the hard-landing case for the gear, structure, battery retention and payload. Source: Derived. | A, then T - gear drop test at the specified sink rate |
+| REQ-AF-56 | The aircraft shall take off and land with a crosswind component of up to TBD m/s. | Grass strips offer one or two directions, so the wind is rarely straight down the strip. Source: Derived from the ConOps. | T - take-offs and landings in measured crosswind |
 
 ### 4.7 Payload - Camera Systems
 
@@ -220,7 +215,7 @@ The **reference mission configuration** used throughout is the aircraft with its
 | REQ-AF-60 | The aircraft shall carry a mission camera payload of up to TBD g within a TBD x TBD x TBD mm envelope, and supply it with up to TBD W. | The camera is not yet selected; the envelope sizes the bay and power budget. Source: Derived from the ConOps. | I - envelope and mounts measured; T - power supplied at the limit |
 | REQ-AF-61 | The FPV camera shall have at least TBD° horizontal and TBD° vertical field of view ahead of the aircraft, unobstructed by the airframe or propellers. | The pilot needs a clear forward view. Source: Derived from the ConOps. | I - camera image checked on the ground |
 | REQ-AF-62 | With the landing gear at maximum compression, no part of the mission camera or its mount shall be the lowest point of the aircraft. | The camera is expected to be the most valuable single component and must not take ground contact. Source: Derived. | I |
-| REQ-AF-63 | The mission camera and its mount shall withstand the REQ-AF-56 landing case without damage. | As REQ-AF-62. Source: Derived from REQ-AF-56. | A, then T - with REQ-AF-56 |
+| REQ-AF-63 | The mission camera and its mount shall withstand the REQ-AF-55 landing case without damage. | As REQ-AF-62. Source: Derived from REQ-AF-55. | A, then T - with REQ-AF-55 |
 | REQ-AF-64 | Camera payload modules within the REQ-AF-60 envelope shall be interchangeable through one defined mechanical and electrical interface, without structural modification to the airframe. | Different missions need different cameras; the current airframe has no swappable payload provision. Source: Derived from the ConOps. | D - two payload modules exchanged |
 
 ### 4.8 Performance and Handling
@@ -229,12 +224,10 @@ The **reference mission configuration** used throughout is the aircraft with its
 |---|---|---|---|
 | REQ-AF-70 | In steady level flight at 16 m/s (TBD) at the reference mission mass, the electrical power drawn by the propulsion shall not exceed TBD W. | Cruise power is the efficiency target that the 30-minute endurance (REQ-AF-71) depends on. The value comes from the mission energy budget (Section 7). Source: Derived from REQ-AF-71. | T - logged power over a level cruise leg flown in both directions |
 | REQ-AF-71 | On the reference mission profile, in the reference mission configuration, the aircraft shall stay airborne for at least 30 minutes and land with at least TBD% of battery capacity remaining. | Endurance is the mission priority (Section 2). Source: project endurance target. | T - timed flight on the reference profile |
-| REQ-AF-72 | *Deleted.* | - | - |
-| REQ-AF-73 | At the reference mission mass, the aircraft shall sustain steady level flight at 16 m/s (TBD). | Design cruise speed from the trade study in Section 3e. Source: Derived (Section 3e). | T - level cruise leg |
-| REQ-AF-74 | *Deleted.* | - | - |
-| REQ-AF-75 | At the reference mission mass, in level flight at full throttle, the aircraft shall reach at least 25 m/s (TBD). | Wind penetration margin above cruise (Section 3e). Source: Derived (Section 3e). | T - level run at full throttle, flown in both directions |
-| REQ-AF-76 | At the reference mission mass, the stall speed shall not exceed TBD m/s. | The stall speed sets the take-off and landing distances (REQ-AF-54, REQ-AF-55) and the margin at lift-off. Source: Derived from REQ-AF-54 and REQ-AF-55. | A, then T - three stall breaks, wings level, throttle at idle |
-| REQ-AF-77 | At full throttle, at any airspeed from 1.3 times the REQ-AF-76 stall speed to the REQ-AF-75 top speed, the aircraft shall hold wings level with no more than TBD% roll stick. | The current Believer rolls left with power: in the full-throttle climb on 2026-12-13 it needed 42% right stick on average before the aircraft crashed. Source: Derived (test experience). | T - ULog roll stick and attitude in a full-throttle climb and level run |
+| REQ-AF-72 | At the reference mission mass, the aircraft shall sustain steady level flight at 16 m/s (TBD). | Design cruise speed from the trade study in Section 3e. Source: Derived (Section 3e). | T - level cruise leg |
+| REQ-AF-73 | At the reference mission mass, in level flight at full throttle, the aircraft shall reach at least 25 m/s (TBD). | Wind penetration margin above cruise (Section 3e). Source: Derived (Section 3e). | T - level run at full throttle, flown in both directions |
+| REQ-AF-74 | At the reference mission mass, the stall speed shall not exceed TBD m/s. | The stall speed sets the take-off and landing distances (REQ-AF-53, REQ-AF-54) and the margin at lift-off. Source: Derived from REQ-AF-53 and REQ-AF-54. | A, then T - three stall breaks, wings level, throttle at idle |
+| REQ-AF-75 | At full throttle, at any airspeed from 1.3 times the REQ-AF-74 stall speed to the REQ-AF-73 top speed, the aircraft shall hold wings level with no more than TBD% roll stick. | The current Believer rolls left with power: in the full-throttle climb on 2026-12-13 it needed 42% right stick on average before the aircraft crashed. Source: Derived (test experience). | T - ULog roll stick and attitude in a full-throttle climb and level run |
 
 ### 4.9 Environmental
 
@@ -255,8 +248,8 @@ The **reference mission configuration** used throughout is the aircraft with its
 
 | ID | Method | Status | Evidence |
 |---|---|---|---|
+| REQ-AF-01 | I | Open | - |
 | REQ-AF-02 | I | Open | - |
-| REQ-AF-03 | I | Open | - |
 | REQ-AF-10 | D | Open | - |
 | REQ-AF-11 | D | Open | - |
 | REQ-AF-12 | I, A | Open | - |
@@ -276,20 +269,20 @@ The **reference mission configuration** used throughout is the aircraft with its
 | REQ-AF-27 | T | Open | - |
 | REQ-AF-28 | T | Open | - |
 | REQ-AF-29 | T | Open | - |
-| REQ-AF-32 | I | Open | - |
-| REQ-AF-33 | A, T | Open | - |
-| REQ-AF-34 | A, I | Open | - |
+| REQ-AF-30 | I | Open | - |
+| REQ-AF-31 | A, T | Open | - |
+| REQ-AF-32 | A, I | Open | - |
 | REQ-AF-40 | I | Open | - |
 | REQ-AF-41 | T | Open | - |
 | REQ-AF-42 | I | Open | - |
 | REQ-AF-43 | A, T | Open | - |
 | REQ-AF-50 | D | Open | - |
 | REQ-AF-51 | T | Open | - |
-| REQ-AF-53 | I | Open | - |
+| REQ-AF-52 | I | Open | - |
+| REQ-AF-53 | T | Open | - |
 | REQ-AF-54 | T | Open | - |
-| REQ-AF-55 | T | Open | - |
-| REQ-AF-56 | A, T | Open | - |
-| REQ-AF-57 | T | Open | - |
+| REQ-AF-55 | A, T | Open | - |
+| REQ-AF-56 | T | Open | - |
 | REQ-AF-60 | I, T | Open | - |
 | REQ-AF-61 | I | Open | - |
 | REQ-AF-62 | I | Open | - |
@@ -297,10 +290,10 @@ The **reference mission configuration** used throughout is the aircraft with its
 | REQ-AF-64 | D | Open | - |
 | REQ-AF-70 | T | Open | - |
 | REQ-AF-71 | T | Open | - |
+| REQ-AF-72 | T | Open | - |
 | REQ-AF-73 | T | Open | - |
+| REQ-AF-74 | A, T | Open | - |
 | REQ-AF-75 | T | Open | - |
-| REQ-AF-76 | A, T | Open | - |
-| REQ-AF-77 | T | Open | - |
 | REQ-AF-80 | A, T | Open | - |
 | REQ-AF-81 | T | Open | - |
 | REQ-AF-82 | T | Open | - |
@@ -316,21 +309,21 @@ The **reference mission configuration** used throughout is the aircraft with its
 
 ## 7. Open Items
 
-- **Reference mission configuration and energy budget (REQ-AF-02, REQ-AF-70, REQ-AF-71, REQ-AF-73, REQ-AF-75)**: define the battery, payload mass, mission profile, atmospheric conditions and landing reserve used for performance verification, and the cruise power that follows from the 30-minute budget. The current Believer's manufacturer-quoted payload capacity is context only.
+- **Reference mission configuration and energy budget (REQ-AF-01, REQ-AF-70, REQ-AF-71, REQ-AF-72, REQ-AF-73)**: define the battery, payload mass, mission profile, atmospheric conditions and landing reserve used for performance verification, and the cruise power that follows from the 30-minute budget. The current Believer's manufacturer-quoted payload capacity is context only.
 - **Serviceability (REQ-AF-10, REQ-AF-12)**: set the access time per component, and the reserved mass and volume for future equipment.
 - **Avionics and RF thresholds (REQ-AF-22, REQ-AF-23, REQ-AF-27 to REQ-AF-29)**: set the RC range, bank angle and RSSI, telemetry packet loss, GNSS satellite count and HDOP, IMU vibration and heading-error limits.
-- **Structural loads and concept (REQ-AF-16, REQ-AF-17, REQ-AF-56)**: set the limit load factors, confirm the factor of safety for printed parts, and set the hard-landing sink rate. A 3D-printed structure reinforced by carbon rods or tubes is the current baseline concept, not a mandatory solution: validate the print material, carbon load paths, joints, thermal and creep behaviour, structural allowables, repairability and achievable mass before PDR.
+- **Structural loads and concept (REQ-AF-16, REQ-AF-17, REQ-AF-55)**: set the limit load factors, confirm the factor of safety for printed parts, and set the hard-landing sink rate. A 3D-printed structure reinforced by carbon rods or tubes is the current baseline concept, not a mandatory solution: validate the print material, carbon load paths, joints, thermal and creep behaviour, structural allowables, repairability and achievable mass before PDR.
 - **Fabrication path**: confirm printer access, build-volume constraints, quality control, and whether any specialist fabrication or outsourced work is required.
 - **Tail and aerodynamic configuration**: intentionally left to the team's design judgement. The current Believer's V-tail is reference only.
-- **Propeller clearances (REQ-AF-32, REQ-AF-34)**: set the minimum ground and airframe clearances.
-- **Landing gear (REQ-AF-53)**: choose the wheel arrangement, and compare retractable with fixed gear on drag, mass, complexity and reliability. Automatic takeoff in PX4 steers with a wheel, not the rudder, so decide whether the gear needs a steerable wheel.
-- **Ground surface and field operations (REQ-AF-32, REQ-AF-51, REQ-AF-54, REQ-AF-55, REQ-AF-57)**: define the representative grass height, unevenness, slope and condition; the centreline tolerance; the 15 m screen height; and the crosswind limit.
+- **Propeller clearances (REQ-AF-30, REQ-AF-32)**: set the minimum ground and airframe clearances.
+- **Landing gear (REQ-AF-52)**: choose the wheel arrangement, and compare retractable with fixed gear on drag, mass, complexity and reliability. Automatic takeoff in PX4 steers with a wheel, not the rudder, so decide whether the gear needs a steerable wheel.
+- **Ground surface and field operations (REQ-AF-30, REQ-AF-51, REQ-AF-53, REQ-AF-54, REQ-AF-56)**: define the representative grass height, unevenness, slope and condition; the centreline tolerance; the 15 m screen height; and the crosswind limit.
 - **Camera payload envelope (REQ-AF-60, REQ-AF-62 to REQ-AF-64)**: define the approved camera mass, dimensions, power and interface.
 - **FPV field of view (REQ-AF-61)**: define the required viewing angles.
 - **Battery retention (REQ-AF-41)**: set the retention accelerations.
 - **CG envelope and adjustment (REQ-AF-40, REQ-AF-43)**: derive the stable CG range and the adjustment step from the selected aerodynamic configuration and approved equipment range.
-- **Airspeed envelope (REQ-AF-73, REQ-AF-75, REQ-AF-76)**: 16 m/s cruise remains provisional until checked against the drag polar, propulsion selection, payload camera and mission area-coverage need; validate the 25 m/s top speed against wind data from the intended operating sites; set the stall speed from the field-length requirements.
-- **Handling (REQ-AF-77)**: set the roll-stick limit at full throttle.
+- **Airspeed envelope (REQ-AF-72, REQ-AF-73, REQ-AF-74)**: 16 m/s cruise remains provisional until checked against the drag polar, propulsion selection, payload camera and mission area-coverage need; validate the 25 m/s top speed against wind data from the intended operating sites; set the stall speed from the field-length requirements.
+- **Handling (REQ-AF-75)**: set the roll-stick limit at full throttle.
 - **Environment (REQ-AF-80 to REQ-AF-82)**: set the operating temperature range, the climb duration for the thermal check, and the storage soak temperature and time.
 - **Transport envelope (REQ-AF-90)**: nominate the reference passenger car and its usable cargo-space dimensions.
 
@@ -356,3 +349,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 1.4 | 2026-12-08 | Reworked the requirements to state outcomes and interfaces rather than preferred design solutions. Removed the twin-motor/contra-rotating propulsion requirement (REQ-AF-30), component-reuse requirement (REQ-AF-31), and catapult-interface requirement (REQ-AF-52). Replaced the landing-gear prescription with a requirement for self-powered takeoff and landing from grass within 100m without hand launch or external launch/recovery equipment (REQ-AF-50). Moved altitude figures to the operating design basis; clarified deliberate stakeholder constraints; and rewrote serviceability, EMI, vibration, CG, payload, performance, transport, and assembly requirements for objective verification. |
 | 1.5 | 2026-12-15 | Added REQ-AF-53 per Julian: the aircraft shall have landing gear, ideally retractable but not as a strict requirement. Reworded REQ-AF-50 to refer to it. Added a landing gear open item, including wheel steering for automatic takeoff. REQ-AF-52 is not reused, as it was the catapult interface removed in Rev 1.4 |
 | 1.6 | 2026-12-19 | Converted to the house format (`AI-context/requirements-format.md`): each requirement now has a rationale, a verification method and a pass criterion; added Verification Status (Section 5) and Requirements Not Yet Written (Section 6); Open Items and Revision History are now Sections 7 and 8. Section 3a renamed Current Avionics Suite, updated to the fitted equipment (ZED-F9P primary GPS, M8N secondary), with propulsion (now the U5 KV400) and servos listed separately as candidates; added REQ-AF-18, the airframe accommodates the current avionics suite. Section 3d updated to the current parameters (20 and 28 m/s) and the measured stall speed. REQ-AF-01 deleted (now the design priority in Section 2); REQ-AF-44 merged into REQ-AF-40; deleted IDs REQ-AF-30, 31, 52, 72 and 74 shown as rows. Split REQ-AF-21, 22, 32, 50, 60 and 62, adding REQ-AF-28, 29, 34, 54, 55, 63 and 64. Rewrote REQ-AF-10, 12, 20, 23 to 27, 40, 41, 43, 51, 53, 70, 71, 73 and 75 with measurable values, many still TBD. Added structural loads (REQ-AF-16, 17), one-motor-out handling (REQ-AF-33), the hard-landing case (REQ-AF-56), crosswind (REQ-AF-57), stall speed (REQ-AF-76), roll trim at full throttle (REQ-AF-77) and the Environmental group (REQ-AF-80 to 82). Closed the regulatory weight-class open item: REQ-AF-02's 4 kg is well below the 7 kg heavy-model threshold |
+| 1.7 | 2026-12-21 | Deleted requirements no longer keep placeholder rows: the rows for the IDs deleted in earlier revisions (REQ-AF-01, 30, 31, 44, 52, 72 and 74) are removed and each group renumbered to close the gaps. Mapping: REQ-AF-02 -> 01, 03 -> 02, 32 -> 30, 33 -> 31, 34 -> 32, 53 -> 52, 54 -> 53, 55 -> 54, 56 -> 55, 57 -> 56, 73 -> 72, 75 -> 73, 76 -> 74, 77 -> 75. Cross-references updated throughout. Earlier Revision History rows keep the numbers they were written with |

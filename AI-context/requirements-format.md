@@ -7,7 +7,7 @@ How to write a system requirements document (SRD) under `docs/engineering/requir
 - One SRD per subsystem: `docs/engineering/requirements/<subsystem>-requirements.md`.
 - Document ID `SRD-BELIEVER-<SUB>-001`. Requirement IDs `REQ-<SUB>-nn`, using the same `<SUB>` code (`DOL`, `AF`, `PDB`, `CAM` ...).
 - Number requirements in blocks of ten per group (4.1 uses 01-09, 4.2 uses 10-19 ...), leaving gaps so new requirements fit without renumbering.
-- An ID is never reused or renumbered. A requirement that is removed keeps its row, with *Deleted.* as its text and the reason in the Revision History.
+- When a requirement is deleted, its row is removed and the requirements after it in the same group move up one number, so a group has no gaps. Other groups keep their numbers. In the same commit, every reference to a moved ID is updated across the repo: the SRD itself, other SRDs, test reports, test plans, `docs/engineering/build-checklist.md` and `AI-context/`. The Revision History row lists the deleted ID, the reason, and each old-to-new mapping (for example `REQ-AF-53 -> REQ-AF-52`). Earlier Revision History rows and `AI-context/CHANGELOG.md` entries keep the numbers they were written with.
 - Images go in `docs/assets/<subject>/`, per [`directives.md`](directives.md).
 
 ## Template

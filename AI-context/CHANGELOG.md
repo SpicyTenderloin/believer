@@ -2,6 +2,9 @@
 
 All notable changes to the Believer project repo are logged here, most recent first.
 
+## 2026-12-21
+- Requirement IDs are now renumbered when a requirement is deleted, per Julian, instead of keeping a *Deleted.* placeholder row: the rest of the group moves up to close the gap, and every reference to a moved ID is updated in the same commit. Rule changed in `AI-context/requirements-format.md` and the `system-requirements` skill. Applied to `custom-airframe-requirements.md` (rev 1.7): placeholder rows for REQ-AF-01, 30, 31, 44, 52, 72 and 74 removed and the groups renumbered, with the old-to-new mapping in its Revision History (the landing gear is now REQ-AF-52, the mass limit REQ-AF-01). References updated in `launch-dolly-requirements.md` (rev 0.20), `timeline-and-roadmap.md`, `open-items.md` and `project-notes.md`.
+
 ## 2026-12-19
 - `docs/engineering/requirements/custom-airframe-requirements.md` (rev 1.6), per Julian, after a review against the new requirements format: converted to the house format, so every requirement has a rationale, a verification method and a pass criterion, with a Verification Status table. Untestable wording replaced by measurable values, most of them TBD for the team to set. Added requirements for structural loads, one-motor-out handling, hard landing, crosswind, stall speed, roll trim at full throttle and the operating and storage environment, which the set lacked and where the current Believer has had problems. Section 3a is now the current avionics suite, with new REQ-AF-18 requiring the airframe to accommodate it, per Julian. Reference data corrected (propulsion is the U5 KV400, the ZED-F9P is primary GPS, airspeed parameters 20 and 28 m/s). The regulatory weight-class open item is closed: 4 kg is well below the 7 kg heavy-model threshold. `open-items.md` updated, and `launch-dolly-requirements.md` (rev 0.19) now cites REQ-AF-53 for the landing gear.
 

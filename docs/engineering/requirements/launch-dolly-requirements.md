@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | **Document** | SRD-BELIEVER-DOLLY-001 |
-| **Revision** | 0.19 |
-| **Date** | 2026-12-19 |
+| **Revision** | 0.20 |
+| **Date** | 2026-12-21 |
 | **Status** | Draft |
 
 ## 1. Scope
 
 This document defines the requirements for a launch dolly: a temporary, releasable ground-roll cart that supports the Believer during takeoff acceleration and separates from the aircraft at or before rotation. It does not cover permanent landing gear (the airframe has none - see Section 3a) or the existing assisted hand-launch procedure, which remains available as a fallback (see Section 2).
 
-**This is an interim solution for the current Believer airframe.** A custom-designed replacement airframe is in early requirements development and will include its own landing gear (`docs/engineering/requirements/custom-airframe-requirements.md` REQ-AF-53), which is expected to make the launch dolly obsolete once built. The dolly remains in active use/development for the current airframe in the meantime.
+**This is an interim solution for the current Believer airframe.** A custom-designed replacement airframe is in early requirements development and will include its own landing gear (`docs/engineering/requirements/custom-airframe-requirements.md` REQ-AF-52), which is expected to make the launch dolly obsolete once built. The dolly remains in active use/development for the current airframe in the meantime.
 
 ## 2. Purpose and Concept of Operations
 
@@ -206,3 +206,4 @@ Tracked in [AI-context/open-items.md](../../../AI-context/open-items.md).
 | 0.17 | 2026-12-15 | Section 6: the jolt is now described as a possible brief touch on the ground |
 | 0.18 | 2026-12-18 | Section 3c: noted that the side-view fit figure was drawn on an earlier dolly geometry |
 | 0.19 | 2026-12-19 | Section 1: the custom airframe's landing gear is now referenced as REQ-AF-53, following that document's rev 1.6 |
+| 0.20 | 2026-12-21 | Section 1: the custom airframe's landing gear requirement is now REQ-AF-52, after that document's renumbering in rev 1.7 |
